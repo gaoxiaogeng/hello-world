@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>城市探索与实景解谜赛道深度调研报告：对标 Questo 与 2人 OPC 启动推演</title>
+<style>
+  /* 严格遵循克制配色：1主色(#0F4C5C 深青石蓝) + 1强调色(#B45309 琥珀赭石) + 中性灰阶，无紫蓝渐变/玻璃拟态/花哨动画 */
+  :root {
+    --primary: #0F4C5C;
+    --primary-light: #EDF4F6;
+    --primary-border: #B8D4DC;
+    --accent: #B45309;
+    --accent-light: #FEF6EC;
+    --accent-border: #F2D0A4;
+    --ink-900: #111827;
+    --ink-700: #374151;
+    --ink-500: #6B7280;
+    --ink-400: #9CA3AF;
+    --line-200: #E5E7EB;
+    --line-300: #D1D5DB;
+    --bg-page: #F9FAFB;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F3F4F6;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 15px; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-page);
+    color: var(--ink-900);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+
+  /* 顶部结论横幅与导航 */
+  .report-shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+  }
+
+  .top-verdict {
+    background: var(--bg-card);
+    border: 1px solid var(--line-300);
+    border-top: 4px solid var(--primary);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .verdict-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-200);
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    color: var(--ink-500);
+  }
+
+  .verdict-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .go-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .go-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .report-title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink-900);
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .one-line-conclusion {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin: 0 0 16px 0;
+  }
+
+  .role-lens-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .role-lens-item {
+    border: 1px solid var(--line-200);
+    background: var(--bg-subtle);
+    padding: 10px 14px;
+    font-size: 0.84rem;
+  }
+  .role-lens-item strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 3px;
+    font-size: 0.86rem;
+  }
+
+  /* 证据等级图例与徽章系统（统一克制配色） */
+  .legend-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--line-200);
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-size: 0.82rem;
+    color: var(--ink-700);
+  }
+  .legend-title { font-weight: 700; color: var(--ink-900); }
+
+  .ev {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 2px 7px;
+    border-radius: 2px;
+    vertical-align: middle;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    margin: 0 2px;
+  }
+  .ev-test {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+  }
+  .ev-doc {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .ev-media {
+    background: var(--bg-subtle);
+    color: var(--ink-700);
+    border: 1px solid var(--line-300);
+  }
+  .ev-infer {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px dashed var(--accent);
+  }
+  .ev-unknown {
+    background: #FFFFFF;
+    color: var(--ink-500);
+    border: 1px dotted var(--ink-400);
+    font-style: normal;
+  }
+
+  /* 粘性目录导航栏 */
+  .toc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-card);
+    border: 1px solid var(--line-300);
+    padding: 10px 16px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+  }
+  .toc-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-700);
+    padding: 4px 8px;
+    border-bottom: 2px solid transparent;
+  }
+  .toc-links a:hover, .toc-links a.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .toc-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-plain {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line-300);
+    color: var(--ink-700);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .btn-plain:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  /* 模块大章节 */
+  .module-block {
+    background: var(--bg-card);
+    border: 1px solid var(--line-300);
+    margin-bottom: 32px;
+    padding: 28px 32px;
+  }
+
+  .module-kicker {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .module-title {
+    margin: 0 0 20px 0;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink-900);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--ink-900);
+  }
+
+  /* 子模块折叠结构 */
+  details.sub-module {
+    border: 1px solid var(--line-200);
+    margin-bottom: 22px;
+    background: #FFFFFF;
+  }
+  details.sub-module > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line-200);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.sub-module > summary::-webkit-details-marker { display: none; }
+  details.sub-module > summary:hover { background: var(--primary-light); }
+  .fold-hint {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-500);
+    border: 1px solid var(--line-300);
+    padding: 2px 8px;
+    background: #FFFFFF;
+  }
+  details.sub-module[open] > summary .fold-hint::after { content: "收起"; }
+  details.sub-module:not([open]) > summary .fold-hint::after { content: "展开"; }
+
+  .sub-body { padding: 20px 22px; }
+
+  h4 {
+    margin: 20px 0 10px 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    padding-left: 10px;
+    border-left: 3px solid var(--primary);
+  }
+  h4:first-child { margin-top: 0; }
+
+  p { margin: 0 0 12px 0; color: var(--ink-700); }
+  ul, ol { margin: 0 0 14px 0; padding-left: 20px; color: var(--ink-700); }
+  li { margin-bottom: 6px; }
+  li strong { color: var(--ink-900); }
+
+  /* 表格：视觉主角 */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 18px 0;
+    border: 1px solid var(--line-300);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    font-size: 0.86rem;
+    background: #FFFFFF;
+  }
+  thead th {
+    background: var(--bg-subtle);
+    color: var(--ink-900);
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--line-300);
+    border-right: 1px solid var(--line-200);
+    white-space: nowrap;
+  }
+  thead th:last-child { border-right: none; }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-200);
+    border-right: 1px solid var(--line-200);
+    vertical-align: top;
+    color: var(--ink-700);
+  }
+  tbody td:last-child { border-right: none; }
+  tbody tr:hover { background: var(--primary-light); }
+  .td-strong { font-weight: 700; color: var(--ink-900); }
+
+  /* 功能标签 */
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border: 1px solid var(--line-300);
+    background: var(--bg-subtle);
+    color: var(--ink-700);
+    margin-right: 4px;
+  }
+  .tag-core { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+  .tag-biz { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .tag-growth { border-color: var(--ink-700); color: var(--ink-900); background: #FFFFFF; }
+
+  /* 每个模块/子模块末尾必有的“对2人OPC意味着什么”一句话判断框 */
+  .opc-takeaway {
+    margin-top: 18px;
+    padding: 13px 16px;
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+    font-size: 0.92rem;
+    color: var(--ink-900);
+  }
+  .opc-takeaway strong {
+    color: var(--accent);
+    font-weight: 800;
+    margin-right: 6px;
+  }
+
+  .module-takeaway {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--primary-light);
+    border: 1.5px solid var(--primary);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink-900);
+  }
+  .module-takeaway span.label {
+    display: inline-block;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* 玩法卡片 + 横向步骤条（视觉主角之一） */
+  .playcard {
+    border: 1px solid var(--line-300);
+    background: #FFFFFF;
+    margin: 18px 0;
+  }
+  .playcard-head {
+    padding: 14px 18px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line-300);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .playcard-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ink-900);
+  }
+  .playcard-sub {
+    font-size: 0.82rem;
+    color: var(--ink-500);
+  }
+  .playcard-price {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    padding: 4px 10px;
+  }
+  .playcard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--line-200);
+  }
+  .playcard-cell {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line-200);
+    border-right: 1px solid var(--line-200);
+    font-size: 0.85rem;
+  }
+  .playcard-cell:nth-child(2n) { border-right: none; }
+  .playcard-cell .k {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-500);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .playcard-step-wrap {
+    padding: 14px 16px;
+    background: #FAFAFB;
+    overflow-x: auto;
+  }
+  .playcard-step-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+
+  /* 横向步骤条 */
+  .h-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-width: 760px;
+  }
+  .h-step {
+    flex: 1;
+    border: 1px solid var(--line-300);
+    background: #FFFFFF;
+    padding: 10px 12px;
+    position: relative;
+    margin-right: 10px;
+    font-size: 0.8rem;
+  }
+  .h-step:last-child { margin-right: 0; }
+  .h-step:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .h-step::after {
+    content: "→";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-400);
+    width: 10px;
+    text-align: center;
+  }
+  .h-step:last-child::after { display: none; }
+  .h-step-num {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 1px 5px;
+    margin-bottom: 4px;
+  }
+  .h-step-title {
+    display: block;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-bottom: 4px;
+    font-size: 0.83rem;
+  }
+  .h-step-desc {
+    color: var(--ink-700);
+    line-height: 1.45;
+  }
+
+  /* 三栏对照矩阵 */
+  .matrix-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .matrix-col {
+    border: 1px solid var(--line-300);
+    background: #FFFFFF;
+  }
+  .matrix-col-head {
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    border-bottom: 2px solid var(--line-300);
+  }
+  .matrix-col-ok .matrix-col-head {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .matrix-col-adapt .matrix-col-head {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .matrix-col-no .matrix-col-head {
+    background: var(--bg-subtle);
+    color: var(--ink-900);
+    border-bottom-color: var(--ink-700);
+  }
+  .matrix-col-body {
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .matrix-item {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--line-200);
+  }
+  .matrix-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .matrix-item strong { display: block; color: var(--ink-900); margin-bottom: 2px; }
+
+  /* 合规与时间窗口横向时间轴 / 甘特条 */
+  .timeline-box {
+    border: 1px solid var(--line-300);
+    background: #FFFFFF;
+    padding: 18px 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .gantt-grid {
+    min-width: 780px;
+  }
+  .gantt-header, .gantt-row {
+    display: grid;
+    grid-template-columns: 220px repeat(12, 1fr);
+    align-items: center;
+    border-bottom: 1px solid var(--line-200);
+  }
+  .gantt-header {
+    background: var(--bg-subtle);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--ink-900);
+    border-bottom: 2px solid var(--line-300);
+  }
+  .gantt-header div, .gantt-row div.gantt-label {
+    padding: 8px 10px;
+  }
+  .gantt-header .m-cell {
+    text-align: center;
+    border-left: 1px solid var(--line-200);
+  }
+  .gantt-row:hover { background: var(--primary-light); }
+  .gantt-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-900);
+    border-right: 1px solid var(--line-300);
+  }
+  .gantt-track {
+    grid-column: 2 / span 12;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    padding: 7px 0;
+    position: relative;
+  }
+  .gantt-bar {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+  .bar-accent {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .bar-neutral {
+    background: var(--ink-700);
+    color: #FFFFFF;
+  }
+  .bar-blocked {
+    background: var(--bg-subtle);
+    color: var(--ink-700);
+    border: 1px dashed var(--ink-500);
+  }
+
+  /* 三栏信息卡（产品功能三侧 / 启动路线图阶段卡） */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .info-card {
+    border: 1px solid var(--line-300);
+    padding: 16px;
+    background: #FFFFFF;
+  }
+  .info-card h5 {
+    margin: 0 0 10px 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--primary);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-200);
+  }
+
+  .callout-warn {
+    border: 1px solid var(--accent-border);
+    background: var(--accent-light);
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 0.86rem;
+  }
+  .callout-warn strong { color: var(--accent); }
+
+  /* 移动端响应式 */
+  @media (max-width: 860px) {
+    .report-shell { padding: 14px 12px 48px; }
+    .top-verdict, .module-block { padding: 18px 16px; }
+    .role-lens-strip, .matrix-3col, .grid-3, .grid-2, .playcard-grid {
+      grid-template-columns: 1fr;
+    }
+    .playcard-cell { border-right: none; }
+    .report-title { font-size: 1.32rem; }
+    .toc-nav { position: static; }
+  }
+
+  /* 打印与导出 PDF 专项适配 */
+  @media print {
+    body { background: #FFFFFF; font-size: 12px; }
+    .report-shell { max-width: 100%; padding: 0; }
+    .toc-nav { position: static; border: 1px solid #000; }
+    .toc-actions { display: none; }
+    .module-block, .top-verdict { border: 1px solid #999; page-break-inside: avoid; margin-bottom: 18px; }
+    .playcard, .info-card, .opc-takeaway { page-break-inside: avoid; }
+    .table-wrap, .playcard-step-wrap, .timeline-box { overflow: visible; }
+    table, .h-steps, .gantt-grid { min-width: 0; width: 100%; }
+    .h-steps { flex-wrap: wrap; gap: 6px; }
+    .h-step { flex: 1 1 28%; margin-right: 0; }
+    .h-step::after { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="report-shell">
+
+  <!-- 顶部核心结论与 Go/No-Go 徽章 -->
+  <header class="top-verdict" id="top">
+    <div class="verdict-meta">
+      <span>调研对象：Questo 及海内外城市探索/实景解谜/定向挑战赛道（面向 2人 OPC 团队决策）</span>
+      <span>调研基准时间：2026年12月（法规与平台规则更新至2026 Q4）</span>
+    </div>
+    <div class="verdict-header">
+      <span class="go-badge"><span class="go-badge-dot"></span>决策建议：有条件 GO（轻资产单城内容+实物/小店联动） / 纯数字平台模式 NO-GO</span>
+      <h1 class="report-title">城市探索与实景解谜赛道深度调研报告：Questo 拆解、国内合规红线与 2人 OPC 最小验证方案</h1>
+    </div>
+    <p class="one-line-conclusion">
+      一句话总结论：如果模仿 Questo 做“纯线上付费解锁的全国多城 UGC 平台”或申请“游戏版号做内购小游戏”，2人 OPC 必死无疑（卡在版号 6–12 个月周期、ICP证 100 万注册资本+3人社保门槛，以及国内用户对纯文字网页付费的极低意愿）；但如果切换为“单城高密度文化街区 + 39–69 元轻实物线索包/咖啡馆福利券 + 工具/商家自营类目小程序核验”，第 2 周即可零代码收款验证，第 4 周即可合规上线收费，存在明确的 6–12 个月局部差异化窗口。
+    </p>
+    <div class="role-lens-strip">
+      <div class="role-lens-item">
+        <strong>视角 ① 竞品与商业模式研究员</strong>
+        拆穿 Questo“旅游引流+本地标准化探案模板复购”的双轮模型，对比海外 CluedUpp 破产教训与国内“重实物/重社交/B端买单”的真实转化逻辑。
+      </div>
+      <div class="role-lens-item">
+        <strong>视角 ② 国内小程序/APP合规顾问</strong>
+        基于微信/支付宝 2026 年末最新官方规则，划清游戏版号、ICP证、小程序备案与 2026 微信虚拟支付（含 iOS 苹果税 12% 与 60 天账期）的生死边界。
+      </div>
+      <div class="role-lens-item">
+        <strong>视角 ③ 早期产品策略顾问（2人OPC）</strong>
+        拒绝未验证先写 3 个月代码：给出 7 天“小红书+牛皮纸信封+自动回复”先卖再写方案、单城 3 条路线工时账本与 10,000 元硬止损线。
+      </div>
+    </div>
+  </header>
+
+  <!-- 证据等级统一图例 -->
+  <section class="legend-bar" aria-label="证据等级图例">
+    <span class="legend-title">证据等级图例（全文严格标注，禁止推断冒充事实）：</span>
+    <span><span class="ev ev-test">亲测体验</span> 调研员实测产品网页、试玩题、价格配置器及结账前链路</span>
+    <span><span class="ev ev-doc">官方文档</span> 竞品官网条款/FAQ、微信开放文档、支付宝文档中心、政务法规</span>
+    <span><span class="ev ev-media">媒体报道</span> 权威创投/文旅媒体、第三方评测机构（如 Room Escape Artist、36氪、上观新闻）</span>
+    <span><span class="ev ev-infer">合理推断</span> 基于已验证单价、工时与合规约束作出的逻辑推演</span>
+    <span><span class="ev ev-unknown">未知/待验证</span> 缺乏公开一手数据、需实盘测试验证的指标</span>
+  </section>
+
+  <!-- 粘性目录导航 -->
+  <nav class="toc-nav" aria-label="章节导航">
+    <div class="toc-links">
+      <a href="#module-a">模块A：Questo与海外拆解</a>
+      <a href="#a6-focus">A6：玩法细节与5大海外卡片</a>
+      <a href="#module-b">模块B：国内对标与合规硬门槛</a>
+      <a href="#b3-compliance">B3：微信/支付宝资质时间轴</a>
+      <a href="#module-c">模块C：2人OPC可行性与先卖再写</a>
+      <a href="#module-d">模块D：综合结论与12周路线图</a>
+    </div>
+    <div class="toc-actions">
+      <button type="button" class="btn-plain" onclick="toggleAllDetails(true)">展开全部章节</button>
+      <button type="button" class="btn-plain" onclick="toggleAllDetails(false)">折叠全部章节</button>
+    </div>
+  </nav>
+
+  <!-- ==================== 模块 A ==================== -->
+  <section class="module-block" id="module-a">
+    <div class="module-kicker">Module A · Overseas Benchmark &amp; Mechanics</div>
+    <h2 class="module-title">模块A：Questo 及海外同类产品深度拆解</h2>
+
+    <!-- A1 -->
+    <details class="sub-module" open id="a1">
+      <summary>
+        <span>A1. 商业化模式：谁在付钱、付多少钱、Tourist 与 Local 付费逻辑有何本质差异？</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <p>
+          Questo 成立于 2017 年（罗马尼亚布加勒斯特，创始人 Alex Govoreanu、Claudiu Petria）<span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span>。截至 2026 年 12 月官网实时披露数据，平台覆盖全球 <strong>1,045+ 座城市</strong>、上线 <strong>2,500+ 条路线（Quests）</strong>、累计游玩用户超 <strong>100 万人次</strong>、注册创作者超 <strong>30,000 人</strong> <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span>。其商业模式并非单一卖票，而是以“按设备阶梯计价的单次路线解锁”为现金流底座，叠加“通行证订阅、OTA 分销、本地主题案件与 B2B/B2G 定制”的复合模型。
+        </p>
+
+        <h4>1. Questo 全部收入来源与分成机制拆解</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>收入/资金流项</th>
+                <th>业务地位</th>
+                <th>实测/官方定价（USD/EUR）</th>
+                <th>付费节点与计价单位</th>
+                <th>买单方</th>
+                <th>消费者/客户为什么买单</th>
+                <th>证据等级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 单次路线阶梯解锁<br>(Single Quest Access)</td>
+                <td><span class="tag tag-biz">核心主收入</span></td>
+                <td>
+                  • 1人(1台手机)：$7.99–$12.99<br>
+                  • 双人Duo(2台手机)：$17.99–$22.99（省9%–11%，页面默认勾选档）<br>
+                  • 小队Fellowship(5台)：$34.99–$44.99（省29%–30%）<br>
+                  • 6–40台群组：$8.40–$8.83/台（如伦敦线6台共$52.99）
+                </td>
+                <td>选定城市与路线后，在网页或 App 内提前购买；<strong>按接入手机设备数计费</strong>（也可多人共用 1 台手机只买单机票），开玩前支持全额退款</td>
+                <td>C端游客、本地情侣/朋友/亲子家庭</td>
+                <td>比真人导游（€25–50/人）便宜 60%+，无需预约时段，随时可暂停喝咖啡，支持组队同步或分组竞速</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">② 多日通行证与年卡订阅<br>(Exploration Passes &amp; Unlimited)</td>
+                <td><span class="tag tag-biz">核心主收入（拉升LTV）</span></td>
+                <td>
+                  • 3日畅玩卡：$14.99（单设备）<br>
+                  • 7日畅玩卡：$21.99（单设备）<br>
+                  • 年度无限卡 Questo Unlimited：$59.99/年（折合$5/月，自动续费可随时取消）<br>
+                  • 双人礼赠年卡：$59.99/年（活动促销价）
+                </td>
+                <td>行前或首单转化页加购；3日/7日卡<strong>从首次在App点击开玩第1条路线时才开始计时</strong>，年卡订阅即生效</td>
+                <td>多城跨国自由行游客、高频本地探索玩家、送礼人群</td>
+                <td>单条路线 $12.99，买 3 日卡 $14.99 只要玩 2 条即回本，极大降低消费者“怕买到烂路线”的决策心理门槛</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ OTA 与活动平台分销<br>(Viator / TripAdvisor / GetYourGuide / Fever)</td>
+                <td><span class="tag tag-biz">核心主收入（冷启动关键渠道）</span></td>
+                <td>终端售价 $8.00–$25.00 不等（如 Fever 上《The Oz Experience》促销价 $8–$12，Murder Mystery $11.99–$22）</td>
+                <td>用户在 OTA 订机酒/查当地玩乐时下单 → 收到兑换码 → 跳转 <code>questoapp.com/coupon/fever</code> 等页面兑换进 App</td>
+                <td>OTA 目的地找玩乐的精准游客、Fever 同城周末找活动人群</td>
+                <td>借力 OTA 现成的目的地高购买意图流量与平台信用背书；OTA 抽佣通常为 20%–50%，剩余净收入再与创作者分账</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ 本地标准化主题案件/事件<br>(Murder Mystery / Oz Escape)</td>
+                <td><span class="tag tag-biz">重要增长主收入（本地市场主力）</span></td>
+                <td>单局与普通路线同档（约 $8–$22/设备或按团队阶梯），通关《Oz》部分场次赠送 3 日通行证促复购</td>
+                <td>面向本地周末约会/朋友聚会发售（如《Death in the Shadows》已铺设 694 城，《Crime on Date Night》铺设 140 城）</td>
+                <td>本市居民（情侣约会、生日聚会、闺蜜/家庭周末）</td>
+                <td>卖的不是“景点知识”，而是“比密室逃脱便宜一半的户外侦探约会之夜”，解决本地人“周末除了吃饭看电影去哪玩”的痛点</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 数字礼赠卡<br>(Gift Quests &amp; Gift Passes)</td>
+                <td><span class="tag tag-growth">补充收入</span></td>
+                <td>单路线礼赠 $9.99–$44.99；双人全年全城礼赠卡 $59.99</td>
+                <td>节假日（圣诞/情人节/生日）在详情页点击“Gift this quest”付款 → 1分钟邮件收码 + 自助打印贺卡，永不过期</td>
+                <td>送礼者（情侣、亲友）</td>
+                <td>免物流、最后一分钟救场礼物（Last-minute gift），卖的是“共同体验回忆”而非闲置实物，且存在未核销沉淀收益（Breakage）</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑥ B2B 企业团建与校园研学<br>(Teambuilding &amp; School Trips)</td>
+                <td><span class="tag tag-growth">补充高毛利收入</span></td>
+                <td>6–40台手机官网自助阶梯计价（约 $8.4/台，支持自助开具公司 VAT 发票）；40台以上走定制询价（具体客单价 <span class="ev ev-unknown">未知/待验证</span>）</td>
+                <td>HR/行政或教师一次性刷卡采购多设备权限，按小队分拆竞速比拼排行榜</td>
+                <td>企业 HR/部门主管、中小学及高校带队教师</td>
+                <td>零主持人（No host）自助团建，人均不到 $9，随时增购设备数，比传统线下拓展公司（人均 $50–$150）便宜一个数量级</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑦ B2G / 文旅机构定制<br>(Questo for Cities / Partners)</td>
+                <td><span class="tag tag-growth">补充收入</span></td>
+                <td>官网披露“为城镇、节庆、博物馆定制专属历史探索路线”，早期联合航司/景区定制；具体单项目报价 <span class="ev ev-unknown">未知/待验证</span>（同业 Secret City Trails 定制起步价为 €2,000/条）</td>
+                <td>项目签约制或联合分成</td>
+                <td>地方旅游局（DMO）、博物馆、节庆主办方、旅游运营商</td>
+                <td>用低成本数字化游戏把游客分流到冷门街区、延长停留时间，替代传统枯燥宣传册</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑧ 游戏内购道具 / 买提示<br>(In-Game Hints / Props)</td>
+                <td><strong>无此项收费（0元）</strong></td>
+                <td><strong>免费</strong>（查看提示只扣减局内排行榜积分，不二次收钱）</td>
+                <td>玩家在街头卡关时点击 Hint</td>
+                <td>无（已含在门票内）</td>
+                <td>户外暴走卡关时若再弹付费窗会导致极高差评与退款；用“扣积分保体验”兼顾了大众通关与硬核玩家冲榜荣誉感</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">【供给侧分账】创作者分成<br>(Creator Revenue Share)</td>
+                <td><em>平台成本项（非收入）</em></td>
+                <td>
+                  • 单次售卖（含官网与OTA）：创作者拿<strong>净收入（Net Revenue，扣税费与OTA佣金后）的 50% 起</strong>，终身分成（早期优秀创作者最高达 75%，头部单款路线年分成曾达 €40,000）<br>
+                  • 3日/7日卡：卡到期后净收入按该卡实际游玩路线数平分<br>
+                  • 年卡用户：每个年卡用户首次玩该路线固定补贴创作者 <strong>€0.50</strong>
+                </td>
+                <td>满 €100 可在每月 10 日申请银行转账或 PayPal 欧元提现（非罗马尼亚居民默认代扣 16% 预提税，凭税收居民证明按协定税率）</td>
+                <td>Questo 平台向当地创作者支付</td>
+                <td>零固定稿费撬动全球 30,000+ 导游、作家、历史爱好者自担踩点成本生产路线，把重资产内容研发变成纯 CPS 分账</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>公开营收规模核查：</strong>各收入流具体占比官方未披露 <span class="ev ev-unknown">未知/待验证</span>；公开里程碑显示其 2019 年服务 5 万玩家，2020 年底累计完成超 10 万次探索，目前累计玩家突破 100 万人次 <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span>。第三方商业数据库 Growjo 估算其年营收约 $1,300 万美元，但该数据非官方审计披露，仅作量级参考 <span class="ev ev-media">媒体报道</span><span class="ev ev-unknown">待验证</span>。
+        </p>
+
+        <h4>2. Tourist（异地游客）与 Local（本地居民）付费逻辑核心差异</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>Tourist 场景（异地观光探索）</th>
+                <th>Local 场景（本地周末娱乐/约会）</th>
+                <th>证据等级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">核心买单动机</td>
+                <td>“不想走马观花，也不想跟团赶时间”——为<strong>省去做攻略时间 + 深度城市故事 + 自由掌控节奏</strong>买单</td>
+                <td>“周末不知道去哪约会/遛娃/聚会”——为<strong>2小时新鲜社交话题 + 轻度烧脑破案代入感</strong>买单（欧盟千禧一代情侣早期占其用户 40%）</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">价格锚点（替代品）</td>
+                <td>对比<strong>真人导游 Walking Tour（€20–€50/人）</strong>或<strong>观光巴士（$35+/人）</strong>，Questo 双人 $18–$23 显得极度便宜</td>
+                <td>对比<strong>线下密室逃脱（$30–$45/人）</strong>、<strong>谋杀之谜晚宴（$60+/人）</strong>或电影票，Questo 人均 $9–$11 极具性价比</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">内容偏好差异</td>
+                <td>偏好<strong>强在地历史与地标串联</strong>（如阿姆斯特丹伦勃朗失落画作、柏林墙逃亡史、伦敦开膛手杰克）</td>
+                <td>排斥纯游客打卡区（REA 评测指出洛杉矶本地人对星光大道常识题给出差评），偏好<strong>强虚构推理案件</strong>（如《Crime on Date Night》《Zodiac》密码破译、万圣节捉鬼）</td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">流量入口与复购</td>
+                <td>靠 Google SEO（搜“Things to do in XX”）、TripAdvisor/Viator 截流；单城一次性消费，靠<strong>3日/7日卡跨城复购</strong></td>
+                <td>靠 Fever 同城活动平台、Instagram/TikTok 短视频种草、朋友组队拉新；靠<strong>同城上新案件、节日限定与 $59.99 年卡复购</strong></td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>千万不要在游戏内做“卡关付费买提示”（必遭差评反噬），应直接采用“双人/小队打包一口价”锚定线下密室与约会预算，并把主力客群优先锁定在复购与转介绍更容易触达的“本地周末约会/亲子/轻团建”而非低频异地散客。
+        </div>
+      </div>
+    </details>
+
+    <!-- A2 -->
+    <details class="sub-module" open id="a2">
+      <summary>
+        <span>A2. 商业化路径：从 0 到 1,045 城的冷启动、融资节点与“旅游向本地”的关键转向</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 冷启动与扩张四阶段演进路径</h4>
+        <ul>
+          <li><strong>阶段一（2017–2018）：供给侧自研打样，单点验证产品模型。</strong>创始团队在罗马尼亚本土及少数欧洲旅游名城亲自设计首批角色扮演式步行路线，先跑通“起点定位→环境找线索→解锁建筑故事”的最小闭环，拿早期天使轮融资 <span class="ev ev-media">媒体报道</span>。<strong>结论：先做精供给侧样板，再接需求侧渠道。</strong></li>
+          <li><strong>阶段二（2019）：B2B/OTA 借船出海 + 开放 UGC 创作者分账。</strong>确立“实景游戏界的 Steam”定位，一方面开放独立创作者/当地导游入驻拿分成，另一方面接入 TripAdvisor、Viator、GetYourGuide 等 OTA 分销渠道，获联合国世旅组织（UNWTO）2019 颠覆性旅游奖，覆盖约 40 座欧洲城市，全年服务 5 万玩家 <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span>。</li>
+          <li><strong>阶段三（2020–2021）：疫情倒逼成为分水岭，融资加速与首次转向本地客群。</strong>2020 年国际旅游停摆，但“户外无接触、无需导游聚集、私密小队出行”恰好契合社交隔离需求（例如《闹鬼罗马》路线 80% 玩家在晚 10 点后本地夜游开玩）<span class="ev ev-media">媒体报道</span>。2020 年 7 月获 Sparking Capital 领投、Early Game Ventures 跟投的 <strong>€300K（30万欧元）</strong>融资；2020 年底覆盖超 100 城、累计完赛破 10 万次；2021 年 2 月再获 Early Game Ventures（欧洲投资基金 EIF 支持）领投的 <strong>$1.5M（150万美元/约120万欧元）</strong>种子轮融资，进军北美与全球 200+ 城 <span class="ev ev-media">媒体报道</span>。2021 年后未见公开披露大额 VC 融资轮次 <span class="ev ev-unknown">未知/待验证</span>，主要依靠自身造血扩张。</li>
+          <li><strong>阶段四（2022–2026）：标准化虚构案件横扫中小城市，彻底打通 Local 规模化难题。</strong>实测其 2026 年最新官网版图可见极关键的战略升级：早期 UGC 路线高度依赖大城市历史古迹，难以覆盖缺乏名胜的北美数百个中小城镇；Questo 随后推出了<strong>强剧情标准化刑侦/IP模板</strong>——如《Death in the Shadows（暗影之死）》已铺设 <strong>694 座城市</strong>（仅美国就覆盖 457 个城镇，连得州 Amarillo、加州 Oxnard 等非旅游小城都有）、《Crime on Date Night（约会之夜凶案）》铺设 <strong>140 城</strong>、《The Oz Escape（绿野仙踪逃脱）》通过 Fever 在全美/澳/加批量售票 <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span>。这标志着它从“纯在地非标历史定制”成功演化出“一套核心剧本骨架 + 轻量本地街景坐标适配”的半工业化扩张能力 <span class="ev ev-infer">合理推断</span>。</li>
+        </ul>
+
+        <div class="callout-warn">
+          <strong>海外反面教材警示：CluedUpp Games 破产清算教训 <span class="ev ev-media">媒体报道</span><span class="ev ev-doc">官方文档</span></strong><br>
+          英国大型户外侦探游戏公司 CluedUpp（代表作《爱丽丝梦游仙境》《开膛手杰克》，曾号称全球 25 万+ 玩家，单队 6 人票价 $46–$80）近期已正式进入<strong>破产清算（Liquidation）</strong>，导致大量持票玩家无法体验。复盘其死因：① <strong>纯靠 Facebook 高价买量卖“单日限定全城大型活动”噱头</strong>，用户到场发现没有任何真人 NPC 和实体布景，100% 只是低头刷手机小游戏，心理落差巨大导致差评如潮（Trustpilot/Morty 大量一星投诉“标题欺诈”）；② <strong>零实地锚点结合</strong>，把同一套纯虚拟 GPS 坐标硬套到全球几百个城市，毫无在地真实感，无复购、高退款率最终拖垮现金流。<strong>这对 2人 OPC 是价值百万的避坑警钟：绝不能用“大型实景沉浸活动”的虚假预期去卖“纯手机答题”。</strong>
+        </div>
+
+        <h4>2. 增长动作可复制性评估</h4>
+        <ul>
+          <li><strong>2人 OPC 可直接复制的动作：</strong>① “一套核心悬疑叙事母本 + 不同街区实景细节适配”的半模板化内容生产；② 针对情侣约会/亲子周末的“双人默认档”定价锚点；③ 先在单条路线打磨百人反馈再迭代（Alex 称“每条路线在第100个和第1000个玩家后都是完全进化后的新作品” <span class="ev ev-media">媒体报道</span>）。</li>
+          <li><strong>依赖特定资源、不可盲目复制的动作：</strong>① 靠英文全球长尾 SEO（如大量建设 `/london/places-to-visit/piccadilly-circus` 景点百科页免费获客 <span class="ev ev-test">亲测体验</span>）——国内微信生态封闭，网页 SEO 对小程序几乎无效；② 靠 Viator/TripAdvisor 全球入境游分销网络；③ 零稿费招募 3 万名创作者（无流量底座的小团队招不到免费创作者）。</li>
+        </ul>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>冷启动必须放弃“先搭创作者平台”的幻想，老老实实由团队自己做深 1 座城市的 1–3 条标杆路线；扩张时再借鉴 Questo 后期“标准化探案母本 + 在地建筑细节嫁接”的方法降低第二座城市的边际研发成本。
+        </div>
+      </div>
+    </details>
+
+    <!-- A3 -->
+    <details class="sub-module" open id="a3">
+      <summary>
+        <span>A3. 产品功能树：玩家端 / 创作者端 / 平台运营端三侧拆解</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <div class="grid-3">
+          <div class="info-card">
+            <h5>1. 玩家端（Web购票端 + iOS/Android App游玩端）</h5>
+            <ul>
+              <li><span class="tag tag-core">核心闭环</span> <strong>城市/主题发现与筛选器：</strong>按城市、时长（&lt;1h / 1–2h / &gt;2h）、语言、探索/探案类型过滤，解决选品效率问题 <span class="ev ev-test">亲测体验</span>。</li>
+              <li><span class="tag tag-core">核心闭环</span> <strong>起点导航与分段式路线指引：</strong>买前只显示起点/终点与代表景点，防剧透；开玩后用文字方位+实景参照图引导前往下一站，解决户外迷路问题 <span class="ev ev-test">亲测体验</span>。</li>
+              <li><span class="tag tag-core">核心闭环</span> <strong>实景谜题交互与阶梯提示（Hints）：</strong>输入观察到的雕塑/门牌/年份或核对证词矛盾；卡关可扣积分换取方向提示或直接答案，防止街头死锁 <span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span>。</li>
+              <li><span class="tag tag-core">核心闭环</span> <strong>随时暂停/断点续玩：</strong>无强制倒计时锁死，遇下雨或进咖啡馆可挂起进度改日再玩，解决户外不确定性痛点 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-growth">增长裂变</span> <strong>多机同队同步 &amp; 多队竞速模式：</strong>支持多台手机组同一队（一人解开全队自动推进）或拆成红蓝队比拼完赛用时排行榜，放大多人社交乐趣 <span class="ev ev-test">亲测体验</span>。</li>
+              <li><span class="tag tag-growth">增长裂变</span> <strong>通关彩带结算页与拍照评价晒图：</strong>展示总耗时、得分、击败比例并引导上传现场合照写评价，沉淀真实 UGC 转化素材 <span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span>。</li>
+              <li><span class="tag tag-biz">商业化</span> <strong>设备数阶梯选票器、通行证与免注册邮箱直购：</strong>降低结账摩擦，默认推双人档拉高客单价 <span class="ev ev-test">亲测体验</span>。</li>
+              <li><span class="tag tag-biz">商业化</span> <strong>一键礼赠与可打印礼品卡生成：</strong>把单人购买转化为节日双人礼品消费 <span class="ev ev-test">亲测体验</span>。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h5>2. 创作者端（Creator Room 无代码工作台）</h5>
+            <ul>
+              <li><span class="tag tag-core">核心闭环</span> <strong>可视化地图打点与路径编辑器：</strong>无需写一行代码，在地图上串联 8–15 个停靠点并测算步行距离与时长，降低非技术创作者门槛 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-core">核心闭环</span> <strong>分步叙事、实景照片与谜题模板库：</strong>按“寻路指引 → 现场谜题 → 提示梯度 → 解锁背后的真实历史冷知识”标准结构填空，保证体验下限 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-core">核心闭环</span> <strong>真机实地测试模式：</strong>发布前创作者必须在真实街道走通全流程核验线索可用性 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-biz">商业化</span> <strong>在线出版协议签署与版权交割：</strong>过审后在线签协议，运营发行权交由平台统一分发至官网与各大 OTA <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-biz">商业化</span> <strong>收益看板与月度提现系统：</strong>每月20日后更新上月净分成（含直接售卖、OTA及Pass分账），满 €100 申请银行/PayPal 结算及税务证明上传 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-growth">增长裂变</span> <strong>创作者个人主页、等级勋章与 Affiliate 推广码：</strong>展示 Rising Star / Top Creator 勋章与作品集，创作者自推可拿更高分成比例 <span class="ev ev-doc">官方文档</span>。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h5>3. 平台运营端（质量控制、分发与增长中台）</h5>
+            <ul>
+              <li><span class="tag tag-core">核心闭环</span> <strong>编辑审核与实地可用性把关台：</strong>审核事实准确性与线索实地可解性（官方明确：AI辅助撰写可以，但未经人工实地核验或线索失实的稿件直接驳回）<span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-core">核心闭环</span> <strong>AI+人工多语种翻译分发管道：</strong>创作者只需写英文母本，平台统一翻译为德/法/西/荷等语种并允许微调，放大单条内容全球复用率 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-growth">增长裂变</span> <strong>SEO 城市景点内容矩阵生成器：</strong>自动聚合城市景点百科页（Places to visit）并挂载途经该景点的付费路线卡片，低成本捕获自然搜索流量 <span class="ev ev-test">亲测体验</span>。</li>
+              <li><span class="tag tag-biz">商业化</span> <strong>OTA 渠道券码核销网关：</strong>如 `/coupon/fever` 外部渠道订单自动映射兑换为 App 内已购权限，支撑全渠道分销 <span class="ev ev-doc">官方文档</span>。</li>
+              <li><span class="tag tag-biz">商业化</span> <strong>动态促销、企业发票与退款风控系统：</strong>支持节日全场 8 折（如 Winter Sale -20%）、未开玩自动退款校验及 B2B VAT 发票生成 <span class="ev ev-test">亲测体验</span>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>2人团队首期<strong>只需要做“玩家端核心闭环 + 极简支付”</strong>（甚至无需原生App，一个微信小程序+JSON静态配置文件即可承载全部玩家端核心功能），创作者端与多渠道核销中台在月流水破 10 万元前完全是伪需求，一行代码都不要写。
+        </div>
+      </div>
+    </details>
+
+    <!-- A4 -->
+    <details class="sub-module" open id="a4">
+      <summary>
+        <span>A4. 产品功能逻辑：完整转化漏斗与 7 种验证机制的成本/防作弊/体验博弈</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 实测用户从触达到完赛复购的 8 个关键转化节点 <span class="ev ev-test">亲测体验</span></h4>
+        <div class="playcard-step-wrap" style="border:1px solid var(--line-300); margin-bottom:16px;">
+          <div class="h-steps">
+            <div class="h-step">
+              <span class="h-step-num">节点1</span>
+              <span class="h-step-title">首页 / 专题页</span>
+              <div class="h-step-desc">突出“100万+玩家 / 随时出发无需预约”，探案专题页直接内嵌<strong>免登录10秒证词推理试玩题</strong>瞬间勾住好奇心。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点2</span>
+              <span class="h-step-title">城市列表页</span>
+              <div class="h-step-desc">如 `/london` 展示 67 条路线，顶部先放 8 折限时特惠横排，卡片突出评分（4.5★+）、时长与最低起步价（From $12.99）。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点3</span>
+              <span class="h-step-title">路线详情页</span>
+              <div class="h-step-desc">展示起终点地址、途经4个代表地标（隐藏完整路线防白嫖）、与导游/语音导览6维对比表及真实带图评价打消顾虑。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点4</span>
+              <span class="h-step-title">价格选择与结账页</span>
+              <div class="h-step-desc"><strong>默认选中双人档 Duo ($22.99)</strong>；选单人档会弹出“加1台手机组队/竞速”黄条引导升档；结账页<strong>免注册填邮箱即付</strong>（Stripe/PayPal）+“开玩前随时全额退”兜底。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点5</span>
+              <span class="h-step-title">开始页（Web转App）</span>
+              <div class="h-step-desc">付款后邮件发指引 → 下载 Questo App 用同一邮箱登录 → 已购列表自动解锁 → 抵达起点点击开始（支持输入队名拉队友进房）。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点6</span>
+              <span class="h-step-title">街头验证与提示页</span>
+              <div class="h-step-desc">看方位提示走到点位 → 观察牌匾/雕像输入答案 → 答对解锁完整历史奇闻并计分；卡住点 Hint 扣分拿线索，绝不卡死。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点7</span>
+              <span class="h-step-title">结束结算页</span>
+              <div class="h-step-desc">撒花动效展示团队总耗时、总积分、城市排行榜名次，立即引导现场自拍上传评价。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">节点8</span>
+              <span class="h-step-title">分享与复购页</span>
+              <div class="h-step-desc">展示同城其他主题路线、赠送/加购 3 日通行证或推送 $59.99 全年卡及礼赠亲友入口。</div>
+            </div>
+          </div>
+        </div>
+        <p>
+          <strong>漏斗中最精妙的 3 个转化设计 <span class="ev ev-test">亲测体验</span>：</strong>① <strong>先在 Web 无摩擦收钱，再引导下载 App 履约</strong>（避开“先下载注册才看到价格”的高流失，且网页 Stripe 收款规避了高达 30% 的应用商店内购抽成 <span class="ev ev-infer">合理推断</span>）；② <strong>价格锚点默认锁在 2 台设备档</strong>，完美契合情侣/双人出行场景；③ <strong>“未点击开始前 100% 全额退”</strong>把游客怕下雨、怕行程临时改期的下单阻力降为零。
+        </p>
+
+        <h4>2. 实景验证机制深度博弈：生产成本 vs 防作弊 vs 用户体验</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>验证机制</th>
+                <th>海外/国内应用代表</th>
+                <th>内容生产与维护成本</th>
+                <th>防作弊/防云通关能力</th>
+                <th>户外用户体验与致命隐患</th>
+                <th>2人OPC推荐度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 实景视觉细节手动输入/选择<br>（雕像数字/门头对联/牌匾年份）</td>
+                <td>Questo、Secret City Trails、CityDays <span class="ev ev-doc">官方文档</span></td>
+                <td><strong>低开发成本，中高维护成本：</strong>需实地拍清永久性标志，一旦商铺关门或外立面装修就会卡关（REA评测中奥斯汀老酒店改台球厅、阿姆斯特丹VOC闭馆均导致玩家困惑 <span class="ev ev-media">媒体报道</span>）</td>
+                <td>中（若题目设计太偷懒能被 Google 街景或百科搜出，如 REA 评测员在洛杉矶没去现场 35 分钟云通关 <span class="ev ev-media">媒体报道</span>；必须选街景看不清的微小局部）</td>
+                <td><strong>最佳沉浸感：</strong>强迫玩家抬起头观察真实城市肌理，同伴共同寻找产生强烈的“啊哈！找到了！”惊喜时刻</td>
+                <td><strong>首选主力机制</strong>（必须选百年建筑石刻/永久市政设施，避开易换招牌的网红小店）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">② GPS 地理围栏定位判定<br>（50米–2米电子围栏）</td>
+                <td>ClueKeeper、两步路、新游纪 <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+                <td><strong>极低维护成本：</strong>坐标不受店铺装修影响，后台填经纬度即可</td>
+                <td>中高（配合配速校验 1–7.5km/h 可防虚拟定位与骑车作弊 <span class="ev ev-test">亲测体验</span>）</td>
+                <td><strong>高楼峡谷漂移痛点：</strong>老城窄巷/室内商场 GPS 易漂移 50–200 米导致站在门口打不上卡；必须配“我已到达但定位不准→手动答一题解锁”的兜底开关</td>
+                <td><strong>强烈推荐作为辅助解锁</strong>（放宽围栏至 80–120 米 + 结合实景问答）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ 逻辑/证词矛盾推理题<br>（结合现场环境推演凶手）</td>
+                <td>Questo Murder Mystery <span class="ev ev-test">亲测体验</span></td>
+                <td><strong>低维护成本、高编剧门槛：</strong>不依赖脆弱物理标识，可跨城低成本移植</td>
+                <td>中（一次性消耗内容，买过的人可剧透答案，但无法替代同行推理过程）</td>
+                <td><strong>体验稳定：</strong>不受夜间光线暗或景点围挡影响，极适合情侣/朋友边走边讨论</td>
+                <td><strong>强烈推荐</strong>（与实景观察题按 4:6 穿插组合）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ 现场二维码 / NFC 贴纸感应</td>
+                <td>Actionbound、国内景区定向赛 <span class="ev ev-test">亲测体验</span></td>
+                <td><strong>公共街区极高运维成本：</strong>市政街道贴码极易被环卫清理、覆盖或恶意涂毁；仅封闭景区/合作咖啡馆店内可用</td>
+                <td>极高（不到现场绝对扫不到）</td>
+                <td>扫码秒开极顺畅，但一旦二维码损毁且无备用口令，玩家当场暴怒退款</td>
+                <td><strong>仅限合作商户店内吧台使用</strong>，严禁贴在公共街道</td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 拍照上传 / AI 图像识别</td>
+                <td>CityDays 趣味拍照、新游纪漫游寻迹 Qwen-VL <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+                <td>中高（纯相册留念成本低；若做严格图像校验受早晚光线、角度、雨雪影响极大，误判率高）</td>
+                <td>中（可拍别人照片或网图，除非强制调用实时相机流）</td>
+                <td><strong>不适合做硬关卡阻断，极适合做社交裂变素材：</strong>要求小队摆出搞笑侦探造型合照，完赛自动合成海报发小红书</td>
+                <td><strong>推荐用于“加分彩蛋与完赛海报”</strong>，不作卡关门槛</td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑥ WebAR / 图像SLAM实景扫描</td>
+                <td>ClueKeeper(Zappar)、新游纪(Kivicube) <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+                <td><strong>极高：</strong>3D素材建模+插件授权费+不同安卓/iPhone机型相机兼容调试极其耗时</td>
+                <td>高</td>
+                <td><strong>严重耗电发烫，且C端付费意愿极低</strong>（2026国内Z世代调研仅8.65%愿为AR/VR买单 <span class="ev ev-media">媒体报道</span>）</td>
+                <td><strong>2人OPC坚决不做</strong>（纯技术自嗨，投入产出比极差）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑦ 时间窗口限制 / 商家暗号核验</td>
+                <td>CityDays（特定时段+对暗号领实体谜题）<span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+                <td>高商务协调成本（需与沿途咖啡馆/酒吧店员培训暗号并确认营业时间）</td>
+                <td>极高（强线下履约）</td>
+                <td><strong>峰值体验极强（像特工接头）</strong>，且休息区自动暂停计时让玩家安心喝一杯；但若周日店铺店休则需备选分支</td>
+                <td><strong>单城精品化杀手锏！</strong>谈 1–2 家精品独立咖啡馆做终点/中途补给站极易出圈</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>最优技术组合是“100米宽容度 GPS 签到 + 永久性建筑局部观察问答 + 剧情矛盾推理 + 1家合作咖啡馆暗号换饮品券/印章”，零 AR 开发成本、极低市政损毁风险，且能制造极高的小红书拍照传播峰值。
+        </div>
+      </div>
+    </details>
+
+    <!-- A5 -->
+    <details class="sub-module" open id="a5">
+      <summary>
+        <span>A5. 产品特色：不可替代性在哪？多大程度能用 AI 替代人工实地打磨？</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 与四大传统替代品的不可替代性矩阵</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>Questo 实景探索游戏</th>
+                <th>真人导游 Walking Tour</th>
+                <th>室内密室逃脱 / 剧本杀</th>
+                <th>小红书免费 Citywalk 攻略</th>
+                <th>景区语音讲解（如三毛游）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">核心体验本质</td>
+                <td><strong>主动解谜推进的第一人称冒险</strong>（玩家是主角）</td>
+                <td>被动听讲（依赖导游个人魅力）</td>
+                <td>封闭房间高强度烧脑/演戏</td>
+                <td>按图索骥找机位拍照吃喝</td>
+                <td>单向知识播报（背景音）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">时间与私密自由度</td>
+                <td><strong>24/7 随时出发、随时暂停进店休息、纯熟人私密小队</strong> <span class="ev ev-doc">官方文档</span></td>
+                <td>固定排期集合、需跟20人陌生团走、无法中途停下喝咖啡</td>
+                <td>严格锁死场次时段，迟到扣时长，剧本杀常需拼陌生人</td>
+                <td>完全自由，但缺乏目标感，走一半容易变成刷手机</td>
+                <td>时间自由，但无互动，同行人各自戴耳机反而阻断交流</td>
+              </tr>
+              <tr>
+                <td class="td-strong">社交破冰催化力</td>
+                <td><strong>极强且自然：</strong>共同抬头找线索天然消除约会尴尬冷场（“Less small talk, more suspects” <span class="ev ev-test">亲测体验</span>）</td>
+                <td>弱（主要听导游说，同伴间少互动）</td>
+                <td>强，但密室幽闭恐怖或剧本杀读几万字本心智负担过重</td>
+                <td>一般（非常考验同行人本身健谈程度）</td>
+                <td>极弱（戴耳机各自听）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">供给方边际成本</td>
+                <td><strong>接近 0（纯数字交付，1套内容可同时接待1000组）</strong></td>
+                <td>高（导游时薪刚性，每团人数有上限）</td>
+                <td>极高（市中心高昂房租 + 百万装修 + DM主持人时薪 + 半年换主题折旧 <span class="ev ev-media">媒体报道</span>）</td>
+                <td>免费UGC</td>
+                <td>接近 0，但客单价天花板极低（¥10–¥30）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>核心不可替代性总结 <span class="ev ev-infer">合理推断</span>：</strong>Questo 真正的护城河不是高深谜题，也不是硬核历史，而是<strong>“把无目的的散步，封装成一个有即时正反馈、免做攻略、零社交压力的2小时低成本双人/小队共同目标”</strong>。
+        </p>
+
+        <h4>2. 人工实地打磨 vs AI / 模板化替代边界</h4>
+        <ul>
+          <li><strong>AI 可替代 60% 的“案头工序” <span class="ev ev-doc">官方文档</span><span class="ev ev-infer">合理推断</span>：</strong>地方志与奇闻史料搜集、故事世界观包装（如把10个历史地点串成一桩失窃案对话）、线索谜面润色、阶梯提示（Hint 1/2/3）生成、多语种翻译、UI配置JSON生成。Questo 官方《Creator Room FAQ》明确允许使用 AI 辅助写作与翻译 <span class="ev ev-doc">官方文档</span>。</li>
+          <li><strong>人工实地踏勘不可替代的 40%“生死线” <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span>：</strong>Room Escape Artist 对洛杉矶《Ghosts of Hollywood》的差评一针见血——<em>“玩完感觉创作者只是用 Google Maps 和维基百科拼凑出来的，全是常识，线索错误百出，甚至不用去现场就能答完”</em> <span class="ev ev-media">媒体报道</span>。因此 Questo 现行审核铁律规定：<strong>每一个地点、事实和谜题提交前必须由真人在现场核验，凡是现场走不通的 AI 稿一律拒稿</strong> <span class="ev ev-doc">官方文档</span>。具体必须人工到场解决的 4 件事：① <strong>视线与细节测试</strong>（某块石碑在下午逆光或隔着铁栅栏能不能看清？街景地图能不能搜到？）；② <strong>动线体感与过马路安全</strong>（两点之间有没有死胡同、天桥施工、车流危险或缺乏树荫公厕？）；③ <strong>营业时间与门禁陷阱</strong>（院落周末关不关门？晚上有没有路灯？）；④ <strong>街区烟火气连接</strong>（哪家拐角独立小店适合停下来歇脚？）。</li>
+        </ul>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>AI 是你们把单条路线案头编剧时间从 2 周压缩到 2 天的超级杠杆，但<strong>“用脚丈量街区的现场细节颗粒度”才是防止被小红书免费 AI 攻略秒杀的唯一壁垒</strong>——绝不能坐在家里看百度街景写谜题。
+        </div>
+      </div>
+    </details>
+
+    <!-- A6 -->
+    <details class="sub-module" open id="a6-focus">
+      <summary>
+        <span>A6. 玩法细节与消费者买单理由（重点中的重点）+ 5款海外竞品玩法卡片</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 显微镜级还原：玩家一次完整游玩的 9 步实际动作颗粒度</h4>
+        <p>
+          综合 Questo 实测交互、阿姆斯特丹/伦敦路线及 REA 实地测评记录，城市玩法本质是<strong>“70% 剧情驱动寻路观察 + 20% 轻度现场解谜/证词推理 + 10% 积分排行与顺路探店”的混合体</strong> <span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span>。每一步玩家的真实身体与手机动作如下：
+        </p>
+        <div class="playcard-step-wrap" style="border:1px solid var(--line-300); margin-bottom:18px;">
+          <div class="h-steps">
+            <div class="h-step">
+              <span class="h-step-num">01 触达</span>
+              <span class="h-step-title">刷到与心动</span>
+              <div class="h-step-desc">周四晚情侣刷 Fever/社媒或游客搜“伦敦小众玩法”，看到“人均$11把伦敦街区变成魔法犯罪现场，随时可停下喝咖啡”，点进试玩1道证词矛盾题立刻上头。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">02 下单</span>
+              <span class="h-step-title">选双人票免注册付</span>
+              <div class="h-step-desc">默认勾选 2 台手机档（$22.99），输入邮箱用 Apple Pay/银行卡 15 秒付款，收到确认邮件及起点 Google Maps 导航链接（不用选日期场次）。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">03 抵达起点</span>
+              <span class="h-step-title">建队同步设备</span>
+              <div class="h-step-desc">周六下午走到地铁口/博物馆门前起点，两人打开 App 点“Start”，创建队名并扫码/输码把同伴手机拉进同一小队，读 150 字开场案情背景。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">04 寻路推进</span>
+              <span class="h-step-title">按加密方位行走</span>
+              <div class="h-step-desc">屏幕不直接给导航终点，而是给方位谜语：“沿运河向北走过第二座铁桥，停在有三把金钥匙徽章的红砖山墙下”（步行约 150–300 米，3–5 分钟）。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">05 现场搜证</span>
+              <span class="h-step-title">抬头观察物理细节</span>
+              <div class="h-step-desc">两人站在古建筑前抬头找雕塑铭文、数门楣窗格或比对嫌犯不在场证明时间表；一人在手机输入答案，全队手机同步震动通过。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">06 卡关救援</span>
+              <span class="h-step-title">阶梯提示防崩溃</span>
+              <div class="h-step-desc">若找了3分钟没头绪或景点搭了脚手架，点击左下角 Hint：第1层扣少量分给精确观察位置图，第2层给解题思路，第3层直接给答案跳过。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">07 故事奖赏</span>
+              <span class="h-step-title">解锁奇闻+中途歇脚</span>
+              <div class="h-step-desc">每解开一站弹出 1 分钟短锐历史八卦（“这扇窄门曾是17世纪走私客暗道”），走到第 5 站看到拐角独立咖啡馆，点暂停进去喝杯拿铁聊案情。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">08 终局指认</span>
+              <span class="h-step-title">锁定真凶与撒花榜</span>
+              <div class="h-step-desc">走完 2–3 公里（10–12站，约95分钟），综合前面收集的线索指认最终真凶/宝藏下落，弹出彩带结算卡：用时、总分、全城历史排名百分比。</div>
+            </div>
+            <div class="h-step">
+              <span class="h-step-num">09 晒图复购</span>
+              <span class="h-step-title">合影留评+领券复购</span>
+              <div class="h-step-desc">在终点地标拍组队侦探合照上传评价，领取下一条路线折扣或激活附赠的3日卡，下个月约朋友二刷另一街区竞速模式。</div>
+            </div>
+          </div>
+        </div>
+
+        <h4>2. 消费者 11 大底层动机与五大买单人群画像矩阵</h4>
+        <p>
+          拆解海外上千条真实五星与一星评论可见，玩家买单的底层动机排序为：<strong>① 高质量陪伴与约会破冰（第一刚需）＞ ② “像本地行家一样发现隐藏角落”的探索成就感 ＞ ③ 户外轻运动（不知不觉走1–2万步无枯燥感）＞ ④ 价格锚点极低（一杯咖啡钱买2小时娱乐）＞ ⑤ 亲子无痛遛娃放电 ＞ ⑥ 团队分组竞速胜负欲 ＞ ⑦ 奇闻谈资与社交炫耀 ＞ ⑧ 经典 IP 代入感（福尔摩斯/绿野仙踪/伦勃朗）</strong> <span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span>。反过来，“纯稀缺感”在自助数字产品上较弱，通常靠季节限定（万圣节捉鬼、圣诞寻宝）或周末组队着装赛制造稀缺氛围。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心人群</th>
+                <th>典型触发场景</th>
+                <th>直接替代品与价格对比</th>
+                <th>价格敏感度与心理甜点位</th>
+                <th>付费时机</th>
+                <th>核心买单理由（一句话）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 年轻情侣 / 暧昧期约会<br>（占比最高主力群）</td>
+                <td>周末下午/晚饭前后，厌倦了“吃饭+看电影”老三样，怕干聊冷场</td>
+                <td>双人电影（¥100–140）/ 双人密室（¥200–360）/ 咖啡馆干坐（¥80）</td>
+                <td>中低敏感；双人总价 <strong>$18–$23（国内心理甜点 ¥49–¥79/双人）</strong> 几乎无决策阻力</td>
+                <td>周五晚或周六出门前1–2小时即时购买</td>
+                <td>“花两杯奶茶钱，换2小时并肩破案的共同话题和自然肢体靠近，结束后顺理成章去吃晚饭。” <span class="ev ev-test">亲测体验</span><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">② 亲子家庭（7–14岁学龄儿童）</td>
+                <td>周末/寒暑假博物馆、历史街区、大公园遛娃</td>
+                <td>亲子研学一日营（¥298–598/人）/ 游乐场门票（¥200+）</td>
+                <td>对“寓教于乐”大方，对纯电子游戏警惕；家庭包 <strong>$25–$35（国内 ¥59–¥99/家庭，含儿童实体勋章更佳）</strong></td>
+                <td>周末前1–3天规划行程时购买</td>
+                <td>“平时逛老街孩子走10分钟就喊累要玩手机，变成小侦探找线索能自己暴走2小时还记住了历史典故。” <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ 自由行年轻游客（2–4人结伴）</td>
+                <td>抵达陌生旅游城市第1–2天，想深度逛老城区但不想跟大巴团</td>
+                <td>真人包团讲解（¥300–800）/ 拼团Citywalk（¥88–158/人）/ 免费攻略（费时查路线）</td>
+                <td>中等敏感；愿为“免做攻略+省心顺路”付 <strong>$10–$20（国内 ¥29.9–¥59/组）</strong></td>
+                <td>OTA订票阶段或到达街区起点现场扫码即买</td>
+                <td>“不用自己熬夜排路线，跟着谜题走就能顺路串起地标和隐藏小巷，看到好店随时停下拍照。” <span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ 朋友小聚 / 生日派对（4–8人）</td>
+                <td>生日下午场、老友聚餐前热身PK</td>
+                <td>剧本杀（4–5小时太累，人均¥120–180）/ KTV / 桌游吧</td>
+                <td>人均摊薄后极不敏感（5人包 $35–$45，人均仅 $7–$9；国内人均 ¥25–¥39）</td>
+                <td>聚会发起人提前1–3天统一买单组局</td>
+                <td>“分成两队在街上赛跑飙排行榜，赢的队晚上免单喝酒，既有运动量又热闹。” <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 企业HR / 部门小团建（10–50人）</td>
+                <td>季度部门建设、新员工破冰、年会下午场</td>
+                <td>传统拓展教练带队（人均¥150–400，员工反感说教尴尬）</td>
+                <td>公费报销对可开发票敏感，对单价宽容（国内人均 <strong>¥39–¥99 含定制排行榜/奖状</strong> 极具竞争力）</td>
+                <td>活动前1–2周公对公或企业卡采购</td>
+                <td>“预算砍半还能开发票，不用请油腻主持人搞破冰，年轻人分组街头PK自己就玩嗨了。” <span class="ev ev-test">亲测体验</span><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>3. 海外 5 款代表性竞品“玩法卡片 + 横向步骤条”全景对比</h4>
+
+        <!-- 海外卡片 1：Questo -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">海外卡片 ① Questo（城市探索与户外谋杀之谜双轮平台） <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></div>
+              <div class="playcard-sub">运营主体：Questo Global S.R.L.（罗马尼亚布加勒斯特，2017） | 覆盖：全球 1,045+ 城市 / 2,500+ 路线</div>
+            </div>
+            <div class="playcard-price">单机 $7.99–$12.99 | 双人 $17.99–$22.99 | 年卡 $59.99</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与提示机制</span>App内方位指引 + 现场建筑细节文字/数字输入 + 证词逻辑单选；卡关点 Hint 扣积分逐级提示，可随时暂停改日续玩。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>异地自由行情侣（替代昂贵真人导游）+ 本地周末约会/家庭（替代室内密室，人均约 $10 零预约负担）。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>“Web免注册收款 + App履约”高转化漏斗；UGC在地故事线 + 官方标准化刑侦线（单案铺694城）互补；支持同队多机同步或分队竞速。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>默认双人档定价、详情页内嵌10秒推理试玩题、未开玩全额退、扣分免费给提示。<br><strong>不可借鉴：</strong>早期开放无门槛UGC导致部分路线沦为“维基百科云答题”、独立App下载高门槛。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程（实测伦敦《The Wizard's Mystery》链路）：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">Web选票直购</span><div class="h-step-desc">网页选 Duo 双机票($22.99)，填邮箱 Stripe/PayPal 免注册支付</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">装App自动绑单</span><div class="h-step-desc">同邮箱登录 Questo App，已购列表自动解锁，导航至起点</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">组队/分队开局</span><div class="h-step-desc">同伴输队码同步进度（或拆红蓝队竞速），阅读首幕剧情</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">10–12站实景解谜</span><div class="h-step-desc">步行3.4km，每站找雕塑/牌匾细节输答案，解锁历史彩蛋</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">撒花榜与复购</span><div class="h-step-desc">结算耗时与全城排名，引导上传合照评价、推3日卡/年卡礼赠</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 海外卡片 2：Secret City Trails -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">海外卡片 ② Secret City Trails（免下载 Web-App 城市发现步道） <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></div>
+              <div class="playcard-sub">运营主体：Secret City Trails B.V.（荷兰阿姆斯特丹，2017） | 覆盖：欧洲为主 50+ 城市（阿姆斯特丹、里斯本、伦敦等）</div>
+            </div>
+            <div class="playcard-price">一口价约 €26/局（1–5人同队均摊） | 企业定制 €2,000起</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与提示机制</span><strong>100% 手机浏览器 Web-App 交付（零App下载）</strong>；网页输入现场谜底触发下一站，支持一键转发专属链接给队友手机接力防没电。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>厌恶下载一次性旅游App的欧洲周末微度假游客、约会情侣及 10–50 人中型企业团建（买10份链接发给10个队长即可间隔3–5分钟发车）。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>反AR/反低头刷屏理念（强调抬头看真实街头涂鸦与冷门小广场），<strong>路线内置独立咖啡馆/小酒馆歇脚推荐（Built-in Cafe Breaks）</strong>；严选创作者（问卷+45分钟视频面试+制作费+分成）。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>零下载即点即玩（完美对应微信小程序）、按小队一口价（1–5人一票免计较设备数）、路线强绑定宝藏咖啡馆歇脚点。<br><strong>不可借鉴：</strong>纯秘密链接无账号绑定机制在国内易被咸鱼低价倒卖复制（需绑定微信OpenID限流）。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">官网按队购票</span><div class="h-step-desc">按路线付 €26/队(1–5人)，支持旅游卡折扣，无需选定具体时间</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">邮件收专属链接</span><div class="h-step-desc">收到含起点定位与唯一加密 Play 链接的邮件，可转发队友</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">浏览器直接开玩</span><div class="h-step-desc">到起点点 Play 唤起手机网页端，阅读第1道双关藏头方位谜</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">解谜+咖啡馆小憩</span><div class="h-step-desc">约2小时破解一连串实景谜语，中途解锁主理人私藏咖啡馆推荐</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">终点榜单与博客延伸</span><div class="h-step-desc">末屏显示完赛总时长与排行榜名次，解锁周边隐藏美食清单</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 海外卡片 3：CityDays -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">海外卡片 ③ CityDays（WhatsApp/Telegram 聊天机器人驱动 + 酒馆停表解谜） <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></div>
+              <div class="playcard-sub">运营主体：Lattice Ltd（英国伦敦，注册号 14004034） | 覆盖：英/美/澳/加/法/新等 40+ 城市</div>
+            </div>
+            <div class="playcard-price">£15 / 人（最低2张成人票起订，10岁以下儿童免费）</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与提示机制</span><strong>零App、零新界面：全程通过 WhatsApp 或 Telegram 聊天机器人收发线索与答案！</strong>支持发送指令：<code>START</code>开局、<code>HINT</code>要提示、<code>LOST</code>迷路拿详图、<code>SKIP</code>跳过（各享1次免罚时，之后每次加罚10分钟）。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>英国/北美朋友聚会、情侣、家庭及超 1,000 家企业团建（亚马逊/谷歌/BBC等）；更有含3站美食品鉴的高客单价“Food Escapes / Mystery Picnic”美食解谜线。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span><strong>聊天窗口即游戏引擎</strong>（开发极轻、全员拉群或各自收消息皆可）；<strong>进入合作酒馆/咖啡馆休息区（Rest Zone）系统自动暂停计时器</strong>，部分路线还能跟店员对暗号领实体道具与饮品折扣！承诺“玩得不开心全额退款”。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴（极高价值！）：</strong>① 早期 MVP 直接用微信服务号/企微机器人对话做极低成本验证；② <strong>休息区自动停表+合作店员对暗号拿福利</strong>的体验峰值设计；③ 升级“解谜+3家地道小店试吃券”拉高客单价。<br><strong>不可借鉴：</strong>按人头硬收 £15 在国内纯自助无实物场景下偏贵，易遭遇“1人买票截图发群里白嫖”。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程（以伦敦《The City》4.7km 路线为例）：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">按人头购票可延后选日</span><div class="h-step-desc">订 ≥2 张票(£15/人)，支持“Choose date later”，Stripe结账</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">后台拆队绑手机号</span><div class="h-step-desc">登录网页 Dashboard 拆分为2–8人小队，录入队名与队员手机号</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">发 START 激活机器人</span><div class="h-step-desc">抵达圣保罗站出口，在 WhatsApp/Telegram 回复 START 开始计时</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">聊天破译+酒馆停表</span><div class="h-step-desc">按隐晦方位找罗马城墙等线索回消息；进推荐老酒馆自动停表小酌</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">罚时结算与月度抽奖</span><div class="h-step-desc">抵达伦敦塔终点算出含罚时净成绩上榜，发视频@官方赢月度奖品</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 海外卡片 4：ClueKeeper -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">海外卡片 ④ ClueKeeper（硬核解谜猎人引擎与专业赛事工具平台） <span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></div>
+              <div class="playcard-sub">运营主体：ClueKeeper LLC（美国旧金山湾区） | 覆盖：北美为主的自助路线 + 全球大型线下解谜赛（DASH / Puzzle Hunt）</div>
+            </div>
+            <div class="playcard-price">平台抽成制：自助线抽成 ≤$5/队 + 支付通道费；主持赛事固定 $10/队（创作者自主定票价，常见 $15–$40/队）</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与提示机制</span><strong>高度专业化验证：</strong>支持线性（Linear）与乱序自由抢点（Scramble）双模式；每题可单独配 GPS 强制围栏 + 启动码 + 离线无网包 + Zappar AR + <strong>随时间自动贬值直至免费的动态提示系统</strong>。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>硬核解谜发烧友（Puzzle enthusiasts，需带纸笔、剪刀、查资料）、硅谷科技公司大型烧脑团建（Google/Palantir/Stanford 等长期客户）。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>“由专业解谜设计师为设计师打造”的工业级引擎：支持子母题（Mini-hunt）、部分答案阶段确认（Partial answers，“方向对了继续深挖！”）、定时自动广播消息与完全离线游玩。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>① <strong>“部分答案中间态反馈”</strong>（玩家输对一半关键词时提示“接近了！再看看它右边的字”，体验极佳）；② 提示消耗积分随卡关时长递减。<br><strong>不可借鉴：</strong>工具界面偏极客简陋、重度烧脑题受众在大众旅游市场太窄。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">购票领 Hunt Code</span><div class="h-step-desc">在创作者页或平台购票，邮件获取唯一队伍兑换码</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">预下载离线题目包</span><div class="h-step-desc">装 ClueKeeper App 输码下载整包（防信号盲区）并拉队友入队</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">GPS/启动码开题</span><div class="h-step-desc">站进指定 GPS 半径或输入现场 Start Code 触发单题独立计时器</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">多阶推演与动态提示</span><div class="h-step-desc">输入中间词获阶段确认，超时未解提示费自动降为0分防死局</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">标准杆积分榜</span><div class="h-step-desc">按标准时间（Par time）与提示扣分结算总榜，完赛后解锁全榜</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 海外卡片 5：Actionbound -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">海外卡片 ⑤ Actionbound（教育/博物馆/企业 B2B SaaS 优先的多媒体寻宝工具） <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></div>
+              <div class="playcard-sub">运营主体：Actionbound GmbH（德国柏林，2012） | 覆盖：德语区及欧美数万所学校、图书馆、植物园与企业</div>
+            </div>
+            <div class="playcard-price">C端游玩免费；个人非商用免费（私密线€7/条）| 教育 €49.58–€579.83/年 | 商用PRO €350(50人次)–€2,250(2500人次)/年</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与提示机制</span>App 扫描起点二维码启动（支持馆内免费 Wi-Fi 预加载离线包，完赛有网时再上传成绩）；含信息页、单选/多选/估数问答、GPS找点、拍照/录音创意任务及 <strong>Switch 条件分支开关</strong>。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span><strong>买单方不是C端散客，而是B端组织者</strong>（博物馆社教部、公立图书馆、大学教师、企业培训部），按年度账号或完赛人次包（Bound players，完赛才扣额度，未用完续费可结转）采购。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>把复杂的游戏化导览做成跟 PPT 一样简单的模块化编辑器 + PDF 起点海报自动生成（如汉诺威皇家花园直接把二维码印在入口大厅供游客免费扫 <span class="ev ev-test">亲测体验</span>）。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>当 C 端散客获客贵时，把同一套小程序引擎打包卖给<strong>本地博物馆/古镇街区/研学机构/企业团建</strong>按“人次包”收 B 端年费，现金流极稳。<br><strong>不可借鉴：</strong>公开地图上的 UGC 免费路线质量参差不齐，缺乏叙事沉浸感，无法直接向 C 端收高价门票。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程（实测《Great Garden tour》与《Traveling Without Moving》页）：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">扫海报二维码</span><div class="h-step-desc">在景区大厅或网页 Start Guide PDF 上用 App 扫专属二维码</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">Wi-Fi预载离线包</span><div class="h-step-desc">一键缓存音频/图片，填昵称开始（户外没信号也能流畅走完全程）</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">坐标罗盘+混合任务</span><div class="h-step-desc">按指向罗盘走到10个点位，完成问答计分与拍照/录制创意任务</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">条件分支触发</span><div class="h-step-desc">根据得分或任务完成情况由 Switch 动态触发隐藏加分关或提前结算</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">上传作品墙与五维评分</span><div class="h-step-desc">联网上传成绩进 Highscore 榜与玩家照片墙，按趣味/难度等5维打分</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>把海外五家的精华浓缩成一套打法——用 <strong>Secret City Trails 的免下载小队一口价</strong> + <strong>Questo 的双人约会推理叙事与扣分提示</strong> + <strong>CityDays 的合作咖啡馆停表对暗号体验</strong> 做 C 端标杆，同时预留 <strong>Actionbound 式的按人次包 B 端团建/研学报价单</strong> 回收大额现金流。
+        </div>
+      </div>
+    </details>
+
+    <div class="module-takeaway">
+      <span class="label">模块A 总结判断（对2人OPC意味着什么）</span>
+      海外已充分验证“把城市街道变成2小时低成本私密社交解谜场”是真实且高毛利的需求，但 Questo 早期靠全球旅游 OTA 与英文 SEO 冷启动的流量红利在国内不存在；2人 OPC 必须跳过“做双边平台”的陷阱，直接切入 Questo 后期最赚钱的“本地周末约会/亲子标准化悬疑路线 + 街区咖啡小店联动”。
+    </div>
+  </section>
+  <!-- ==================== 模块 B ==================== -->
+  <section class="module-block" id="module-b">
+    <div class="module-kicker">Module B · China Domestic Market &amp; Compliance Thresholds</div>
+    <h2 class="module-title">模块B：国内市场对标与小程序/APP 合规硬门槛</h2>
+
+    <!-- B1 -->
+    <details class="sub-module" open id="b1">
+      <summary>
+        <span>B1. 国内同类产品全景清单（覆盖7大场景）+ 5款代表产品深度玩法卡片</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <p>
+          在国内市场，如果只搜“城市探索 App”，会误以为赛道一片空白；但一旦按<strong>“解谜书+小程序、城市实景剧本游SaaS、LBS户外打卡奖牌赛、旅行社人文解谜Citywalk、街区更新寻宝、景区剧情语音导览、户外定位社交”</strong>七大真实消费场景交叉扫描，会发现国内玩家早已演化出与海外截然不同的本土变现形态 <span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span>。
+        </p>
+
+        <h4>1. 国内 8 款代表性同类产品全景扫描清单</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>产品名称</th>
+                <th>所属细分场景</th>
+                <th>运营主体</th>
+                <th>核心玩法形态</th>
+                <th>变现模式与定价</th>
+                <th>覆盖城市/场景与规模信号</th>
+                <th>体验入口</th>
+                <th>证据等级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 奥秘之家<br>（《谜宫》系列 /《地铁逃脱》）</td>
+                <td>博物馆/城市交通实景解谜书 + 数字核验</td>
+                <td>北京奥秘之家文化科技有限公司</td>
+                <td>高质感实体道具线索包 + 线上APP/小程序走位搜证与分支剧情判定（支持现场实景玩或居家云还原）</td>
+                <td><strong>卖实体书免线上费：</strong>单套 ¥168–¥368（摩点众筹预售+电商发售）；后转型《山河旅探》买断制游戏</td>
+                <td>故宫、北京地铁、上海等；获<strong>米哈游连续两轮投资</strong>，《谜宫》三本书累计营收达 <strong>1.5亿元</strong>，其余解谜书年入千万元级</td>
+                <td>「奥秘之家」/「谜宫」小程序与APP、摩点网</td>
+                <td><span class="ev ev-media">媒体报道</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">② 新游纪<br>（探城纪 / 漫游寻迹 / 城市定向赛 / 超能呜啦噜）</td>
+                <td>城市实景剧本杀 / 文旅二消 / AR定向 SaaS</td>
+                <td>新游纪研学教育（乌鲁木齐）有限公司</td>
+                <td>微信小程序免下载扫码即玩；含21种打卡解谜任务（GPS/2米RTK/二维码/NFC/Kivicube AR/AI导游/阵营对抗）</td>
+                <td><strong>B2B SaaS为主+C端订阅：</strong>漫游寻迹SaaS ¥5,000–30,000/月（私有化¥8万+，全案¥3–15万）；探城纪C端 ¥0体验 / ¥39.9/月，机构版 ¥8–50万/年</td>
+                <td>2023年起步，官方披露已落地 <strong>20+ 城市</strong>（含北京中轴线/上海外滩等场景），累计 <strong>5,000+ 同场竞技玩家</strong></td>
+                <td>微信搜「探城纪」「漫游寻迹」小程序及官网 <code>xin-youji.com</code></td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ 两步路<br>（两步路赛事助手 + 户外助手）</td>
+                <td>城市徒步打卡赛 / 定向越野挑战</td>
+                <td>深圳市两步路信息技术有限公司</td>
+                <td>选城市步道分段（每段2个GPS点，不限正反穿与多日分段），到位点击签到+轨迹配速校验（1–7.5km/h）冲净成绩榜</td>
+                <td><strong>“0元报名引流 + 付费加购实体纪念奖牌 + VIP会员”</strong>（会员 ¥18–32/月，¥198/年；B端赛事技术服务）</td>
+                <td>覆盖深圳鲲鹏径、香港麦理浩径、徽州古道及全国数百城；国内头部户外LBS平台，线上常驻60+场活跃打卡赛</td>
+                <td>微信小程序「两步路赛事助手」/「两步路」APP / <code>event.2bulu.com</code></td>
+                <td><span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ 游侠客 Citywalk<br>（如《探秘大上海》外滩解谜专线）</td>
+                <td>人文解谜微旅行 / 亲子与青年社交</td>
+                <td>浙江游侠客国际旅行社有限公司</td>
+                <td>专业人文领队带队 + 社科院出版《探秘大上海》实体探秘书与史料票据线索包 + 手电筒现场寻访建筑符号</td>
+                <td><strong>按场次售卖活动票：</strong>常见 Citywalk 单场约 ¥88–¥198/人（含领队讲解、保险与实体解谜物料包）</td>
+                <td>上海、杭州、北京、成都、广州等一二线核心文化街区；国内头部主题旅游社交平台</td>
+                <td>微信小程序「游侠客」/ 游侠客 APP</td>
+                <td><span class="ev ev-media">媒体报道</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 上海街区轻量化解谜代表<br>（ChillingOut浦江解谜 / WE武夷街区寻宝）</td>
+                <td>城市更新街区寻宝 / 独立团队轻解谜</td>
+                <td>高校及00后独立文创策划团队（街区办/商户合作）</td>
+                <td>6页纸质手册/街区地图 + 线上后台实时校验答案发下一条线索 + 扫码触发AR彩蛋 + 合作小店领建筑冰箱贴</td>
+                <td><strong>C端低价活动票（约¥39–99）或街道办/商业体更新经费买单</strong>（商户免费入驻获客引流）</td>
+                <td>上海武夷路（MIX320/翡悦里等6大藏宝点）、黄浦江两岸（陆家嘴-轮渡-豫园4万步长线）；单场数十至百人级口碑传播</td>
+                <td>线下市集/起点发放 + 微信端H5/小程序核验线索</td>
+                <td><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑥ 国企/城市交通文创解谜<br>（如《津奇地铁谜踪》）</td>
+                <td>城市地铁实景解谜 / 文创众筹二消</td>
+                <td>天津地铁文创等地方交通文创主体</td>
+                <td>依托真实地铁站点公共艺术与站厅细节，实体文创车票/手册配合小程序线上答题过关</td>
+                <td><strong>摩点众筹预售 + 线下文创店零售</strong>（《津奇地铁谜踪》摩点单项目众筹 ¥22,728，达成率 227%）</td>
+                <td>单城市轨道交通线网；验证了小体量单城主题众筹几百份即可快速回本</td>
+                <td>摩点网预售 + 配套微信小程序</td>
+                <td><span class="ev ev-media">媒体报道</span><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑦ 三毛游<br>（及驴迹导游等剧情语音导览）</td>
+                <td>景区/博物馆 GPS 情景剧导览</td>
+                <td>广州三毛信息科技有限公司</td>
+                <td>室外GPS自动定位播报 + 室内展品编码搜索，讲解中穿插历史人物情景剧演绎</td>
+                <td><strong>单景区解锁 / 虚拟币充值（¥98–¥2,298档） / 联合会员订阅 + 景区B端定制</strong></td>
+                <td>覆盖全国及海外数千家景区博物馆；已成熟但纯听觉无解谜交互，正面临高德/携程及免费AI导览挤压</td>
+                <td>微信小程序「三毛游」/ 三毛游 APP</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑧ 粗行<br>（及同城俱乐部“公园躲猫猫”）</td>
+                <td>户外LBS定位对抗 / 年轻人搭子社交</td>
+                <td>同城户外活动搭子小程序平台及俱乐部</td>
+                <td>依托公园绿地与手机实时共享定位（高德/百度群组定位+小程序报名分阵营），70–100人开展2小时猫鼠追逐</td>
+                <td><strong>单场活动报名费（通常 ¥29.9–¥69/人，含领队组织、袖标道具与奖品）</strong></td>
+                <td>上海世纪公园等一二线大公园；头部单俱乐部每周1–2场，累计参与近万人次</td>
+                <td>微信小程序「粗行」躲猫猫专区 / 小红书同城群</td>
+                <td><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. 国内 5 款核心竞品深度“玩法卡片 + 横向步骤条”拆解</h4>
+
+        <!-- 国内卡片 1：奥秘之家 -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">国内卡片 ① 奥秘之家《谜宫》/《地铁逃脱》（“实体道具书 + 线上小程序/APP”天花板） <span class="ev ev-media">媒体报道</span><span class="ev ev-doc">官方文档</span></div>
+              <div class="playcard-sub">主体：北京奥秘之家文化科技有限公司 | 场景：故宫实地/北京地铁实景 + 居家双兼容</div>
+            </div>
+            <div class="playcard-price">实体书买断 ¥168–¥368（线上软件免费解锁，无二次内购）</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与防卡关机制</span>扫书中专属防伪激活码绑定账号 → 结合故宫现场牌匾/地铁站台实景与包内40+件仿真古籍宣纸/车票道具折剪拼合 → 在线上对话框输入谜底触发下一章剧情；内置多层锦囊提示与“不在现场时的实景全景图兜底”。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>文博爱好者、情侣、亲子家庭、推理玩家；<strong>国内用户极愿为“拿在手里沉甸甸的40件精美实体道具+顶级文化IP收藏感”付200元高价</strong>，而不仅为一段代码付费。</div>
+            <div class="playcard-cell"><span class="k">核心优势与创始人复盘痛点</span><strong>优势：</strong>彻底绕开游戏版号审批（走图书出版/文创实物销售）且客单价是纯线上10倍！<br><strong>痛点（创始人徐奥林自述）：</strong>重装帧与IP授权吞噬毛利，印刷厂压货占用现金流，销量预估不准易积压库存 <span class="ev ev-media">媒体报道</span>。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>“实物付费 + 小程序免费配套核验”的合规与溢价思路！但必须把重装帧图书降维成<strong>“单份成本 ≤5 元的牛皮纸火漆信封轻量线索卡（按百份数码快印零库存）”</strong>。<br><strong>不可借鉴：</strong>千万别碰出版书号申请与几千套起印的重精装盒装压货。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">摩点众筹/电商购书</span><div class="h-step-desc">下单收到含线装书、地图、毛笔/铜钱等几十件道具的实体包</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">扫码绑号激活</span><div class="h-step-desc">打开配套小程序/APP扫一书一码激活章节语音与互动对话界面</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">赴实景或开全景</span><div class="h-step-desc">带书走进故宫/地铁站对应点位（异地玩家可切线上实景图模式）</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">道具×建筑交叉解谜</span><div class="h-step-desc">把透明线索卡叠在现场石碑/地图上破译文字，输入系统判分</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">多分支结局与珍藏</span><div class="h-step-desc">根据抉择达成不同历史结局，生成通关证书，实体道具留作纪念</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 国内卡片 2：新游纪 -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">国内卡片 ② 新游纪 · 探城纪 &amp; 漫游寻迹（纯微信小程序实景剧本游 / 文旅 SaaS） <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></div>
+              <div class="playcard-sub">主体：新游纪研学教育（乌鲁木齐）有限公司 | 场景：景区二消、商业综合体、历史街区、研学与团建（20+城）</div>
+            </div>
+            <div class="playcard-price">C端：免费体验 / ¥39.9月卡 | B端SaaS：¥5,000–30,000/月 | 定制全案：¥3万–15万</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与技术机制</span>微信小程序即扫即玩；集成 GPS/RTK 2米定位、二维码、NFC、Kivicube 图像/云AR、密码锁、找茬、打鼓弹琴小游戏等21种任务及 DeepSeek+Qwen-VL AI伴游，阿里云 MQTT 实时同步阵营对抗。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span><strong>真正主力买单方是景区管委会、商场运营方、研学机构与企业团建方</strong>（急需用7天快速上线的轻资产数字化互动盘活存量空间、拉长游客停留并带动有赞商城/商户核销二消）。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>功能大而全的“军火库式 SaaS 中台”，把户外定向、实景剧本杀、AR寻宝、安全电子围栏全部模块化封装，主推 B2B2C 赋能而非自己砸钱买 C 端散客流量。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>看清国内纯数字实景解谜小程序最稳的现金流来自<strong>“给商场开业/古镇节庆/研学营做轻量定制或授权”</strong>。<br><strong>不可借鉴：</strong>2人团队千万别一上来开发“21种任务引擎+9大地图切换+AR+VR”的大后台（官网部分页面甚至留着占位图说明摊子铺太大易分散精力 <span class="ev ev-test">亲测体验</span>）。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程（实测「探城纪 / 城市定向赛」标准4步链路）：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">线下海报扫码进房</span><div class="h-step-desc">在景区/街区扫小程序码，选剧本创建房间或输入离线分享码组队</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">选角领阵营任务</span><div class="h-step-desc">分配侦探/阵营角色，地图点亮首批可探索任务锚点与电子围栏</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">实地走位+多元打卡</span><div class="h-step-desc">走到点位GPS/NFC触发，完成密码锁、AI数字人审讯问答或AR搜证</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">证据合成与阵营PK</span><div class="h-step-desc">收集交易证据卡牌推理多结局，实时刷新队伍积分与排行榜</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">抽奖核销与电子证</span><div class="h-step-desc">完赛生成电子证书，触发积分转盘抽景区商户优惠券线下核销</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 国内卡片 3：两步路赛事助手 -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">国内卡片 ③ 两步路赛事助手（“0元报名分段打卡 + 付费加购实体奖牌”爆款模型） <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span></div>
+              <div class="playcard-sub">主体：深圳市两步路信息技术有限公司 | 场景：城市绿道/山海步道/古道分段自助打卡赛（鲲鹏径、麦理浩径等）</div>
+            </div>
+            <div class="playcard-price">基础参赛 ¥0 免费 | 付费加购实体纪念奖牌（按周发货） | VIP会员 ¥18–32/月</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与防作弊机制</span>报名手机号唯一绑定；每段设 2 个 GPS 打卡点，不限正穿/反穿及多日分段完成；月度挑战赛强制校验运动轨迹与<strong>合理徒步配速（1–7.5 km/h）</strong>，删轨迹或坐车超速直接作退赛处理。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>泛户外徒步人群、周末遛弯市民、奖牌收集控；<strong>免费零门槛先把几千人拉进赛道，走完几小时付出汗水后，用户极愿花几十元买一块高颜值金属实体完赛奖牌犒劳自己（沉没成本效应）！</strong></div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>把一条长路线切分为 10–20 个独立分段降低畏难情绪（既可报单段也可报全程）；实时显示“最近报名头像条 + 净成绩排行榜（分个人/队伍/男女）”，完赛立得电子证书与点亮 APP 专属勋章。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴（极契合国内人性！）：</strong>① <strong>“免费试玩首段 / 低门槛入局 + 付费解锁高颜值金属徽章/纪念币包邮或终点自提”</strong>；② 不限打卡顺序的散点探索模式防拥堵。<br><strong>不可借鉴：</strong>纯轨迹签到无剧情故事，缺乏情侣破冰与文化叙事溢价。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程（实测《深圳鲲鹏径 / 12月徒步达人赛》详情与排行榜链路）：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">小程序0元选段报名</span><div class="h-step-desc">弹窗勾选单段或全程组别（¥0），可同步勾选付费加购实体纪念奖牌</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">进起点围栏点签到</span><div class="h-step-desc">打开「两步路赛事助手」小程序或APP开启轨迹记录，到点点“立即签到”</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">分段自主完赛校验</span><div class="h-step-desc">按 1–7.5km/h 合理步速抵达第二打卡点，系统核验轨迹计算净耗时</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">秒发证书点亮勋章</span><div class="h-step-desc">立即解锁可下载电子完赛证书、点亮账号勋章墙，计入分性别净成绩榜</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">寄送奖牌+发帖抽奖</span><div class="h-step-desc">每周三统一寄出付费实体奖牌；带话题晒2–6张图+证书再抽会员与奖牌</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 国内卡片 4：上海街区轻解谜 -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">国内卡片 ④ 上海街区轻量化寻宝/解谜（WE武夷街区寻宝 &amp; ChillingOut浦江解谜） <span class="ev ev-media">媒体报道</span></div>
+              <div class="playcard-sub">主体：东华大学“WE武夷”团队 / 00后“ChillingOut”独立团队 | 场景：上海武夷路城市更新街区、黄浦江两岸</div>
+            </div>
+            <div class="playcard-price">街区共创免费引流 或 独立活动票约 ¥39–¥99/人（含纸质手册/建筑冰箱贴奖励）</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与互动机制</span>起点领 <strong>6页折页解谜手册/手绘寻宝图</strong>（含飞檐局部老照片与笔记区）→ 选“历史/文化”分支路线 → 实地比对建筑对联（如吴昌硕纪念馆“奉爵称寿”）、乘民国轮渡、询问保安 → 在线上后台输答案秒弹“解谜成功！”并吐出下一站线索。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>一线城市 90/00 后 Citywalk 青年、外地来沪自由行闺蜜；<strong>痛恨短视频碎片化分心，渴望“6小时专注一件事不刷手机”的心流体验与拿到建筑限定冰箱贴的实体获得感</strong> <span class="ev ev-media">媒体报道</span>。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>零重资产布景，完全依托老洋房、城市微更新园区（武夷MIX320/翡悦里）与街角小店；<strong>沿途店主极度欢迎甚至未开业就主动申请成为藏宝点</strong>（天然获得精准年轻客流与社媒曝光）。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>这就是 2人 OPC 最接近满分的本土原型！</strong>6页精印折页+小程序即时反馈彻底补齐了传统解谜书“无提示无即时反馈”的短板，又让沿街咖啡馆/买手店抢着免费当你的线下起点发卡点！<br><strong>避坑点：</strong>单线 4 万步/6 小时对大众太累，商业化标准线应控制在 <strong>2–3 公里、90–120 分钟（8,000步内）</strong>。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程（据上观新闻实地跟访还原）：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">起点/市集领6页手册</span><div class="h-step-desc">拿纸质线索图与笔记册，线上选“历史/文化”路线领首条线索</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">破译交通与地标谜</span><div class="h-step-desc">猜出“陆家嘴中心绿地”与“民国轮渡”自行换乘抵达目标街区</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">比对飞檐对联石刻</span><div class="h-step-desc">拿手册局部图现场找门头对联与石碑字样，查资料/问路人破题</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">后台秒判+偶遇好店</span><div class="h-step-desc">线上输答案获“解谜成功”正反馈，顺路走进从未进过的天台咖啡馆</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">兑建筑冰箱贴晒圈</span><div class="h-step-desc">集齐点位在合作小店兑换限定建筑冰箱贴，发朋友圈晒步数与战果</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 国内卡片 5：游侠客人文解谜 Citywalk -->
+        <div class="playcard">
+          <div class="playcard-head">
+            <div>
+              <div class="playcard-title">国内卡片 ⑤ 游侠客 · 外滩《探秘大上海》人文解谜 Citywalk（重服务领队+道具包） <span class="ev ev-media">媒体报道</span><span class="ev ev-doc">官方文档</span></div>
+              <div class="playcard-sub">主体：浙江游侠客国际旅行社有限公司（持旅行社牌照） | 场景：上海外滩万国建筑群等核心人文街区</div>
+            </div>
+            <div class="playcard-price">单场拼团票约 ¥98–¥198 / 人（固定排期，满员发团，含领队、探秘书与手电筒道具）</div>
+          </div>
+          <div class="playcard-grid">
+            <div class="playcard-cell"><span class="k">验证与交付机制</span>按排期报名进微信群 → 集合发《探秘大上海》地图封面探秘书+仿古史料文书票据包+小型手电筒 → 领队控场引导在建筑外立面找隐藏符号，2小时走完核心段，剩余谜题留给玩家课后自行探索。</div>
+            <div class="playcard-cell"><span class="k">目标人群与买单理由</span>单身社交青年、重视人文深度讲解的中产亲子家庭；愿意为“专业领队生动的控场组织 + 认识同频新朋友 + 精良史料道具包”付百元票价。</div>
+            <div class="playcard-cell"><span class="k">核心产品特色</span>用“真人领队+实体道具”解决了纯讲史 Citywalk 枯燥走神的问题；但也暴露了两个短板：一是部分使用中办公建筑无法近距离入内，二是<strong>强依赖领队排期与旅行社资质，单团人数封顶无法指数级扩容</strong>。</div>
+            <div class="playcard-cell"><span class="k">对2人OPC可借鉴 vs 不可借鉴</span><strong>可借鉴：</strong>早期第1个月可用“主理人亲自带走2场内测团”零距离观察玩家卡在哪、哪句台词最好笑；以及配一个“紫外线小手电/红色滤光片”低成本神级仪式感小道具（批发价仅 ¥1.5）！<br><strong>不可借鉴：</strong>正式商业化后绝不能依赖真人带队（一来锁死产能，二来跨区组团包价游需办《旅行社业务经营许可证》）。</div>
+          </div>
+          <div class="playcard-step-wrap">
+            <div class="playcard-step-label">单次完整玩家流程：</div>
+            <div class="h-steps">
+              <div class="h-step"><span class="h-step-num">1</span><span class="h-step-title">小程序选排期购票</span><div class="h-step-desc">选周末场次付款，满额成团，提前拉微信出行群通知集合点</div></div>
+              <div class="h-step"><span class="h-step-num">2</span><span class="h-step-title">集合领书与小手电</span><div class="h-step-desc">领队签到发放展开即地图的解谜书、史料票据包及探秘小手电</div></div>
+              <div class="h-step"><span class="h-step-num">3</span><span class="h-step-title">建筑符号搜寻互动</span><div class="h-step-desc">2小时内跟随动线在外滩老建筑寻找石雕符号，比对史料解开悬念</div></div>
+              <div class="h-step"><span class="h-step-num">4</span><span class="h-step-title">领队复盘揭秘历史</span><div class="h-step-desc">领队串联真实近代史背景，解答无标准答案册的疑难细节</div></div>
+              <div class="h-step"><span class="h-step-num">5</span><span class="h-step-title">留白延伸自主二刷</span><div class="h-step-desc">书中剩余未走完支线供玩家改日带朋友结合小程序自主探索</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>国内市场没有跑出“中国版纯线上 Questo”，不是没人试，而是纯数字路线在小红书免费攻略面前收不上价；跑通赚钱的全是<strong>“轻数字小程序 + 高仪式感轻实物（线索信封/滤光片/金属奖牌）或 B端景区街区买单”</strong>。
+        </div>
+      </div>
+    </details>
+
+    <!-- B2 -->
+    <details class="sub-module" open id="b2">
+      <summary>
+        <span>B2. 国内外商业化对照：为什么纯搬 Questo 会水土不服？（三栏决策矩阵）</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <p>
+          把 Questo 的 7 项商业化机制放进国内微信/支付宝与小红书生态逐一过筛，造成中外差异的底层原因有四条：① <strong>免费攻略供给密度差异：</strong>小红书上任意一条国内老街都有上千篇精确到门牌号和机位的免费 Citywalk 图文，纯靠“路线信息差”收费在国内完全失灵 <span class="ev ev-infer">合理推断</span>；② <strong>“无实物不付费”的消费锚点：</strong>2026年国内 Z 世代文旅消费调研显示，<strong>58.65% 消费者愿为“文创/手作实体体验”额外付费，仅 8.65% 愿为纯虚拟 AR/科技互动付费</strong> <span class="ev ev-media">媒体报道</span>；③ <strong>防盗版与账号生态差异：</strong>闲鱼/拼多多上极易出现 1.99 元倒卖纯静态截图或网页链接的黑产；④ <strong>平台支付与抽成规则差异：</strong>国内微信小程序严禁外跳 H5/公众号绕开虚拟支付，iOS 端走 Apple IAP 抽成 12% 且结算账期长达 45–60 天 <span class="ev ev-doc">官方文档</span>。
+        </p>
+
+        <div class="matrix-3col">
+          <!-- 可借鉴 -->
+          <div class="matrix-col matrix-col-ok">
+            <div class="matrix-col-head">第一栏：可直接借鉴（国内已验证可行）</div>
+            <div class="matrix-col-body">
+              <div class="matrix-item">
+                <strong>1. 双人/小队打包一口价锚点 <span class="ev ev-test">亲测体验</span></strong>
+                默认推“双人约会包（¥59–¥79）”或“2–5人小队包（¥99–¥129）”，对标两杯喜茶或半张密室票，降低人均价格感知。
+              </div>
+              <div class="matrix-item">
+                <strong>2. 随时出发 + 进店自动停表机制 <span class="ev ev-doc">官方文档</span></strong>
+                无需预约场次、随时暂停进咖啡馆歇脚，直击国内周末“不想赶时间、想松弛逛吃”的微度假刚需。
+              </div>
+              <div class="matrix-item">
+                <strong>3. 首页10秒免登录互动试玩题 <span class="ev ev-test">亲测体验</span></strong>
+                进入小程序首屏先玩1道街景/证词矛盾推理题，利用“蔡格尼克记忆效应”把普通访客转化为付费玩家。
+              </div>
+              <div class="matrix-item">
+                <strong>4. 局内提示免费扣分、绝不二次收费 <span class="ev ev-doc">官方文档</span></strong>
+                保障100%完赛率与口碑，靠净耗时排行榜区分硬核玩家与休闲玩家。
+              </div>
+              <div class="matrix-item">
+                <strong>5. B2B 轻团建 / 研学按人次包售卖 <span class="ev ev-test">亲测体验</span></strong>
+                面向10–50人企业部门工会/教培研学提供“可开发票+专属实时排行榜”标准化团购包，高客单高毛利。
+              </div>
+            </div>
+          </div>
+
+          <!-- 需改造 -->
+          <div class="matrix-col matrix-col-adapt">
+            <div class="matrix-col-head">第二栏：必须本土化改造（不改必卡壳）</div>
+            <div class="matrix-col-body">
+              <div class="matrix-item">
+                <strong>1. 载体：独立 App → 微信小程序为主 <span class="ev ev-test">亲测体验</span></strong>
+                国内街头让用户下载 100MB 新 App 流失率超 80% <span class="ev ev-infer">合理推断</span>；必须改成<strong>微信小程序扫码秒开</strong>，配合公众号服务通知召回。
+              </div>
+              <div class="matrix-item">
+                <strong>2. 交付物：纯数字解锁 → “小程序 + 轻实物线索封/完赛徽章/咖啡券” <span class="ev ev-media">媒体报道</span></strong>
+                加上成本 ¥4–¥8 的牛皮纸火漆信封（含折页地图、红色滤光卡、金属徽章，支持顺丰包邮或起点合作咖啡馆自提送美式折扣），既把客单价稳在 ¥59–¥89，又能走<strong>实物电商微信支付（0.6%费率，T+1/T+7快速结算，无iOS苹果税）</strong>，还彻底防闲鱼截图盗版！
+              </div>
+              <div class="matrix-item">
+                <strong>3. 获客：Google SEO/海外OTA → 小红书同城KOC + 街区独立咖啡馆共创 <span class="ev ev-media">媒体报道</span></strong>
+                国内搜索流量在小红书与大众点评/美团、抖音团购；把起点设在精品独立咖啡馆，立一块复古桌面侦探立牌即天然精准获客。
+              </div>
+              <div class="matrix-item">
+                <strong>4. 订阅年卡：$59.99全球年卡 → 同城3线联票 / 季度礼赠卡 <span class="ev ev-infer">合理推断</span></strong>
+                单城起步阶段路线少，推年卡无意义；应改为“买第1条完赛立减¥20解锁第2条”或“同城3大街区联票¥128”。
+              </div>
+            </div>
+          </div>
+
+          <!-- 不可行 -->
+          <div class="matrix-col matrix-col-no">
+            <div class="matrix-col-head">第三栏：国内不可行（合规与商业死胡同）</div>
+            <div class="matrix-col-body">
+              <div class="matrix-item">
+                <strong>1. 冷启动期开放 UGC 多边创作者分账平台 <span class="ev ev-doc">官方文档</span></strong>
+                一方面多方入驻撮合分账涉及平台型《增值电信业务经营许可证（EDI/ICP）》与二清合规红线；另一方面无流量时招不到优质创作者，劣质稿直接毁掉品牌。
+              </div>
+              <div class="matrix-item">
+                <strong>2. 小程序内诱导跳公众号/H5/个人微信转账绕开虚拟支付 <span class="ev ev-doc">官方文档</span></strong>
+                《微信小程序平台运营规范》第 2.5.13 条明令禁止，一经发现阶梯封禁 iOS 支付、搜索直至封号。
+              </div>
+              <div class="matrix-item">
+                <strong>3. 选“小游戏/游戏”类目去死磕游戏版号做内购 <span class="ev ev-doc">官方文档</span></strong>
+                版号周期 6–12 个月、出版社申报服务费 2–5 万元且前置要求 ICP 证（100万注册资本+3人社保），2人 OPC 还没上线资金链就断了，且微信游戏类目一旦选定<strong>永久不可改回普通小程序类目</strong>。
+              </div>
+              <div class="matrix-item">
+                <strong>4. 强制分享朋友圈解锁下一关 / 超5人裂变组团 <span class="ev ev-doc">官方文档</span></strong>
+                直接触发《运营规范》第 2.5.1 条“滥用分享行为”（强制分享解锁、组队分享超5人），会被立即封禁分享与二维码识别能力。
+              </div>
+              <div class="matrix-item">
+                <strong>5. CluedUpp 式重买量“虚假大型户外活动” <span class="ev ev-media">媒体报道</span></strong>
+                国内小红书/抖音避雷帖传播极快，一旦宣传像实景有NPC、到场只是看手机网页，三天内就会被差评冲垮并引发平台交易投诉风控冻结商户号。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>把产品定义为<strong>“城市文化街区自助探索文创包（含小程序数字伴游工具）”</strong>而不是“手机网游”，这一念之差直接决定了你们是“花5000元第4周合规收钱”，还是“花8万元等1年死在版号审批路上”。
+        </div>
+      </div>
+    </details>
+
+    <!-- B3 -->
+    <details class="sub-module" open id="b3-compliance">
+      <summary>
+        <span>B3. 资质与类目硬门槛：微信 &amp; 支付宝官方规则逐条核验与合规时间轴</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <p>
+          本节所有结论均严格依据微信开放文档（2026年11–12月最新修订版）、支付宝开放平台文档中心（2026年6–8月修订版）及工信部/国家新闻出版署现行行政许可规定核查，绝无模糊地带。
+        </p>
+
+        <h4>1. 小白必懂的 5 个核心资质名词、成本与周期（是什么 / 为什么重要 / 花多少钱 / 等多久）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>资质名称</th>
+                <th>大白话解释：这是什么、为什么重要？</th>
+                <th>法定前提条件（2人OPC卡点）</th>
+                <th>官方费用 vs 市场代办成本</th>
+                <th>办理周期</th>
+                <th>依据来源与官方链接</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 小程序备案<br>（工信部 ICP 备案）</td>
+                <td>相当于小程序的“联网户口登记”。<strong>所有微信/支付宝小程序上架前100%强制必做</strong>，不备案无法发布上线；服务器域名也必须完成ICP备案。</td>
+                <td>个人身份证 或 个体户/企业营业执照均可办理；<strong>注意：微信与支付宝不支持同时并发提交备案，必须等前一个平台管局审核出结果后才能提下一个</strong>。</td>
+                <td>官方 <strong>¥0</strong>（买国内云服务器通常免费提供域名备案幕布与接入）</td>
+                <td>平台初审 <strong>1–2个工作日</strong> + 属地省通信管理局审核 <strong>1–20个工作日</strong>（通常 5–12 个工作日办结）</td>
+                <td><span class="ev ev-doc">官方文档</span> 微信《小程序备案操作指引》(<code>developers.weixin.qq.com/miniprogram/product/record/record_guidelines.html</code>)；支付宝《电脑端备案操作指引》(<code>opendocs.alipay.com/mini/0adg3d</code>)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">② 微信认证 &amp;<br>微信支付/虚拟支付商户号</td>
+                <td>平台核验运营主体真实性并开通收钱权限的门票。不做认证无法调用支付接口。</td>
+                <td>个人主体可认证（2026年11月起仅「工具」类目个人可开虚拟支付，月限额10万）；个体户/企业认证可开普通微信支付+全终端虚拟支付。</td>
+                <td>微信官方认证年费：<strong>个人 ¥30/年；企业/个体工商户 ¥300/年</strong>；商户号开通 ¥0</td>
+                <td>微信认证 <strong>1–3个工作日</strong>；虚拟支付签约审核：个人约5分钟–1天，企业/个体户 <strong>1–7个工作日</strong></td>
+                <td><span class="ev ev-doc">官方文档</span> 微信《虚拟支付：企业、个体户》(<code>.../virtual-payment.html</code>，2026-12-17) 及《虚拟支付：个人》(<code>.../virtual-payment/person.html</code>，2026-11-03)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ 计算机软件著作权<br>（简称“软著”）</td>
+                <td>证明代码是你原创写的“版权证”。申请游戏版号的前置必备材料；上架 IAA 广告小游戏（尤其含品牌/英文名）或防抄袭维权时平台也常要求提交。</td>
+                <td>个人或企业均可申请，提交源程序前后各30页代码及操作说明书即可。</td>
+                <td>中国版权保护中心官方规费 <strong>¥0（已取消收费）</strong>；若找代办整材料约 ¥300–¥800</td>
+                <td>自行线上实名提交受理后约 <strong>25–45个工作日（1–2个月）</strong></td>
+                <td><span class="ev ev-doc">官方文档</span> 中国版权保护中心 (<code>ccopyright.com.cn</code>) 计算机软件著作权登记指南</td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ ICP 许可证<br>（第二类增值电信业务经营许可证-互联网信息服务）</td>
+                <td><strong>注意极易与“ICP备案”搞混！</strong>ICP备案是免费登记，ICP许可证是经营性互联网信息服务牌照。申请游戏版号、运营独立收费H5网站、或在支付宝上架虚拟充值游戏商品类目时强制要求。</td>
+                <td><strong>2人OPC最大硬卡点：① 必须是内资有限公司且注册资本 ≥ 100万元；② 必须提供至少 3 名员工近 1 个月本公司社保证明！</strong>（个体户和2人无第3人社保公司办不了）</td>
+                <td>通信管理局行政审批 <strong>¥0</strong>；但凑齐 3 人社保成本 + 代办服务费通常需 <strong>¥2,500–¥6,000</strong>（视省份）</td>
+                <td>材料齐备受理后法定 <strong>40–60个工作日（约2–3个月）</strong></td>
+                <td><span class="ev ev-doc">官方文档</span> 工信部《电信业务经营许可管理办法》（工信部令第42号）第六条；支付宝《小程序商品类目与资质要求》(<code>opendocs.alipay.com/b/0a8p1m</code>)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 国产网络游戏版号<br>（ISBN 出版物号核发单）</td>
+                <td>国家新闻出版署颁发的“游戏合法出版收费准生证”。<strong>凡是选“小游戏/游戏”类目且带内购充值（IAP）的产品，微信和支付宝 100% 强制要求一游一号上传，严禁挂靠共用。</strong></td>
+                <td>前置须已拿齐<strong>软著 + 企业营业执照 + ICP许可证</strong>，且无法自己直报，必须委托持有《网络出版服务许可证》的出版社审读申报，接入中宣部防沉迷实名系统。</td>
+                <td>行政审批 ¥0；但<strong>出版社审读出版服务费市场行情约 ¥20,000–¥50,000/款</strong></td>
+                <td>出版社三审 + 省局 + 国家新闻出版署审批通常 <strong>6–12个月</strong>（极顺畅最快也需 4–6 个月）</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span> 微信小游戏规范、支付宝《小游戏产品介绍》(<code>opendocs.alipay.com/mini-game/repo-02qtxb</code>)、国家新闻出版署审批规程</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. 微信与支付宝四大合规焦点逐一明确裁定（可行 / 不可行判断）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心合规拷问</th>
+                <th>明确裁定</th>
+                <th>官方规则细节、抽成费率与限制条件</th>
+                <th>权威依据文档名</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">Q1：微信小程序做“游戏类目纯内购（IAP）”需要什么？2人OPC能做吗？</td>
+                <td><strong>技术上明确要求全套牌照；对2人OPC启动期【实质不可行】</strong></td>
+                <td>选【游戏/小游戏】类目开内购：强制要求<strong>企业主体 + 游戏版号（ISBN） + 软著 + 小程序备案 + 中宣部防沉迷接入</strong>。耗时 8–14 个月、前置合规成本 3–6 万元，且《微信小程序平台运营规范》2.3.4 明确规定：<strong>“一旦你选择了游戏类目，该类目将不可修改变更为其他小程序类目”</strong>。</td>
+                <td><span class="ev ev-doc">官方文档</span>《微信小程序平台运营规范》2.3.4 &amp; 3.3 (<code>developers.weixin.qq.com/minigame/product/</code>)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Q2：微信小程序只做“纯广告变现（IAA）”，个人主体能不能做？能做什么类目？</td>
+                <td><strong>【明确可行】，但客单与场景极受限</strong></td>
+                <td>
+                  • <strong>路径A（个人IAA微信小游戏）：</strong>个人身份证 + 小程序备案 + 平台小游戏作品备案（建议配软著）即可免版号上架，累计 <strong>500名独立访客</strong> 开通流量主接激励视频广告（解锁提示/支线）；<strong>严禁任何充值内购</strong>，且监管层面无版号网游仍存后续专项抽查要求补版号风险。<br>
+                  • <strong>路径B（个人普通小程序+广告/工具虚拟支付）：</strong>个人主体开放【工具】、【旅游服务（如旅游攻略）】、【体育】、【生活服务】部分子类目；且 2026-11-03 新规向<strong>含【工具】类目的已认证备案个人小程序开放虚拟支付（月收款限额10万元）</strong>，不支持电信许可类信息发布平台。
+                </td>
+                <td><span class="ev ev-doc">官方文档</span>《小程序开放的服务类目》个人主体表 (<code>.../miniprogram/product/material/</code>)；《虚拟支付：个人》(<code>.../virtual-payment/person.html</code>)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Q3：支付宝小程序/小游戏开“游戏内购”准入条件是什么？版号+ICP是否硬性要求？</td>
+                <td><strong>【硬性要求】，无版号绝对不可开游戏内购</strong></td>
+                <td>
+                  • <strong>支付宝小游戏：</strong>仅支持<strong>支付宝企业账号</strong>（个人/个体户不准入内购小游戏），接入内购<strong>硬性要求拥有游戏版号（ISBN核发单）+ 游戏软著</strong>，收单手续费 1.0%。<br>
+                  • <strong>支付宝普通小程序售卖数字游戏充值/虚拟商品：</strong>《小程序商品类目与资质要求》明确要求同时提交：①<strong>《增值电信业务经营许可证》(ICP证)</strong> + ②<strong>《网络游戏电子出版物审批》(游戏版号)</strong> + ③<strong>《游戏软件著作权登记证书》</strong>。
+                </td>
+                <td><span class="ev ev-doc">官方文档</span> 支付宝《小游戏产品介绍》(<code>opendocs.alipay.com/mini-game/repo-02qtxb</code>，2026-08-13)；《小程序商品类目与资质要求》(<code>opendocs.alipay.com/b/0a8p1m</code>)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Q4（核心关键）：不选游戏类目，走“文旅/活动/工具/商家自营”类目能否合法绕开游戏版号？代价是什么？</td>
+                <td><strong>【明确可行】（国内同行通行做法），但必须严守3条产品形态红线并承担对应代价</strong></td>
+                <td>
+                  国内「新游纪」「三毛游」「两步路」「奥秘之家」小程序均非“小游戏”而是普通小程序 <span class="ev ev-test">亲测体验</span><span class="ev ev-doc">官方文档</span>。可选两条合规路径：<br>
+                  • <strong>路径1（纯线上解锁 — 走【旅游服务-旅游攻略/景区服务】或【工具】类目 + 接入小程序虚拟支付）：</strong>个体户或有限公司均可开通，无需版号。<strong>代价有3点：</strong>① <strong>形态受限与审核风险：</strong>界面与名称严禁包装成“RPG打怪/抽卡/角色养成/剧本杀网游”，必须定位为“城市文化自助导览/互动路线攻略/定向打卡工具”，否则触发《运营规范》2.5.7“类目不符”会被驳回下架；② <strong>苹果税抽成：</strong>调用 <code>wx.requestVirtualPayment</code> 时，Android/鸿蒙当前优惠费率 <strong>1%</strong>（标准10%），<strong>iOS 端强制路由 Apple 支付扣 12% 苹果佣金</strong>；③ <strong>iOS 超长账期压资金：</strong>安卓 T+3 结算，而 <strong>iOS 订单苹果在自然月结束后 45–60 天才结算给腾讯转划开发者</strong>，且 iOS 退款决定权在苹果！<br>
+                  • <strong>路径2（最优推荐 — 走【商家自营-文创/玩具/图书周边】卖“实体解谜线索信封/完赛奖牌”，小程序仅作免费扫码配套工具）：</strong>企业或个体户开通普通微信支付（需接入小程序发货信息管理服务录入快递单号或同城自提核销），<strong>费率仅 0.6%，iOS与安卓一视同仁无12%苹果税，T+1/T+7快速回款，100%合法规避版号与虚拟支付限制！</strong><strong>代价：</strong>每单需承担 ¥4–8 印刷物料与履约发货动作（起点咖啡馆自提可省快递费）。<br>
+                  • <em>避坑提示：</em>切勿把产品做成“跨区域包价组团旅游（含大巴+门票+导游）”，否则触发【旅游服务-旅行社】类目，强制要求《旅行社业务经营许可证》（需20万质保金+持证导游）。
+                </td>
+                <td><span class="ev ev-doc">官方文档</span>《虚拟支付：企业、个体户》(2026-12-17)、《虚拟支付：技术服务费》(<code>.../virtual-payment/devplan.html</code>，2026-12-23)、《微信小程序平台运营规范》2.5.7 &amp; 2.5.13</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>3. 三条合规路径拿证与上线周期横向时间轴对比</h4>
+        <div class="timeline-box">
+          <div class="gantt-grid">
+            <div class="gantt-header">
+              <div>合规路径选择</div>
+              <div class="m-cell">第1周</div>
+              <div class="m-cell">第2周</div>
+              <div class="m-cell">第3周</div>
+              <div class="m-cell">第4周</div>
+              <div class="m-cell">第2月</div>
+              <div class="m-cell">第3月</div>
+              <div class="m-cell">第4月</div>
+              <div class="m-cell">第5月</div>
+              <div class="m-cell">第6月</div>
+              <div class="m-cell">第8月</div>
+              <div class="m-cell">第10月</div>
+              <div class="m-cell">第12月</div>
+            </div>
+
+            <!-- 路径A -->
+            <div class="gantt-row">
+              <div class="gantt-label">路径A（最优推荐）<br>有限公司/个体户 + 实物线索包 + 配套工具小程序</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-primary" style="grid-column: 1 / span 2;">执照+认证(5-7天)</div>
+                <div class="gantt-bar bar-primary" style="grid-column: 2 / span 2;">ICP备案(5-12天)</div>
+                <div class="gantt-bar bar-accent" style="grid-column: 4 / span 9;">第3–4周起：正式上架合规收款（0.6%费率，无苹果税，无版号卡点）</div>
+              </div>
+            </div>
+
+            <!-- 路径B -->
+            <div class="gantt-row">
+              <div class="gantt-label">路径B（纯数字次选）<br>旅游攻略/工具类目 + 微信虚拟支付解锁</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-primary" style="grid-column: 1 / span 2;">执照+认证</div>
+                <div class="gantt-bar bar-primary" style="grid-column: 2 / span 2;">备案+虚拟支付签约</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 4 / span 3;">第4周收款（安卓1%/iOS 12%）</div>
+                <div class="gantt-bar bar-blocked" style="grid-column: 6 / span 7;">注意：iOS首月营收需等第3–4个月苹果结算到账</div>
+              </div>
+            </div>
+
+            <!-- 路径C -->
+            <div class="gantt-row">
+              <div class="gantt-label">路径C（扩展B端/双平台）<br>支付宝同步备案 + 软著保护</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-blocked" style="grid-column: 1 / span 3;">等微信管局备案完</div>
+                <div class="gantt-bar bar-primary" style="grid-column: 4 / span 2;">支付宝串行备案</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 3 / span 4;">软著0元登记(25-45工作日下证)</div>
+              </div>
+            </div>
+
+            <!-- 路径D -->
+            <div class="gantt-row">
+              <div class="gantt-label">路径D（坚决避坑死路）<br>选“游戏”类目办ICP证+游戏版号做IAP</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-blocked" style="grid-column: 1 / span 5;">凑100万资+3人社保办ICP证+软著(2-3月)</div>
+                <div class="gantt-bar bar-blocked" style="grid-column: 6 / span 6;">委托出版社报审版号ISBN(6-12月，花2-5万，期间0收入)</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 12 / span 1;">上线</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>注册一家普通有限责任公司（或个体户），坚决不选不可逆的“游戏”类目，而是用<strong>【商家自营-文创实物】+【工具/旅游攻略】双类目组合</strong>，成本不到 1,000 元、最快 20 天左右即可合法打通双端收款且避开 iOS 12% 抽成与 60 天压款。
+        </div>
+      </div>
+    </details>
+
+    <div class="module-takeaway">
+      <span class="label">模块B 总结判断（对2人OPC意味着什么）</span>
+      国内市场在“B端景区SaaS”和“重装帧百元解谜书”两头已有成熟玩家，但中间<strong>“59–79元单城高密度街区轻实物线索信封 + 微信小程序即时反馈 + 精品咖啡馆联动”处于明显供给真空</strong>，且完全无需触碰版号与ICP经营许可证高墙。
+    </div>
+  </section>
+  <!-- ==================== 模块 C ==================== -->
+  <section class="module-block" id="module-c">
+    <div class="module-kicker">Module C · 2-Person OPC Feasibility &amp; Zero-Code Validation</div>
+    <h2 class="module-title">模块C：2人 OPC 可行性推演与“先卖再写”启动方案</h2>
+
+    <!-- C1 -->
+    <details class="sub-module" open id="c1">
+      <summary>
+        <span>C1. 启动成本拆解：从 0 到首个可合规收费版本要花多少钱？（必要 vs 可延后）</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <p>
+          针对“1人产品/运营 + 1人全栈技术”的 2人 OPC 配置（双方自带电脑、不计创始人底薪机会成本），从 0 到上线首个单城市可合规收费微信小程序的真实支出拆解如下：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>成本科目</th>
+                <th>支出分类</th>
+                <th>极简启动区间（首季）</th>
+                <th>延后/扩张区间</th>
+                <th>具体花在哪 &amp; 为什么必要/可延后（大白话拆解）</th>
+                <th>证据等级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">1. 开发与AI生产力工具</td>
+                <td><span class="tag tag-core">必要支出</span></td>
+                <td><strong>¥300 – ¥900</strong></td>
+                <td>¥2,000 – ¥5,000/年</td>
+                <td>微信开发者工具官方免费（¥0）；仅需采购 1–2 个 AI 编程/大模型席位辅助写小程序前后端代码、生图与润色多分支文案。切勿采购数万元第三方外包源码模板。</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">2. 服务器、域名与地图API</td>
+                <td><span class="tag tag-core">必要支出</span></td>
+                <td><strong>¥150 – ¥500</strong></td>
+                <td>¥2,000 – ¥6,000/年</td>
+                <td><code>.com/.cn</code> 域名首年 ¥35–75；微信云开发基础版（¥19.9–39/月）或轻量应用服务器新客首年 ¥68–199（含免费SSL证书与ICP域名备案接入）；腾讯位置服务小程序基础定位额度免费。</td>
+                <td><span class="ev ev-doc">官方文档</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">3. 主体注册与平台资质</td>
+                <td><span class="tag tag-core">必要支出</span></td>
+                <td><strong>¥300 – ¥1,500</strong></td>
+                <td>¥25,000 – ¥60,000<br><em>(ICP证/游戏版号，坚决延后或不办)</em></td>
+                <td><strong>必要：</strong>政务网自助办个体户/有限公司执照 ¥0（刻章约 ¥0–300，若无商用地址挂靠正规众创空间集群地址约 ¥800–1,500/年）+ 微信认证费 ¥300/年 + 小程序ICP备案 ¥0 + 自助软著登记 ¥0。<br><strong>可延后：</strong>ICP经营许可证（需3人社保）与游戏版号（¥2–5万）在非游戏类目下完全不需要。</td>
+                <td><span class="ev ev-doc">官方文档</span><span class="ev ev-media">媒体报道</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">4. 首城内容打样与轻实物物料</td>
+                <td><span class="tag tag-core">必要支出</span></td>
+                <td><strong>¥1,200 – ¥2,500</strong></td>
+                <td>¥8,000 – ¥20,000<br><em>(定制开模金属奖牌大货)</em></td>
+                <td><strong>必要：</strong>同城地铁公交踩点与盲测组奶茶补贴（¥400–800）+ 首批 100 套“牛皮纸火漆信封+特种纸折页地图+红蓝滤光解密卡”数码快印打样（单套成本约 ¥6–8，100套仅 ¥600–800）+ 合作咖啡馆桌面亚克力立牌 5 个（¥150）。<br><strong>可延后：</strong>千枚起订的锌合金开模奖牌等首条线卖过 200 单后再用利润投产。</td>
+                <td><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">5. 早期获客测试（小红书/同城）</td>
+                <td><span class="tag tag-core">必要支出</span></td>
+                <td><strong>¥1,000 – ¥2,500</strong></td>
+                <td>¥10,000 – ¥30,000</td>
+                <td><strong>必要：</strong>邀请 10–15 位本地 1,000–10,000 粉的 Citywalk/情侣探店小红书达人“免费置换体验”（成本仅线索包+2杯咖啡，约 ¥40/组）+ 小红书聚光/薯条同城定向小额测图（¥500–1,500 测点击率）。</td>
+                <td><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">6. 美术/插画/配音外包</td>
+                <td><span class="tag">可延后支出</span></td>
+                <td><strong>¥0 – ¥600</strong></td>
+                <td>¥5,000 – ¥15,000</td>
+                <td>首版用 AI 生成复古手绘钢笔风插画 + 剪映/大模型高拟真角色语音合成即可达到 80 分商业水准；仅在核心折页地图排版需精修时找兼职平面设计师单结 ¥300–600。</td>
+                <td><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">7. 财务代账与法务协议</td>
+                <td><span class="tag tag-core">必要(若办公司)</span></td>
+                <td><strong>¥600 – ¥1,200</strong><br><em>(首半年小规模代账)</em></td>
+                <td>¥2,400 – ¥5,000/年</td>
+                <td>若先用个体户核定/零申报可自助报税（¥0）；若注册有限公司需银行开对公户（年费约¥0–500）及小规模纳税人代理记账（约¥100–200/月）；用户隐私协议与户外安全免责声明用官方标准模板+AI法务核改（¥0）。</td>
+                <td><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+              <tr>
+                <td class="td-strong">合计（从0到可收费V1.0）</td>
+                <td>—</td>
+                <td><strong>¥3,550 – ¥9,700</strong></td>
+                <td>¥52,400 – ¥141,000</td>
+                <td><strong>不到 1 万元人民币即可跑完完整合规上线与百组种子付费闭环！</strong></td>
+                <td><span class="ev ev-infer">合理推断</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>这是一个罕见的“万元以内可完成真实商业化冷启动”的超轻资产方向——只要管住手不买高价源码、不囤几千套印刷库存、不碰游戏版号代办，财务风险完全可控。
+        </div>
+      </div>
+    </details>
+
+    <!-- C2 -->
+    <details class="sub-module" open id="c2">
+      <summary>
+        <span>C2. 2人分工最小可行配置与“单城最小内容包”真实工时测算</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 2人 OPC 黄金分工与 AI / 外包边界</h4>
+        <div class="grid-2">
+          <div class="info-card">
+            <h5>合伙人 A（产品 / 内容 / 运营主理人 — 占70%成败权重）</h5>
+            <ul>
+              <li><strong>街区选址与实地踏勘：</strong>筛选既有百年建筑肌理、又有丰富独立咖啡馆/公厕/地铁直达的 2–3km 高密度街区（如上海武康-愚园-武夷路、北京五道营-北锣鼓巷、广州东山口、成都玉林/少城、杭州中山中路）。</li>
+              <li><strong>案件编剧与现场谜题设计：</strong>用 AI 搜集地方史料并生成探案对话初稿，亲自到现场把永久性门楣石雕、对联、拴马桩转化为不可云搜的实景谜题。</li>
+              <li><strong>沿街小店 BD 与小红书获客：</strong>谈妥 1–2 家精品咖啡馆作为“起点领信封/终点对暗号盖章点”，拍摄小红书“第一视角破案Vlog”并招募同城 KOC 内测。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h5>合伙人 B（全栈技术 / 数据 / 交付工具人 — 追求极简稳定）</h5>
+            <ul>
+              <li><strong>轻量小程序研发（2周封版）：</strong>用微信小程序原生或 Uni-app + 微信云开发搭建“一套通用的 JSON 驱动剧情解谜播放器”（支持图文音频气泡对话、输入框模糊匹配/阶段提示、GPS宽容度辅助签到、组队房间码同步、进休息区停表、完赛战报长图生成）。</li>
+              <li><strong>支付、一物一码与防盗版：</strong>接入微信小店/普通微信支付 + 生成“一信封一激活码（限制最多绑3–5个微信OpenID、72小时内有效）”彻底堵死闲鱼截图倒卖。</li>
+              <li><strong>共同参与实地盲测：</strong>技术合伙人必须亲自跟走每一条新路线，监控烈日反光下的 UI 字号对比度、弱网图片预加载与耗电表现。</li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          <strong>必须外包项：</strong>仅特种纸折页地图的<strong>印前完稿排版（约¥300–500/款）</strong>与<strong>数码快印制作（¥6–8/套）</strong>建议外包，其余配音、插画底图、代码脚手架全部可用 AI 工具替代 60%+ 重复劳动 <span class="ev ev-infer">合理推断</span>。
+        </p>
+
+        <h4>2. 重点测算：1座城市的“最小可上线内容包”需要多少工作量？2个人扛得住吗？</h4>
+        <p>
+          参考 Questo 创作者平均“兼职1周产出首条初稿” <span class="ev ev-doc">官方文档</span> 及国内实景解谜团队打磨标准，单城市冷启动<strong>绝不需要铺 20 条路线</strong>！最小可商业化内容包只需 <strong>“2条付费主线 + 1段线上/街口15分钟免费试玩引流章”</strong>（覆盖 2 个不同调性街区，如 1 条民国悬疑约会线 + 1 条古建神兽亲子寻宝线，支撑首单体验与二次复购）。单条精品路线（2.2km，10个停靠点，游玩90–110分钟）的标准工时账本如下 <span class="ev ev-infer">合理推断</span>：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>内容生产工序</th>
+                <th>单条路线实地/案头频次</th>
+                <th>具体执行动作（防踩坑标准）</th>
+                <th>单条耗时（人天）</th>
+                <th>首城包（2条主线+1试玩）总耗时</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 史料挖掘与剧本大纲</td>
+                <td>案头 1 轮（AI提效）</td>
+                <td>翻阅区志/老报刊奇闻，确立核心悬念（失窃/密信/寻人）与10个候选锚点</td>
+                <td>1.5 人天</td>
+                <td>3.0 人天</td>
+              </tr>
+              <tr>
+                <td class="td-strong">② 实地踏勘（必须跑3趟）</td>
+                <td><strong>实地 3 趟/条</strong></td>
+                <td>• <strong>第1趟（初筛动线）：</strong>测步行距离、过街红绿灯、树荫与公厕，淘汰招牌易换点位（筛20留10）；<br>• <strong>第2趟（高清采证）：</strong>拍每个锚点多角度参照图、记录石刻精确文字与方位参照物，顺路谈1家合作咖啡馆；<br>• <strong>第3趟（昼夜/周末复核）：</strong>确认周末大院是否锁门、傍晚5点后路灯能否看清谜面细节。</td>
+                <td>2.5 人天</td>
+                <td>5.0 人天</td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ 谜题、阶梯提示与实物卡设计</td>
+                <td>案头 2 轮</td>
+                <td>编写10站谜面 + 每站3级防卡死提示（方向图→思路→直给答案）+ 1张物理折叠/滤光互动卡设计</td>
+                <td>2.5 人天</td>
+                <td>5.5 人天</td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ 小程序录入与音频/插画配置</td>
+                <td>案头 1 轮</td>
+                <td>导出结构化 JSON 导入后台，AI生成角色语音与复古插图，打印10份样卡</td>
+                <td>1.0 人天</td>
+                <td>2.0 人天</td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 真人盲测与调优（生死关！）</td>
+                <td><strong>实地跟测 2 轮（共4–5组素人）</strong></td>
+                <td>邀请完全不知道答案的情侣/亲子实地走，主理人落后5米静默跟拍记录“哪句话让他们走错路口、哪道题卡超4分钟”，当晚改词二测</td>
+                <td>2.0 人天</td>
+                <td>4.0 人天</td>
+              </tr>
+              <tr>
+                <td class="td-strong">合计工时</td>
+                <td>每条实地跑 5 趟</td>
+                <td>技术合伙人前2周并行写通用引擎，产品合伙人主攻内容，第3周合流盲测</td>
+                <td><strong>约 9.5 人天/条</strong></td>
+                <td><strong>约 19.5 人天（2人并行约 3–3.5 周搞定首城包！）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>明确结论：2个人完全扛得住“单城深耕（3–6条精品线 + 月度维护）”，但绝对扛不住同时铺 3 个以上异地城市</strong>（异地差旅踩点与市政施工维护会瞬间压垮2人精力）。
+        </p>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>首城 2 条精品主线只需约 20 个人天就能打磨到远超行业平均水准，你们最大的优势正是大平台做不到的“主理人亲自跑 5 趟现场死磕每一个路牌与拐角咖啡香”。
+        </div>
+      </div>
+    </details>
+
+    <!-- C3 -->
+    <details class="sub-module" open id="c3">
+      <summary>
+        <span>C3. 时间窗口判断：赛道处于什么阶段？叠加资质与内容后何时能真正收钱？</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 赛道阶段与 AI 时代供给演变判断</h4>
+        <ul>
+          <li><strong>赛道当前所处阶段：“两头有玩家但高度分散，中间C端轻量化单城精品处于早期未垄断阶段” <span class="ev ev-test">亲测体验</span><span class="ev ev-media">媒体报道</span>。</strong>一头是面向政府景区的重定制/SaaS公司（如新游纪等，客单数万但缺乏C端消费者品牌心智），另一头是出版级重解谜书（奥秘之家已战略重心转向 Steam/买断制纯线上游戏《山河旅探》 <span class="ev ev-media">媒体报道</span>）与传统旅行社带队 Citywalk（游侠客等受限于领队人力）。像 Questo 这样“随时自助出发、客单 ¥59–79、深耕城市文化街区”的消费级心智品牌，在国内一二线城市<strong>尚无任何一家全国性或区域垄断品牌</strong>。</li>
+          <li><strong>AI 普及后供给端是在变拥挤还是变分层？—— 答案是“低端图文攻略极度拥挤，线下实景深度互动供给加速分层稀缺” <span class="ev ev-infer">合理推断</span>。</strong>人人都能用 AI 30秒生成一篇“上海愚园路 Citywalk 路线”，导致纯文字攻略彻底贬值为 0 元；但 AI 无法替人去武夷路跟独立咖啡店主谈暗号合作，也无法制作一张叠在百年洋房铁门上刚好对准密码的物理透明滤光卡。消费者越被同质化网红打卡喂吐，越愿意为有物理触感与严密现场巧思的作品买单。</li>
+          <li><strong>具体窗口期估计：未来 6–12 个月内，以“单城市核心文化街区深度内容 + 独立小店联盟”建立区域第一口碑品牌的窗口期明确存在 <span class="ev ev-infer">合理推断</span>。</strong>依据有三：① 2026年前三季度国内居民服务零售与沉浸式文化新业态营收增速（9.6%）达商品零售数倍，微度假情绪消费需求处于上升期 <span class="ev ev-media">媒体报道</span>；② 2026年11–12月微信小程序刚刚打通全终端虚拟支付并维持安卓 1% 超低费率红利期（官方标注部分费率优惠政策延续至 2027-06-30）<span class="ev ev-doc">官方文档</span>；③ 线下独立咖啡馆/文创小店普遍面临客流内卷，现阶段极易零场地费谈下优质合作点位。</li>
+        </ul>
+
+        <h4>2. 横向时间轴：叠加“零代码验证 + 资质办理 + 内容打磨”推算真实收钱节点</h4>
+        <div class="timeline-box">
+          <div class="gantt-grid">
+            <div class="gantt-header">
+              <div>并行工作流</div>
+              <div class="m-cell">第1周</div>
+              <div class="m-cell">第2周</div>
+              <div class="m-cell">第3周</div>
+              <div class="m-cell">第4周</div>
+              <div class="m-cell">第5周</div>
+              <div class="m-cell">第6周</div>
+              <div class="m-cell">第7周</div>
+              <div class="m-cell">第8周</div>
+              <div class="m-cell">第9周</div>
+              <div class="m-cell">第10周</div>
+              <div class="m-cell">第11周</div>
+              <div class="m-cell">第12周</div>
+            </div>
+
+            <div class="gantt-row">
+              <div class="gantt-label">① 先卖再写最小验证流<br>（零小程序代码）</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-accent" style="grid-column: 1 / span 1;">打样首线</div>
+                <div class="gantt-bar bar-accent" style="grid-column: 2 / span 2;">★第10–14天：收首笔验证款(微店/小店+公众号核验)</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 4 / span 1;">复盘Go/停</div>
+              </div>
+            </div>
+
+            <div class="gantt-row">
+              <div class="gantt-label">② 主体与合规资质流<br>（不走游戏版号）</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-primary" style="grid-column: 1 / span 2;">办执照+对公/商户号+微信认证</div>
+                <div class="gantt-bar bar-primary" style="grid-column: 3 / span 2;">小程序与域名ICP备案(5-12工作日)</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 5 / span 4;">并行免费申报软著 + 支付宝串行备案</div>
+              </div>
+            </div>
+
+            <div class="gantt-row">
+              <div class="gantt-label">③ 首城内容包与技术研发流</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-neutral" style="grid-column: 1 / span 2;">1号线踏勘+盲测</div>
+                <div class="gantt-bar bar-primary" style="grid-column: 2 / span 3;">通用JSON小程序研发+一码一绑</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 4 / span 3;">2号线打磨+首线百人调优</div>
+                <div class="gantt-bar bar-accent" style="grid-column: 5 / span 8;">★第5周初：小程序正式过审合规全量收费 &amp; 接B端小团建</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>
+          <strong>关键时间结论：</strong>① <strong>第 10–14 天</strong>即可通过“先卖再写”收到真实陌生消费者的第一笔钱验证需求；② <strong>第 4 周末至第 5 周初</strong>，小程序备案、商户号与首城 2 条精品路线即可同步合流，进入<strong>100% 合规的自动化小程序收费阶段</strong>（若误入游戏版号路线，收费节点将被硬生生推迟至第 36–52 周）。
+        </p>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>窗口期不在技术壁垒而在“单城街区点位与小红书口碑抢占”，必须在 30 天内让产品上线收钱，绝不能把宝贵的半年窗口期耗在闭门造车与等待游戏版号上。
+        </div>
+      </div>
+    </details>
+
+    <!-- C4 -->
+    <details class="sub-module" open id="c4">
+      <summary>
+        <span>C4. “先卖再写”的 14 天最小验证方案（不写一行小程序代码验证付费闭环）</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <p>
+          在技术合伙人花几周写小程序之前，你们必须先用 <strong>14 天、不到 ¥1,500 预算、0 行小程序代码</strong> 回答一个生死问题：<strong>“陌生本地年轻人在刷到我们的街区探案帖后，愿不愿意掏 ¥59–¥69 买单，并且走完愿意发小红书夸我们？”</strong>
+        </p>
+
+        <h4>1. 零代码“先卖再写”工具组合（借鉴 CityDays 聊天机器人 + WE武夷折页模式）</h4>
+        <ul>
+          <li><strong>售卖收款工具（半天搭好）：</strong>用现成的<strong>「微店 / 微信小店 / 有赞微小店」</strong>上架一款实物文创商品《XX路百年洋房失窃案 · 双人街头侦探线索包》（定价：早鸟双人票 <strong>¥59/份，含2人体验</strong>），支持①快递包邮 或 ②<strong>街区起点合作独立咖啡馆吧台凭核销码自提（立赠双人美式85折券）</strong>。</li>
+          <li><strong>游戏交互引擎（0代码，1天配好）：</strong>直接注册一个<strong>微信公众号（服务号/订阅号均可）</strong>，开启“关键词自动回复”充当 CityDays 式的聊天机器人！玩家在街头根据信封里的6页折页线索找到第1站门牌对联答案（例如“奉爵称寿”），在公众号对话框发送<code>奉爵称寿</code>，公众号秒回第2站剧情语音/图片与方位谜题；若卡关发送<code>提示1A</code>即自动回复方向照片，发送<code>答案1</code>直接给兜底解析！</li>
+          <li><strong>防卡关人工客服兜底：</strong>前 30 组种子玩家体验期间，产品主理人保持公众号后台在线，一旦看到玩家连续输错 3 次关键词，主动人工发消息扮演“警局接线员”给一句沉浸式提示——既把体验拉满到极致，又能100%摸清哪道题设计不合理！</li>
+        </ul>
+
+        <h4>2. 14 天执行时间表、核心验证指标与硬性 Go/Kill 判定标准</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>验证天数</th>
+                <th>具体执行动作</th>
+                <th>核心观测指标</th>
+                <th>验证成立（GO → 立刻写小程序）</th>
+                <th>验证不成立（NO-GO → 止损或大改）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">Day 1–5</td>
+                <td>选定本市最火的1条文化老街（2km），实地踩点2趟做出8站案件折页，数码快印50份牛皮纸火漆信封，谈妥起点1家独立咖啡馆免费寄放25份（给店里引流买咖啡）。</td>
+                <td><strong>单线内容打样耗时</strong> &amp; <strong>小店合作意愿</strong></td>
+                <td>5天内完成首版打样；走访 ≤5 家咖啡馆即有 ≥1 家欣然同意免费寄放线索封</td>
+                <td>走访10家小店全被拒，或2人磨了15天连1条8站逻辑自洽的路线都编不出来</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Day 6–7</td>
+                <td>找 3 组熟人朋友免费盲测走完全程，修掉所有歧义路标与过难题，拍下真实街头翻找线索、咖啡馆拆火漆信封的高颜值短视频/照片素材。</td>
+                <td><strong>盲测平均完赛时长</strong> &amp; <strong>卡关率</strong></td>
+                <td>全程稳定在 85–120 分钟，无死胡同，朋友走完主动发朋友圈</td>
+                <td>耗时超3小时喊脚痛、或超过3站连提示都看不懂</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Day 8–14</td>
+                <td>在小红书发 3–5 篇同城笔记（标题如《周末别只喝咖啡了！花59块在XX路破了一桩民国悬案》）+ 投 ¥500 同城薯条测试陌生人下单转化（严禁找亲友刷单凑数！）。</td>
+                <td>
+                  ① <strong>陌生人真实付费单数</strong><br>
+                  ② <strong>客单价承受力（¥59–69/双人）</strong><br>
+                  ③ <strong>完赛率</strong><br>
+                  ④ <strong>小红书/朋友圈自发晒单率</strong><br>
+                  ⑤ <strong>二刷复购意向（完赛问卷愿预付¥9.9锁下条新线比例）</strong>
+                </td>
+                <td>
+                  • 7天内售出 <strong>≥ 25 份陌生人正价单</strong>（单篇爆文或小额投放获客成本 CAC ≤ ¥20/单）<br>
+                  • 已出游玩家<strong>完赛率 ≥ 85%</strong>，退款投诉率 &lt; 5%<br>
+                  • <strong>自发晒图率 ≥ 25%</strong>（每4组有1组主动晒火漆信封/通关照）<br>
+                  • 完赛后<strong>预付 ¥9.9 预定第2条路线比例 ≥ 20%</strong>
+                </td>
+                <td>
+                  • 曝光超 1 万次但陌生人付费 <strong>&lt; 8 单</strong>（CAC &gt; ¥50，高于客单毛利）<br>
+                  • 完赛玩家普遍评价“不如自己免费逛小红书攻略”或退款率 &gt; 15%<br>
+                  • 晒图率 &lt; 5%、0人愿预定下一条线
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>用“微店卖牛皮纸信封 + 公众号自动回复判题”只需 14 天和 1,500 元就能测出真金白银的市场需求；<strong>没卖够 25 单陌生人正价票之前，技术合伙人严禁动工写正式小程序</strong>。
+        </div>
+      </div>
+    </details>
+
+    <!-- C5 -->
+    <details class="sub-module" open id="c5">
+      <summary>
+        <span>C5. 保姆级启动清单：公司主体选择、资质顺序、资金止损表与五大风险预案</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 运营主体性质 4 选 1 决策对照表</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>主体类型</th>
+                <th>债务责任</th>
+                <th>小程序类目与支付权限</th>
+                <th>B端接单开票能力</th>
+                <th>维护成本</th>
+                <th>2人OPC适配结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">个人主体（无执照）</td>
+                <td>个人无限连带</td>
+                <td>类目极窄；2026年底虽开放【工具】虚拟支付（限10万/月），但<strong>无法开商家自营实物电商，无法开企业微信支付</strong></td>
+                <td>无法开公司增值税发票，B端团建/景区根本不签个人</td>
+                <td>¥30/年认证费，0代账</td>
+                <td>仅适合纯练手，<strong>不建议作为正式商业主体</strong></td>
+              </tr>
+              <tr>
+                <td class="td-strong">个体工商户</td>
+                <td>经营者个人/家庭无限连带责任</td>
+                <td>可开普通微信支付（0.6%）、商家自营实物、工具/旅游攻略虚拟支付；<strong>无法办ICP证与游戏版号，也无法引入股权合伙与投资</strong></td>
+                <td>可开普票，但企业大客户与政府文旅采购普遍排斥个体户签约</td>
+                <td>刻章+认证约¥500，报税极简</td>
+                <td>适合1个人纯C端小打小闹试水；<strong>2人合伙分股不推荐</strong></td>
+              </tr>
+              <tr>
+                <td class="td-strong">有限责任公司<br>（推荐首选！）</td>
+                <td><strong>以认缴出资额为限承担有限责任（保护个人资产）</strong></td>
+                <td>全类目支持（商家自营实物 + 旅游攻略/工具虚拟支付 + 支付宝企业账号全支持），后续可平滑增资办ICP证</td>
+                <td><strong>完美支持公对公签约企业团建、研学机构与街道微更新项目开专/普票</strong></td>
+                <td>注册¥0，地址+代账+认证首年约 ¥2,000–3,000</td>
+                <td><strong>★ 2人OPC正式启动首选！</strong>建议注册资本填 <strong>10万–30万元认缴</strong>（5年内实缴新公司法压力小），明确两人股权比例与退出机制</td>
+              </tr>
+              <tr>
+                <td class="td-strong">个人独资企业（XX工作室）</td>
+                <td>投资人个人无限连带责任</td>
+                <td>与个体户/企业近似，但法律上只能有1个自然人股东，无法做2人工商股权登记</td>
+                <td>可开票签B端，但无有限责任隔离</td>
+                <td>需建账报税，与有限公司差不多</td>
+                <td>不适合2人联创团队</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. 资质办理最优串并行顺序（总耗时压缩至 18–25 天）</h4>
+        <ol>
+          <li><strong>第 1–5 天（串行起点）：</strong>线上政务网核名申办<strong>「XX文化科技/创意策划有限责任公司」</strong>（经营范围务必勾选：<em>文化艺术交流活动策划、工艺美术品及礼仪用品销售、图文设计制作、软件开发、信息咨询服务、票务代理服务、体验式拓展活动及策划</em>）→ 领电子与纸质营业执照。</li>
+          <li><strong>第 6–9 天（三线并行）：</strong>① 预约银行开立对公基本户；② 用营业执照注册微信小程序与服务号，缴纳 ¥300 完成微信认证并申请开通微信支付商户号；③ 购买云服务器与域名，在云厂商后台一键提交<strong>服务器域名 ICP 备案</strong>。</li>
+          <li><strong>第 10–20 天（双线并行）：</strong>① 在微信公众平台提交<strong>微信小程序 ICP 备案</strong>（注意保持法人手机畅通，收到工信部核验短信后 <strong>24小时内必须点击链接完成短信核验</strong>，否则直接退回重排！）；② 技术合伙人在本地完成小程序核心代码，一旦域名与小程序备案下号，当天提交代码审核（1–3工作日过审发布）。</li>
+          <li><strong>第 21 天后（延后并行，不影响开业收钱）：</strong>① 待微信小程序管局备案通过后，若需拓展支付宝端，再<strong>串行提交支付宝小程序备案</strong>；② 登录中国版权保护中心免费提交计算机软件著作权登记（保护原创框架）。</li>
+        </ol>
+
+        <h4>3. 资金投入与硬止损水位表</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>资金档位</th>
+                <th>建议金额（RMB）</th>
+                <th>覆盖范围与财务纪律说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">最低冷启动资金（MVP线）</td>
+                <td><strong>¥5,000</strong></td>
+                <td>覆盖 14 天“先卖再写”验证（¥1,500）+ 执照认证域名云开发（¥1,000）+ 首批 200 套牛皮纸线索包快印（¥1,500）+ 小红书首轮测流（¥1,000）。</td>
+              </tr>
+              <tr>
+                <td class="td-strong">建议安全预留资金（首季线）</td>
+                <td><strong>¥20,000 – ¥30,000</strong></td>
+                <td>在最低启动金之上，预留首城 3 条完整路线扩印、1 款定制金属完赛徽章打样（¥3,000）、首年代账/地址费（¥2,500）及 3 个月同城投放测试周转金。</td>
+              </tr>
+              <tr>
+                <td class="td-strong">硬性失败止损线（铁律！）</td>
+                <td><strong>累计净现金亏损达 ¥10,000<br>或 上线 60 天总付费 &lt; 50 单</strong></td>
+                <td>一旦触发任一条件，<strong>立即停止扩写新城市/新路线与任何印刷投产</strong>；要么转向用现成案例去接本地企业团建/商场活动定制单回血，要么果断清盘止损，绝不死扛烧钱。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>4. 首月 &amp; 首季度关键动作清单</h4>
+        <div class="grid-2">
+          <div class="info-card">
+            <h5>首月（第 1–4 周：验证需求 + 合规拿证）</h5>
+            <ul>
+              <li>亲身买一套奥秘之家解谜书 + 报名一次两步路同城打卡赛 + 走一条本地网红 Citywalk，建立真实体感基线。</li>
+              <li>用 14 天跑完 C4“微店+牛皮纸信封+公众号自动回复”先卖再写测试，拿到首批 25+ 组陌生人付费与反馈。</li>
+              <li>同步办妥有限公司执照、微信认证、小程序与域名 ICP 备案。</li>
+              <li>完成通用型 JSON 实景解谜小程序 V1.0 开发与“一信封一码绑OpenID”核销逻辑。</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h5>首季度（第 2–3 个月：单城 3 线矩阵 + B端破冰）</h5>
+            <ul>
+              <li>打磨上线同城第 2 条（情侣夜游/探店主题）与第 3 条（亲子公园/博物馆外围主题）路线，形成同城交叉复购闭环。</li>
+              <li>铺设 5–8 家街区独立咖啡馆/书店作为线下自提与桌面立牌分销点（给店主每单 ¥8–10 分佣或免费引流置换）。</li>
+              <li>同步上架<strong>抖音本地生活团购 / 美团休闲娱乐团购单</strong>，承接同城周末搜“约会去哪玩”的高意图流量。</li>
+              <li>制作 1 份两页 PDF《企业轻团建·半日街头侦探PK赛报价单（¥49–69/人含发票与专属排行榜）》，投递本地中小型互联网/文创公司 HR，签下首笔 ¥3,000+ B端团建单。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>5. 五大核心风险与实战避坑清单</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>风险类别</th>
+                <th>具体爆雷场景</th>
+                <th>低成本前置拆弹方案</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">① 合规与类目风险</td>
+                <td>误选“小游戏”类目锁死账号；或在小程序内引导加个人微信转账被封禁支付；或无旅行社牌照组织大巴跨区一日游被举报。</td>
+                <td>死守【商家自营-文创】+【工具/旅游攻略】普通小程序；所有交易走微信合规支付；产品严守“同城公共街区自助文创解谜包”边界，不包交通食宿导游。</td>
+              </tr>
+              <tr>
+                <td class="td-strong">② 内容物理失效风险</td>
+                <td>某站依托的网红店倒闭刷漆、老建筑搭脚手架围挡维修，导致周末几十组玩家卡在街头骂娘退票（REA评测最高频差评源）。</td>
+                <td>① 选点铁律：90%锚点选百年不可移动文物外墙/市政桥梁石刻；② 小程序每站底部必配<strong>“现场施工看不清？点击查看实景存档高清图继续游戏”</strong>一键容错按钮！</td>
+              </tr>
+              <tr>
+                <td class="td-strong">③ 获客与盗版白嫖风险</td>
+                <td>买量获客成本高于 ¥50 毛利倒挂；或 1 人买信封拍照发闲鱼 ¥2 倒卖全部谜题。</td>
+                <td>绑定“一码限激活 3 台同行设备 + 72小时过期”机制 + 物理透明滤光卡/折纸错位设计（手机翻拍无法对齐破译），彻底废掉截图盗版；获客靠咖啡馆桌面立牌与达人置换而非硬竞价投流。</td>
+              </tr>
+              <tr>
+                <td class="td-strong">④ 现金流与压货风险</td>
+                <td>学解谜书一次印 3,000 套精装盒压死 3 万元现金；或全走 iOS 虚拟支付被苹果压款 60 天没钱投流。</td>
+                <td>坚持<strong>按 100–200 套小批量数码快印（周转仅3天）</strong>；主力售卖“实物线索包”走普通微信支付，避开苹果 IAP 60 天长账期。</td>
+              </tr>
+              <tr>
+                <td class="td-strong">⑤ 平台规则与户外安全风险</td>
+                <td>做“转发朋友圈解锁结局”触发微信诱导分享封号；或夜间路线带玩家走进偏僻无灯巷道发生摔伤纠纷。</td>
+                <td>分享仅做“完赛自愿生成侦探战报海报”，绝不强制解锁；路线100%走市政主干人行道与成熟商业街，开局弹窗确认《户外步行安全须知》，B端团建单统一代买 ¥1–2/人当日意外险。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>用“有限责任公司 + 100份小步快印 + 每站实景存档图容错开关 + 10,000元硬止损线”，可以把创业九死一生的不可控黑天鹅全部关进笼子里。
+        </div>
+      </div>
+    </details>
+
+    <div class="module-takeaway">
+      <span class="label">模块C 总结判断（对2人OPC意味着什么）</span>
+      2人 OPC 切入该赛道的正确姿势不是“花3个月开发一个空壳平台等创作者入驻”，而是“第1–2周零代码卖牛皮纸信封验证25单真实付费 → 第3–4周备案上线JSON轻量小程序 → 首季靠单城3条精品线+咖啡馆自提点+企业轻团建实现正向现金流”。
+    </div>
+  </section>
+
+  <!-- ==================== 模块 D ==================== -->
+  <section class="module-block" id="module-d">
+    <div class="module-kicker">Module D · Executive Synthesis &amp; 12-Week Launch Roadmap</div>
+    <h2 class="module-title">模块D：综合结论、竞品总表与 12 周最小启动路线图</h2>
+
+    <!-- D1 -->
+    <details class="sub-module" open id="d1">
+      <summary>
+        <span>D1. 汇总表：Questo 及海外同类模式本土化取舍总表</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>业务模块</th>
+                <th>可直接借鉴（拿来即用）</th>
+                <th>必须本土化改造（结合国情重构）</th>
+                <th>国内不可行（坚决放弃）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">产品载体与技术</td>
+                <td>Secret City Trails 免下载即玩理念；ClueKeeper 中间态答案提示与离线容错</td>
+                <td>从海外原生 App / WhatsApp 机器人 → 改造为<strong>微信小程序（JSON通用剧情器）+ 公众号服务通知</strong></td>
+                <td>重度 WebAR/SLAM 3D扫描（研发贵、手机烫、用户不买单）；逼用户街头下载独立 App</td>
+              </tr>
+              <tr>
+                <td class="td-strong">内容与验证设计</td>
+                <td>Questo 标准化刑侦母本跨街区移植；CityDays 进合作酒馆/咖啡馆自动暂停计时器</td>
+                <td>纯屏幕文字看图 → 改造为<strong>“轻实物牛皮纸线索包（地图折页/滤光卡/完赛徽章）+ 现场永久建筑细节 + 店员暗号核验”</strong></td>
+                <td>CluedUpp 式脱离真实建筑的纯虚拟 GPS 坐标套壳；在市政街道公共墙面贴二维码（三天必被铲）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">定价与商业变现</td>
+                <td>默认选中“双人约会档”价格锚点；开玩前随时全额退；局内提示扣分不收钱；Actionbound 按人次包卖 B 端团建</td>
+                <td>纯数字门票虚拟支付（iOS扣12%压款60天）→ 改造为<strong>“卖文创实物线索包赠小程序核验”（0.6%费率，全端秒回款）+ 同城3线联票</strong></td>
+                <td>冷启动期搞 $59.99 全国无限年卡（路线太少无人信）；卡关弹付费买提示（必遭差评轰炸）</td>
+              </tr>
+              <tr>
+                <td class="td-strong">获客与供给扩张</td>
+                <td>首屏内嵌10秒免登录证词推理试玩题；完赛生成带排名百分比与队名的战报图</td>
+                <td>Google SEO 与 Viator 分销 → 改造为<strong>小红书同城情侣/遛娃种草 + 独立咖啡馆吧台自提分润 + 抖音/美团本地团购</strong></td>
+                <td>零流量时开放无门槛 UGC 多边创作者分账平台（涉平台资质红线且品控必崩）；微信强制分享朋友圈解锁下一关</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>抄 Questo 的“双人户外探案产品内核与定价心法”，但换上奥秘之家/两步路验证过的“轻实物文创外壳”与 CityDays 的“街区咖啡馆联盟骨架”。
+        </div>
+      </div>
+    </details>
+
+    <!-- D2 -->
+    <details class="sub-module" open id="d2">
+      <summary>
+        <span>D2. 国内代表竞品优缺点与 2人 OPC 借力对比表</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>国内产品名</th>
+                <th>核心玩法</th>
+                <th>商业化模式</th>
+                <th>核心优势</th>
+                <th>核心短板</th>
+                <th>对 2人 OPC 的可借鉴点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">奥秘之家<br>（谜宫/地铁逃脱）</td>
+                <td>精装实体道具书 + 线上APP/小程序多分支解谜</td>
+                <td>卖实体书（¥168–368），摩点众筹+电商</td>
+                <td>顶级考据与谜题品质，高客单价，实物形态完美避开游戏版号限制</td>
+                <td>出版周期长、包装授权成本重、印刷库存占压现金流（团队已转战Steam端游）</td>
+                <td>借鉴“实物买断+线上免费核验”合规模型，但把300元重精装书瘦身为59元百份快印轻信封</td>
+              </tr>
+              <tr>
+                <td class="td-strong">新游纪<br>（探城纪/漫游寻迹）</td>
+                <td>微信小程序21种任务（GPS/AR/AI/阵营PK）</td>
+                <td>B2B文旅/景区SaaS（¥0.5–3万/月）+ 定制全案 + C端月卡</td>
+                <td>技术模块极全，精准切中景区二消、商场引流与研学B端预算</td>
+                <td>重B端销售交付，C端品牌心智弱，功能堆砌过重对微型团队维护负担大</td>
+                <td>借鉴其向本地商场节庆/企业团建输出标准化活动方案赚B端高毛利现金流</td>
+              </tr>
+              <tr>
+                <td class="td-strong">两步路赛事助手</td>
+                <td>城市步道分段GPS打卡 + 轨迹配速校验冲榜</td>
+                <td>0元报名引流 + 付费加购实体完赛奖牌 + VIP会员</td>
+                <td>零门槛获客漏斗极顺，分段机制降低畏难感，实体奖牌转化率高</td>
+                <td>纯徒步签到无剧情叙事，缺乏情侣约会破冰与文化故事附加值</td>
+                <td>借鉴“免费试玩首段 + 完赛加购高颜值实体金属徽章/纪念币”的钩子设计</td>
+              </tr>
+              <tr>
+                <td class="td-strong">游侠客解谜 Citywalk</td>
+                <td>真人人文领队带队 + 实体解谜书与手电筒寻访</td>
+                <td>固定场次拼团售票（¥98–198/人）</td>
+                <td>真人控场社交氛围好，客单价高，依托旅行社私域复购稳</td>
+                <td>强依赖领队人力与排期，单团人数受限无法规模化，需旅行社经营资质</td>
+                <td>仅在首月内测期借鉴“主理人跟团观察”与“1.5元紫外线小手电”仪式感小道具</td>
+              </tr>
+              <tr>
+                <td class="td-strong">WE武夷 / ChillingOut<br>街区轻解谜</td>
+                <td>6页折页地图 + 线上即时答案判定 + 街区小店换冰箱贴</td>
+                <td>街区更新合作经费 或 轻量活动票</td>
+                <td>成本极低、街区新老小店极愿配合共创、年轻人专注心流口碑极佳</td>
+                <td>学生/独立小团队偏公益快闪，尚未建立常态化线上商业售票与防盗版系统</td>
+                <td>直接升级其模式为常态化商业产品，控制单线时长在90–110分钟黄金甜点区</td>
+              </tr>
+              <tr>
+                <td class="td-strong">三毛游</td>
+                <td>景区LBS自动定位情景剧语音讲解</td>
+                <td>虚拟币充值/单景区解锁/会员订阅</td>
+                <td>覆盖广、边际成本为零、即走即听</td>
+                <td>纯单向听觉无互动解谜，正被地图/OTA免费AI讲解严重挤压</td>
+                <td>吸收其“1分钟短锐历史情景故事”作为每解开一道实景谜题后的即时知识奖赏</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>国内竞争对手要么“太重（百元精装书/旅行社领队）”，要么“太偏B端工具（景区SaaS/纯户外轨迹）”，恰恰把<strong>“60元级双人周末自助街区侦探约会包”</strong>这个最性感的C端生态位留给了敏捷的2人团队。
+        </div>
+      </div>
+    </details>
+
+    <!-- D3 -->
+    <details class="sub-module" open id="d3">
+      <summary>
+        <span>D3. 明确 Go / No-Go 最终裁定：核心致命风险 vs 最大不对称机会</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <div class="grid-2">
+          <div class="info-card" style="border-top: 3px solid var(--primary);">
+            <h5>裁定结论：有条件 GO（Conditional GO）</h5>
+            <p><strong>准入前提（满足全部3条即 GO，违背任一条即 NO-GO）：</strong></p>
+            <ol>
+              <li><strong>人在核心文化消费城市：</strong>2人中至少负责内容/运营的合伙人常驻在一二线或强文旅城市（沪/京/穗/蓉/杭/宁/苏/渝/厦/津/汉/西安等），能每周低成本骑车去街区踩点与维护小店关系；若身处缺乏历史街区与年轻约会客群的四五线城市，直接 <strong>NO-GO</strong>。</li>
+              <li><strong>严守“单城自营精品 + 轻实物文创类目”：</strong>首年放弃做全国 UGC 平台、放弃申办游戏版号、放弃重度 AR，专注打透本市 3–5 条王牌街区线。</li>
+              <li><strong>先通过 14 天零代码“先卖再写”测试：</strong>用 ≤¥1,500 跑出 ≥25 单陌生人正价付费后再正式投入小程序开发。</li>
+            </ol>
+          </div>
+
+          <div class="info-card" style="border-top: 3px solid var(--accent);">
+            <h5>核心风险 vs 最大不对称机会</h5>
+            <p><strong>三大核心风险：</strong></p>
+            <ul>
+              <li><strong>获客ROI失控风险：</strong>若内容平庸无法激发小红书自发晒图（晒图率&lt;15%），纯靠付费投流买单次散客必亏。</li>
+              <li><strong>季节与天气波动风险：</strong>酷暑（38℃+）、严寒与梅雨季户外步行意愿骤降40%–60%，需备好“半室内商场/博物馆连廊线”抗周期。</li>
+              <li><strong>街区物理变动风险：</strong>商铺换招牌或市政围挡导致线索失效引发差评（必须配线上实景存档图兜底）。</li>
+            </ul>
+            <p><strong>三大不对称机会（大公司看不上、2人OPC吃得饱）：</strong></p>
+            <ul>
+              <li><strong>极致的盈亏平衡点：</strong>单套双人包售 ¥68，扣除快印物料与支付费毛利约 ¥56；<strong>每月只需卖出 360 单（每天仅 12 单！）即可贡献 ¥20,000+ 月净毛利</strong>，再加每月 2 场 30 人企业轻团建（+¥4,000），2人团队即可活得非常滋润 <span class="ev ev-infer">合理推断</span>。</li>
+              <li><strong>街区独立咖啡馆的免费线下渠道红利：</strong>零租金把吧台变成你们的线下售票点与起点核销站，大平台做不到这种毛细血管级的在地主理人共生。</li>
+              <li><strong>AI 带来的 5 倍内容研发杠杆：</strong>2人团队借助大模型与云开发，完全能跑出五年前 10 人工作室（如早期奥秘之家）的内容与软件产能。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>这是一门“天花板未必能上纳斯达克，但极有机会在 3 个月内用不到 1 万元本金跑成月入数万、高自由度、高复利现金流小而美品牌”的优质 OPC 生意。
+        </div>
+      </div>
+    </details>
+
+    <!-- D4 -->
+    <details class="sub-module" open id="d4">
+      <summary>
+        <span>D4. 12 周最小启动路线图（阶段卡片 + 甘特布局 + 验证指标与止损红线）</span>
+        <span class="fold-hint"></span>
+      </summary>
+      <div class="sub-body">
+        <h4>1. 12 周三阶段推进甘特总览</h4>
+        <div class="timeline-box">
+          <div class="gantt-grid">
+            <div class="gantt-header">
+              <div>关键任务流</div>
+              <div class="m-cell">W1</div>
+              <div class="m-cell">W2</div>
+              <div class="m-cell">W3</div>
+              <div class="m-cell">W4</div>
+              <div class="m-cell">W5</div>
+              <div class="m-cell">W6</div>
+              <div class="m-cell">W7</div>
+              <div class="m-cell">W8</div>
+              <div class="m-cell">W9</div>
+              <div class="m-cell">W10</div>
+              <div class="m-cell">W11</div>
+              <div class="m-cell">W12</div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-label">阶段一：零代码先卖再写<br>与合规主体备案（W1–W4）</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-accent" style="grid-column: 1 / span 2;">1号线折页+公众号+小红书卖25单</div>
+                <div class="gantt-bar bar-primary" style="grid-column: 2 / span 3;">注册有限公司+认证+ICP备案</div>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-label">阶段二：JSON小程序上线<br>与第2路线+团购铺设（W5–W8）</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-primary" style="grid-column: 4 / span 2;">小程序V1上线+一码一绑</div>
+                <div class="gantt-bar bar-neutral" style="grid-column: 5 / span 4;">上线2号夜游/约会线+铺5家咖啡馆+美团/抖音团购</div>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-label">阶段三：单城3线联票闭环<br>与B端轻团建放量（W9–W12）</div>
+              <div class="gantt-track">
+                <div class="gantt-bar bar-accent" style="grid-column: 9 / span 4;">上线3号亲子/半室内线+完赛金属徽章+签2单企业团建</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4>2. 分阶段执行动作、验证指标与硬性止损条件</h4>
+        <div class="grid-3">
+          <div class="info-card">
+            <h5>第 1–4 周：先卖再写 &amp; 合规筑基期</h5>
+            <p><strong>核心动作：</strong></p>
+            <ul>
+              <li>W1：选定首条2km文化街区踩点3趟，印50份牛皮纸火漆线索包，配好公众号自动回复判题器，谈妥1家起点咖啡馆寄放。</li>
+              <li>W2：发5篇小红书同城笔记+¥500薯条测试，微店收款跑通真实陌生人闭环。</li>
+              <li>W2–W4（验证达标后启动）：注册有限责任公司、微信认证、完成域名与小程序ICP备案；技术用2周写完通用JSON解谜小程序与激活码防盗版系统。</li>
+            </ul>
+            <p><strong>阶段验证指标（W4末）：</strong></p>
+            <ul>
+              <li>陌生人正价购买（¥59/双人）<strong>≥ 25 单</strong></li>
+              <li>完赛率 <strong>≥ 85%</strong>，自发晒图率 <strong>≥ 25%</strong></li>
+              <li>小程序ICP备案与微信支付商户号全部下证</li>
+            </ul>
+            <p><strong>阶段止损条件：</strong>若2周卖不足8单陌生人票且改版文案再测仍无效（累计花费 &lt;¥2,000），<strong>立即终止开发小程序</strong>，重新评估选址或直接放弃。</p>
+          </div>
+
+          <div class="info-card">
+            <h5>第 5–8 周：小程序自动化 &amp; 渠道扩张期</h5>
+            <p><strong>核心动作：</strong></p>
+            <ul>
+              <li>W5：小程序正式发布上线（【商家自营-文创】+【工具/旅游攻略】），首屏上线“10秒证词矛盾试玩题”与“现场施工实景存档图容错开关”。</li>
+              <li>W6–W7：上线同城第2条差异化路线（如傍晚亮灯街区悬疑约会线），把起点/终点合作独立咖啡馆扩至 5 家（铺设复古桌面侦探立牌）。</li>
+              <li>W8：开通抖音团购与美团/大众点评同城玩乐团购单，邀请 15 位本地 KOC 置换打卡铺满搜索首屏。</li>
+            </ul>
+            <p><strong>阶段验证指标（W8末）：</strong></p>
+            <ul>
+              <li>月度总销量突破 <strong>120–150 单（月流水 ¥8,000–10,000）</strong></li>
+              <li>咖啡馆线下立牌自然扫码占比 <strong>≥ 20%</strong></li>
+              <li>首线老玩家购买第2条线的复购率 <strong>≥ 15%</strong></li>
+            </ul>
+            <p><strong>阶段止损条件：</strong>若上线满60天总销量 &lt; 50单，或单单获客广告费持续 &gt; ¥35 无法靠自然晒单与小店引流摊薄，停止扩写第3条C端线，转攻B端团建定制。</p>
+          </div>
+
+          <div class="info-card">
+            <h5>第 9–12 周：单城壁垒 &amp; B端现金流放大期</h5>
+            <p><strong>核心动作：</strong></p>
+            <ul>
+              <li>W9–W10：上线第3条“亲子/半室内连廊抗天气路线”（应对雨天与酷暑严寒），推出<strong>“同城3线侦探联票 ¥138”</strong>与付费加购金属纪念徽章（借鉴两步路）。</li>
+              <li>W11：封装小程序“多队实时竞速排行榜”大屏页，向本地企业HR/研学机构直投B端轻团建手册（¥49–69/人含专票）。</li>
+              <li>W12：完成首季度财务核算，固化“单条路线3趟踩点+JSON导表”SOP，评估是否招募邻近城市兼职在地共创人。</li>
+            </ul>
+            <p><strong>阶段验证指标（W12末）：</strong></p>
+            <ul>
+              <li>单月 C端稳定突破 <strong>300 单</strong> + B端团建/研学成交 <strong>≥ 2 场（单场≥25人）</strong></li>
+              <li>单月净毛利突破 <strong>¥20,000+</strong>，前期投入 100% 回本</li>
+              <li>小红书/点评同城“实景解谜/特色约会”搜索自然排名前3</li>
+            </ul>
+            <p><strong>阶段止损条件：</strong>任何时刻累计净现金亏损触及 <strong>¥10,000 红线</strong> 即冻结一切新增固定开支，绝不盲目跨城烧钱。</p>
+          </div>
+        </div>
+
+        <div class="opc-takeaway">
+          <strong>对2人OPC意味着什么：</strong>按这 12 周节奏走，你们最多只冒 2,000–10,000 元的极小试错风险，却能在 90 天内彻底验证出一条兼具情绪价值、在地文化壁垒与健康现金流的自营产品线。
+        </div>
+      </div>
+    </details>
+
+    <div class="module-takeaway">
+      <span class="label">全篇终极判断（给2人OPC的行动口令）</span>
+      立刻放下“写三个月代码做一个中国版 Questo App”的执念——这周就挑一条你们城市最有味道的老街走三遍，印 50 个牛皮纸火漆线索信封放进街角独立咖啡馆，在小红书卖出前 25 单 59 元的双人周末侦探约会票；只要陌生人愿意买单晒图，你们就已经拿到了这个赛道最稀缺的入场券。
+    </div>
+  </section>
+
+  <footer style="text-align:center; font-size:0.8rem; color:var(--ink-500); padding-top:12px; border-top:1px solid var(--line-200);">
+    城市探索与实景解谜赛道深度调研报告 · 单文件离线内联版（双击直开 / 支持浏览器打印导出 PDF） · 证据核验基准：2026年12月
+  </footer>
+
+</div>
+
+<script>
+  // 极简交互1：一键展开 / 折叠所有子模块（打印时自动全展开）
+  function toggleAllDetails(openState) {
+    var nodes = document.querySelectorAll('details.sub-module');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].open = openState;
+    }
+  }
+
+  // 打印前自动展开全部折叠块，确保导出PDF完整无遗漏
+  window.addEventListener('beforeprint', function () {
+    toggleAllDetails(true);
+  });
+
+  // 极简交互2：目录滚动高亮当前章节
+  (function () {
+    var links = document.querySelectorAll('.toc-links a');
+    var sections = [];
+    for (var i = 0; i < links.length; i++) {
+      var id = links[i].getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) sections.push({ id: id, el: el, link: links[i] });
+    }
+    window.addEventListener('scroll', function () {
+      var pos = window.scrollY + 120;
+      var current = sections[0];
+      for (var j = 0; j < sections.length; j++) {
+        if (sections[j].el.offsetTop <= pos) {
+          current = sections[j];
+        }
+      }
+      for (var k = 0; k < links.length; k++) {
+        links[k].classList.remove('active');
+      }
+      if (current && current.link) {
+        current.link.classList.add('active');
+      }
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>

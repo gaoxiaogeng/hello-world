@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄山首发 · 14天“先卖再写”实景解谜最小验证全套落地物料包</title>
+<style>
+  :root {
+    --primary: #0F4C5C;
+    --primary-light: #E7F0F2;
+    --primary-dark: #09323D;
+    --accent: #B45309;
+    --accent-light: #FEF3C7;
+    --bg: #F9FAFB;
+    --surface: #FFFFFF;
+    --border: #E5E7EB;
+    --border-strong: #CBD5E1;
+    --text: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 15px; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Banner */
+  .top-header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--primary);
+    padding: 28px 24px 22px;
+  }
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  .main-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .verdict-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-top: 12px;
+  }
+  .verdict-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .verdict-text {
+    flex: 1;
+    min-width: 260px;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+
+  /* Sticky Navigation */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+  .nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 3px;
+  }
+  .nav-links a:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .print-btn {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .print-btn:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  /* Legend Bar */
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin: 20px 0 8px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid transparent;
+  }
+  .b-doc { background: var(--primary-light); color: var(--primary-dark); border-color: #B8D4DB; }
+  .b-media { background: #F3F4F6; color: #374151; border-color: #D1D5DB; }
+  .b-infer { background: var(--accent-light); color: #92400E; border-color: #FCD34D; }
+  .b-verify { background: #FFFFFF; color: var(--accent); border-color: var(--accent); border-style: dashed; }
+
+  /* Sections */
+  main { padding: 8px 24px 56px; }
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 26px 26px 24px;
+    margin-top: 22px;
+  }
+  .section-head {
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.04em;
+  }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--primary);
+  }
+  p { margin-bottom: 10px; font-size: 0.94rem; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; font-size: 0.93rem; }
+  li { margin-bottom: 5px; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 680px;
+  }
+  th {
+    background: #F3F4F6;
+    color: var(--text);
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--border-strong);
+    border-right: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td { background: #FAFAFA; }
+  th:last-child, td:last-child { border-right: none; }
+
+  /* Horizontal Route Strip */
+  .route-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+  .route-node {
+    border: 1px solid var(--border-strong);
+    padding: 12px;
+    background: var(--bg);
+    position: relative;
+  }
+  .route-node-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .route-step-num {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--primary);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+  .route-zone {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .route-place {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .route-meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  /* Collapsible Station Cards */
+  details.station-card {
+    border: 1px solid var(--border-strong);
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  details.station-card summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 16px;
+    background: var(--bg);
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  details.station-card summary::-webkit-details-marker { display: none; }
+  details.station-card[open] summary {
+    border-bottom: 1px solid var(--border);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  .st-title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .st-index {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .st-toggle-hint {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .station-body {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .st-box {
+    border: 1px solid var(--border);
+    padding: 12px;
+    background: #FFFFFF;
+  }
+  .st-box-full {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--accent);
+    background: #FFFBEB;
+    padding: 11px 14px;
+    font-size: 0.86rem;
+  }
+  .st-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* Print Mockup Grid (6-panel A5) */
+  .foldout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .panel-mock {
+    border: 1px solid var(--text);
+    background: #FCFBF9;
+    padding: 14px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .panel-header {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .panel-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .panel-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  /* Copyable Code/Text Blocks */
+  .copy-card {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    margin-bottom: 14px;
+  }
+  .copy-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    background: #F3F4F6;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .copy-btn {
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border: 1px solid var(--primary);
+    background: #FFFFFF;
+    color: var(--primary);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .copy-btn:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+  .copy-content {
+    padding: 13px 15px;
+    font-size: 0.87rem;
+    white-space: pre-wrap;
+    font-family: var(--sans);
+    line-height: 1.62;
+    color: var(--text);
+  }
+
+  /*OPC Takeaway Footer per Module*/
+  .opc-takeaway {
+    margin-top: 18px;
+    padding: 13px 16px;
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+  }
+  .opc-takeaway strong {
+    font-weight: 800;
+  }
+
+  /* Two-column utility */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 12px 0;
+  }
+  .info-card {
+    border: 1px solid var(--border);
+    padding: 15px;
+    background: var(--bg);
+  }
+  .info-card h4 {
+    font-size: 0.96rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.84em;
+    background: #F3F4F6;
+    padding: 1px 5px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 860px) {
+    .route-strip { grid-template-columns: repeat(2, 1fr); }
+    .station-body, .grid-2, .foldout-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .nav-bar, .copy-btn, .print-btn { display: none !important; }
+    body { background: #FFFFFF; font-size: 12px; }
+    .section { break-inside: avoid; border: 1px solid #CCCCCC; margin-top: 14px; padding: 16px; }
+    details.station-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="container">
+    <span class="eyebrow">2人OPC专属 · 黄山首发实操手册（零代码验证版）</span>
+    <h1 class="main-title">黄山首发 · 14天“先卖再写”实景解谜最小验证全套落地物料包</h1>
+    <p style="color: var(--text-secondary); font-size: 0.92rem;">
+      配套主报告《Questo及国内外城市实景解谜深度调研报告》使用 · 首发选址：<strong>安徽省黄山市屯溪区（黎阳in巷 — 镇海桥 — 屯溪老街）</strong>
+    </p>
+    <div class="verdict-bar">
+      <span class="verdict-tag">黄山专属策略判断</span>
+      <div class="verdict-text">
+        <strong>一句话核心结论：</strong>黄山不是北上广通勤城市，千万别做纯本地白领周末盘；你们最大的不对称金矿是<strong>“每天下午从黄山风景区/宏村下山回屯溪住宿、晚上16:30–21:00在屯溪老街与黎阳in巷觉得除了买烧饼茶叶无事可做的自由行年轻游客/情侣/亲子家庭”</strong>。不写一行代码，用“<strong>¥68双人牛皮纸火漆线索包（占川书局/江畔咖啡馆自提）+ 微信公众号自动回复判题</strong>”，总成本 <strong>≤ ¥1,000</strong> 即可在 14 天内验出真实付费率。
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <span><strong>证据与核验图例：</strong></span>
+      <span><span class="badge b-doc">官方/文保档案</span>文物保护单位名录、门牌坐标与官方规则</span>
+      <span><span class="badge b-media">公开报道/攻略</span>2025–2026最新游记、地方媒体史料访谈</span>
+      <span><span class="badge b-infer">策略推演</span>基于2人OPC资源约束的定价与转化模型</span>
+      <span><span class="badge b-verify">待实地踩点确认</span>远程无法100%核实的牌匾细字/营业时间，印前必踩点替换</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#part1">01 黄山策略修正与选址</a>
+      <a href="#part2">02 首条8站剧本打样《三江口暗账》</a>
+      <a href="#part3">03 火漆线索包印刷排版稿</a>
+      <a href="#part4">04 公众号零代码自动回复词库</a>
+      <a href="#part5">05 小红书种草成稿+书店BD话术</a>
+      <a href="#part6">06 14天执行表与止损线</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- PART 1 -->
+  <section id="part1" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">PART 01 / HUANGSHAN MARKET CORRECTION</div>
+        <h2 class="section-title">黄山城市基因修正：为什么选“屯溪三江口”而不是宏村或山上？</h2>
+      </div>
+    </div>
+
+    <p>
+      很多团队把一线城市的 Citywalk 解谜直接搬到旅游城市会栽跟头。黄山市常住人口仅约130余万（屯溪中心城区约20余万）<span class="badge b-doc">官方/文保档案</span>，纯靠本地年轻人复购撑不起高频单品；但黄山拥有全国顶级的<strong>“高铁微度假 + 下山休整过夜”流量池</strong>——黄山北站打车20–30分钟即达屯溪老街与黎阳in巷，绝大多数爬完黄山或逛完宏村的自由行游客，第一晚或最后一晚都住在屯溪<span class="badge b-media">公开报道/攻略</span>。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:17%">候选片区</th>
+            <th style="width:13%">门票门槛</th>
+            <th style="width:24%">客群状态与痛点</th>
+            <th style="width:26%">2人OPC落地利弊分析</th>
+            <th style="width:20%">首发判定</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>黎阳in巷 ↔ 镇海桥 ↔ 屯溪老街</strong>（屯溪三江口）</td>
+            <td><strong>¥0 全天免费开放</strong><span class="badge b-media">公开报道/攻略</span></td>
+            <td>傍晚16:00–21:30人流最旺。大量游客吐槽“老街商业同质化、走20分钟除了买烧饼茶叶不知道干嘛”，急需90分钟沉浸式夜游体验<span class="badge b-media">公开报道/攻略</span>。</td>
+            <td>全长约2.0公里平坦石板路（爬完山腿酸也能慢走）；南岸黎阳有300年古宅书店咖啡馆适合做领包点，北岸老街有国保/省保古建做硬核谜题锚点。</td>
+            <td><strong>首选（第1条线必做）</strong><span class="badge b-infer">策略推演</span></td>
+          </tr>
+          <tr>
+            <td><strong>宏村 / 西递 / 呈坎</strong>（古村落景区）</td>
+            <td>门票约 ¥94–¥107/人<span class="badge b-media">公开报道/攻略</span></td>
+            <td>白天跟团与打卡拍照极拥挤，游客已花百元门票，对额外再掏¥68心理门槛高；且景区管委会对野生商业活动稽查严。</td>
+            <td>从屯溪往返单程需1小时车程，2人OPC日常补货物料、踩点维护时间成本极高；易触碰封闭景区二消排他协议。</td>
+            <td><strong>暂缓（验证跑通后再谈景区B端定制）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>徽州古城（歙县）</strong></td>
+            <td>核心街区免票（部分小景点收费）<span class="badge b-media">公开报道/攻略</span></td>
+            <td>许国石坊（八脚牌楼）、斗山街文化底蕴极深，比屯溪清静，但夜间散客密度低于屯溪约一个量级。</td>
+            <td>距离屯溪约30–40分钟车程，极其适合作为<strong>第2条进阶路线</strong>（复购导流款），不适合首月冷启动测流。</td>
+            <td><strong>第二顺位（第2–3个月扩线）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>黄山风景区山上 / 汤口镇</strong></td>
+            <td>旺季门票¥190 + 索道¥160+</td>
+            <td>山上体力消耗极大，游客核心诉求是赶路看奇松云海，绝无精力低头解90分钟烧脑谜题。</td>
+            <td>天气影响极大、山上无稳定合作提货吧台，完全不匹配实景解谜场景。</td>
+            <td><strong>直接放弃（不可行）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h4>黄山首发三大精准买单人群 <span class="badge b-infer">策略推演</span></h4>
+        <ul>
+          <li><strong>人群A（主力·占55%）：江浙沪高铁周末情侣/年轻闺蜜（20–32岁）</strong>——周五晚或周六下山住黎阳/老街江景民宿，傍晚想拍出有故事感的照片，不愿只逛特产店。¥68两人平摊每人¥34（不到一杯景区精酿的价格）。</li>
+          <li><strong>人群B（高客单·占30%）：长三角亲子研学家庭（父母+7–14岁孩子）</strong>——家长极度渴望把“逛吃商业街”变成“孩子主动观察马头墙、分水头、徽商历史、四大徽班进京”的实景历史课，对¥68–¥88火漆实物包几乎零价格阻力。</li>
+          <li><strong>人群C（冷启动种子·占15%）：黄山学院大学生 & 屯溪本地剧本杀/桌游青年</strong>——适合首周招募10组“¥29.9内测体验官”换取小红书真实晒图与计时反馈。</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>黄山首发定价与交付结构（无需小程序） <span class="badge b-infer">策略推演</span></h4>
+        <ul>
+          <li><strong>标准双人/家庭包（1套物料可供2–3人共玩）：</strong>早鸟测流价 <strong>¥59/套</strong>，正价 <strong>¥68/套</strong>（对比：万粹楼单人门票曾约¥50、黎阳酒吧单杯鸡尾酒约¥80<span class="badge b-media">公开报道/攻略</span>，¥68双人95分钟极具性价比锚点）。</li>
+          <li><strong>交付方式：</strong>小红书店铺/微店/微信小店拍下“到店自提电子券” → 导航至黎阳in巷起点合作书店/咖啡馆吧台核销领<strong>牛皮纸火漆实体线索包</strong> → 扫码关注你们的<strong>个人/个体户微信公众号</strong>输入<code>开始</code>即刻出发。</li>
+          <li><strong>黄金游玩时段设计：</strong>强烈推荐玩家 <strong>16:30–18:00 之间开局</strong>——前半程在黎阳看古宅白墙黛瓦，日落时分跨过镇海桥看三江晚霞，天黑亮灯后步入屯溪老街红灯笼石板路收官！</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="opc-takeaway">
+      <strong>对2人OPC意味着什么：</strong>在黄山做实景解谜，本质是卖<strong>“屯溪老街+黎阳in巷傍晚2小时的高质感打开方式”</strong>——避开门票景区、吃透下山过夜客的“傍晚无聊痛点”，你们连获客关键词都比一线城市便宜10倍。
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section id="part2" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">PART 02 / 8-STOP PLAYABLE MYSTERY SCRIPT</div>
+        <h2 class="section-title">首条8站实景剧本打样：《三江口暗账：消失的徽商茶引》</h2>
+      </div>
+      <span style="font-size:0.82rem; color:var(--text-muted);">全程步行约 2.0 km · 预计耗时 90–105 分钟 · 零门票街区</span>
+    </div>
+
+    <p>
+      <strong>历史叙事底盘（基于真实徽州商贸史料改编）：</strong>古徽州“七山一水一分田”，茶、墨、木材从屯溪装船，顺新安江直下杭州；当年三江口形成了<strong>“北岸屯溪老街开前店商号，南岸黎阳设后宅大院与货栈，一座镇海桥锁住两江咽喉”</strong>的独特格局<span class="badge b-media">公开报道/攻略</span>。剧本设定在清光绪年间（1885年），祁门红茶正远销英伦，黎阳老宅发现半本残缺的《三江茶引暗账》，记载了一批救济修桥银两的去向。玩家化身“新安江查账人”，从南岸黎阳后宅出发，跨镇海桥，一路追查至北岸屯溪老街东头石牌坊。
+    </p>
+
+    <!-- 8-stop visual strip -->
+    <div class="route-strip">
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 01</span><span class="route-zone">南岸·黎阳in巷</span></div>
+        <div class="route-place">占川书局（石家大院）</div>
+        <div class="route-meta">领包起点 · 300年古宅天井寻字</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 02</span><span class="route-zone">南岸·黎阳街28号</span></div>
+        <div class="route-place">贾家大院（乡贤馆）</div>
+        <div class="route-meta">步行150m · 门楼马头墙阶数算术</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 03</span><span class="route-zone">南岸·欢庆广场</span></div>
+        <div class="route-place">黎阳古戏台 &amp; 红砖烟囱</div>
+        <div class="route-meta">步行200m · 徽班进京折页对位</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 04</span><span class="route-zone">三江交汇口</span></div>
+        <div class="route-place">滨江步道（远眺文峰桥）</div>
+        <div class="route-meta">步行220m · 三江水系透明卡叠图</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 05</span><span class="route-zone">跨江国保古桥</span></div>
+        <div class="route-place">镇海桥（屯溪老大桥）</div>
+        <div class="route-meta">跨桥140m · 分水头计数+修缮碑</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 06</span><span class="route-zone">北岸·老街西段</span></div>
+        <div class="route-place">戴震纪念馆（震修楼）</div>
+        <div class="route-meta">步行300m · 徽州算学九章密码</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 07</span><span class="route-zone">北岸·老街206号</span></div>
+        <div class="route-place">同德仁百年国药号</div>
+        <div class="route-meta">步行450m · 清同治药铺牌匾纪年</div>
+      </div>
+      <div class="route-node">
+        <div class="route-node-top"><span class="route-step-num">STOP 08</span><span class="route-zone">北岸·老街东入口</span></div>
+        <div class="route-place">屯溪老街东头石牌坊</div>
+        <div class="route-meta">步行480m · 终局火漆暗账合龙</div>
+      </div>
+    </div>
+
+    <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:12px;">
+      点击下方每一站卡片可展开/折叠完整设计稿（所有无法远程确认的现场细微字样均已严格标注 <span class="badge b-verify">待实地踩点确认</span>，主理人花半天带卷尺与相机走一趟即可填空定稿）：
+    </p>
+
+    <!-- Station 1 -->
+    <details class="station-card" open>
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 1 站</span>
+          <span>占川书局（300年石家大院古宅外立面与天井入口）—— 暗账起封</span>
+        </div>
+        <span class="st-toggle-hint">黎阳老街 · 起点领包处</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>占川书局位于黎阳老街，由约300年历史的北宋名将石守信后裔古宅“石家大院”改造而成，兼具徽派天井、本地历史书籍与咖啡吧台<span class="badge b-media">公开报道/攻略</span>（若占川书局尚未谈妥代发，可替换为黎阳街入口任意一家临街独立咖啡馆领包，步行至石家大院门外解第1题，零阻拦）。</p>
+          <p><strong>剧情台词：</strong>“光绪十一年秋，大掌柜在南岸石氏老宅喝完最后一盏祁红，把茶引暗账拆成八截。他说：徽州人的银子藏在‘四水归堂’的天井里——肥水不流外人田，先看清头顶的规矩，才配过江查账。”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>拆开火漆信封，取出A5六折页与红蓝/透明水系卡。站在古宅门头与第一进天井（公共开放阅读区，严禁喧哗）观察徽派天井排水方位与大门门匾/楹联结构。</p>
+          <p><strong>谜面设计：</strong>折页第1栏印有残缺九宫格，其中4格对应古宅门头牌匾与门口文物说明牌上的<strong>建造朝代/历史年份数字或门匾关键字</strong>。玩家抬头比对实物填出2字口令，向公众号发送验证。</p>
+          <p><strong>预设通关触发词：</strong><code>四水归堂</code>（或踩点后锁定的门头实景双字词）</p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项①：</strong>现场拍下占川书局（石家大院）门外<strong>历史建筑铭牌原文</strong>及营业时间（通常为 10:00–21:30 左右），确保即便书店打烊，门外铭牌与门头字样在夜间路灯下依然100%清晰可见！<br>
+          <strong>通关解锁冷知识：</strong>徽商常年在外经商，老宅屋顶一律向内倾斜，雨水从四面瓦檐汇入中央天井，俗称“四水归堂”，寓意聚财聚气。
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 2 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 2 站</span>
+          <span>贾家大院（黎阳街28号·徽州乡贤馆外墙与门楼）—— 马头墙防火墙密码</span>
+        </div>
+        <span class="st-toggle-hint">步行约 3 分钟 · 建筑结构观察题</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>黎阳街28号贾家大院（徽州乡贤馆）是黎阳保存极完整的明清徽派大宅院落，外立面高耸的马头墙与砖雕门罩全天在街巷外部可见，不受馆内闭馆时间限制<span class="badge b-media">公开报道/攻略</span>。</p>
+          <p><strong>剧情台词：</strong>“茶栈最怕走水（失火）。当年黎阳货栈连绵，一旦一家起火便烧毁半条街的茶箱，唯有高出屋脊的‘封火墙’能断火路。二掌柜把货栈编号刻在了黎阳街28号门外的阶梯墙头之上。”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>沿黎阳老街步行找到<strong>门牌28号（贾家大院）</strong>，退后5步仰望其主立面两侧马头墙的<strong>叠落阶数（“几叠式”马头墙）</strong>以及门牌铜牌信息。</p>
+          <p><strong>谜面设计：</strong>折页印有“一叠平安、二叠登科、三叠聚禄、四叠封侯、五叠五岳朝天”的徽派建筑图谱。玩家数清贾家大院主门侧墙实际是<strong>几叠马头墙</strong>，结合门牌号 <code>28</code> 做简单加减运算得出3位货栈暗码。</p>
+          <p><strong>预设通关触发词：</strong><code>283</code>（示例值，以实地数出的马头墙阶数为准）</p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项②：</strong>站在黎阳街28号正门对面最易观察的机位，拍一张“站位示意线稿底图”，数准正立面左侧马头墙阶数（通常为三叠或四叠），确保无树木遮挡。
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 3 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 3 站</span>
+          <span>黎阳古戏台 &amp; 欢庆广场红砖烟囱 —— 徽班进京的戏单暗语</span>
+        </div>
+        <span class="st-toggle-hint">步行约 4 分钟 · 折页折叠机关题</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>黎阳in巷中轴欢庆广场保留了极具辨识度的古戏台与工业时期红砖高烟囱同框奇观，开阔安全、夜间灯光充足，非常适合双人停下动手折纸解谜<span class="badge b-media">公开报道/攻略</span>。</p>
+          <p><strong>剧情台词：</strong>“徽商赚了银子，回乡必请戏班唱大戏。乾隆五十五年（1790年）四大徽班进京祝寿，从此才有了后来的京剧<span class="badge b-media">公开报道/攻略</span>。大掌柜当年就在这座戏台下，把运茶船名藏进了一张折戏单里。”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>站在古戏台正面广场，核对戏台横匾/柱联字样，按照戏台正面<strong>柱子数量</strong>将手中A5折页沿虚线做一次“山折+谷折”对位拼接。</p>
+          <p><strong>谜面设计：</strong>折页第2栏与第5栏边缘印有断裂的毛笔字笔画；只有按照现场数出的戏台前檐立柱根数找准折叠线对折后，两侧断笔才会拼出两个完整汉字——即运茶船号。</p>
+          <p><strong>预设通关触发词：</strong><code>新安号</code></p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项③：</strong>核实黎阳古戏台正檐立柱根数及横匾四字（以现场实物为准），并确认周末晚间广场是否有市集摊位遮挡视线。
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 4 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 4 站</span>
+          <span>三江口滨江观景台（远眺文峰桥与两江交汇处）—— 透明水系卡叠图</span>
+        </div>
+        <span class="st-toggle-hint">步行约 4 分钟 · 物理透明卡道具高潮</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>从黎阳in巷走向江边，即是率水与横江交汇汇入新安江的“三江口”，西侧可远眺徽派廊桥文峰桥，东侧即是镇海桥（老大桥），傍晚日落与夜景在2026年游客实拍中被公认为“比老街内部更有意境的出片机位”<span class="badge b-media">公开报道/攻略</span>。</p>
+          <p><strong>剧情台词：</strong>“三国吴国将领在此屯兵溪畔，故名‘屯溪’<span class="badge b-media">公开报道/攻略</span>。两条江水在此合流成新安江，向东直奔杭州钱塘。查账人，举起你手中的透明水系卡，对准眼前的两桥与江岸线！”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>取出信封里的<strong>PVC透明印黑线“三江水系对位卡”</strong>，站在滨江栏杆处，先举起卡片与远处的廊桥（文峰桥）及眼前的石桥（镇海桥）方位对齐确认上下游方向，再将透明卡按该方向盖在折页地图的古地图底纹上。</p>
+          <p><strong>谜面设计：</strong>如果透明卡拿反（上下游搞错），圈出的全是乱码汉字；只有根据现场真实江水流向与两桥相对位置摆正方向叠放，透明卡上的3个圆孔才会精准框出折页底图上的3个字。</p>
+          <p><strong>预设通关触发词：</strong><code>镇海桥</code></p>
+        </div>
+        <div class="st-box-full">
+          <strong>设计巧思说明（对标奥秘之家实体书质感）：</strong>这一步强制玩家必须站在三江口江边看清真实水系与两座桥的左右相对关系才能摆对透明卡方向，云玩家看网图极难直接秒猜，且玩家举着透明卡对准晚霞江景拍照发小红书的出片率极高！
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 5 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 5 站</span>
+          <span>镇海桥（屯溪老大桥 · 国保碑与分水头）—— 五百年石桥重生之谜</span>
+        </div>
+        <span class="st-toggle-hint">跨桥步行约 5 分钟 · 史料最厚重的核心锚点</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>镇海桥（俗称老大桥，全国重点文物保护单位 <code>8-0304-3-107</code>）始建于明代（弘治初年石垛木梁、嘉靖十五年建石拱桥），连接南岸黎阳与北岸屯溪老街西头；2020年7月7日遭特大洪水冲毁后，打捞近5000立方米明清原石构件修复，2021年12月竣工重开，桥头立有《全国重点文物保护碑》与《镇海桥修复碑》<span class="badge b-doc">官方/文保档案</span><span class="badge b-media">公开报道/攻略</span>。</p>
+          <p><strong>剧情台词：</strong>“郁达夫曾泊舟桥下写下：‘几夜屯溪桥下梦，断肠春色似扬州’<span class="badge b-media">公开报道/攻略</span>。五百年间洪水屡至，全靠迎着激流的尖形石墩劈开水势——当地人叫它‘分水头’。修桥银两的账目，就刻在桥墩与桥头石碑的年份数字里。”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>从黎阳南岸踏上镇海桥漫步至北岸老街口：①低头向西侧（上游迎水面）数清整座桥共有<strong>几个尖形石砌分水头（桥墩）</strong>；②在桥头阅读《镇海桥修复碑》或国保碑上的关键纪年数字。</p>
+          <p><strong>谜面设计：</strong><code>密码 = （迎水分水头总数）× 100 + （桥拱孔数）</code>。史料记载镇海桥为<strong>6墩7孔</strong>石拱桥（6个分水头、7个桥孔）<span class="badge b-doc">官方/文保档案</span>，玩家现场亲自走过整座桥数完桥墩与桥洞，算出数字 <code>607</code>。</p>
+          <p><strong>预设通关触发词：</strong><code>607</code></p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项④：</strong>实地走一遍修复后的镇海桥，确认夜间照明下从桥面或桥头步道数<strong>6个迎水分水尖</strong>是否清晰易数，并拍下桥头《镇海桥修复碑》位置写入一级提示词，防止天黑后游客漏看碑刻。
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 6 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 6 站</span>
+          <span>戴震纪念馆（震修楼 · 老街西段）—— 清代徽州大儒的算学锁</span>
+        </div>
+        <span class="st-toggle-hint">进入屯溪老街步行约 5 分钟 · 徽商算盘逻辑题</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>跨过镇海桥即进入全长1272米的屯溪老街西端<span class="badge b-media">公开报道/攻略</span>。西段坐落着清代乾嘉学派大师、精通天文算学的休宁籍学者戴震纪念馆（古建筑原名<strong>震修楼</strong>，黄山市文物保护单位）<span class="badge b-doc">官方/文保档案</span>。</p>
+          <p><strong>剧情台词：</strong>“过了镇海桥，便是北岸千家商号。徽商记账从不用寻常数字，而是借休宁算学名家程大位与戴震先生的算筹暗码。即使纪念馆傍晚闭门，那座楼真正的老名字也写在门外文保石牌上。”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>注意！傍晚17:00后纪念馆内部已闭馆，因此<strong>谜题100%设计在门外全天可见的古建门楼与市级文物保护牌上</strong>！玩家在门外文保牌上找到戴震纪念馆的古建筑本名（“震修楼”），结合折页上的徽商“苏州码子/算盘珠图”破译账册页码。</p>
+          <p><strong>谜面设计：</strong>折页印有算盘珠位图，需要用门外文保牌上古楼原名的中间一字（<code>修</code>）的笔画数作为密钥偏移量，换算出银票编号。</p>
+          <p><strong>预设通关触发词：</strong><code>震修楼</code></p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项⑤：</strong>核实戴震纪念馆门外文保碑上是否正确镌刻“震修楼”三字及具体门牌号（维基文保名录载为市保“震修楼（市保名称为戴震纪念馆）”<span class="badge b-doc">官方/文保档案</span>），以现场石碑字样为准。
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 7 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 7 站</span>
+          <span>同德仁国药号（老街206号 · 省保古建）&amp; 万粹楼 —— 百年老字号真伪辨踪</span>
+        </div>
+        <span class="st-toggle-hint">沿赭红石板路向东步行约 8 分钟 · 逛吃补给缓冲段</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>从老街西段往中东段走，沿途经过汪记茶庄（120号）、万粹楼（143–145号，对面晚间有汪一挑馄饨摊）、<strong>同德仁药店（老街206号，清同治二年/1863年创设的百年中药铺，安徽省文物保护单位）</strong>及杨文笔庄（236号）<span class="badge b-doc">官方/文保档案</span><span class="badge b-media">公开报道/攻略</span>。此段允许玩家边买蟹壳黄烧饼/毛豆腐边慢走。</p>
+          <p><strong>剧情台词：</strong>“暗账第七页沾着一股当归与祁红混杂的药香。账房先生曾把修桥余银寄存在老街206号那家清同治二年开张的百年药号柜上——去找那块历经百年的金字招牌！”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 谜题机制</span>
+          <p><strong>玩家动作：</strong>沿老街寻找<strong>门牌206号（同德仁药店）</strong>，观察其清代铺面外观、省保文物牌以及创设年份（清同治二年 / 1863年）。（若药店夜间仍营业，可顺带入内免费看一眼天井马头墙，但不强求进店打扰店员）。</p>
+          <p><strong>谜面设计：</strong>折页给出4家老街著名字号（胡开文墨厂、同德仁药号、杨文笔庄、万粹楼）的门牌区间与行当特征，玩家需实地核对<code>206号</code>对应的百年药号三字全称及创设朝代年号。</p>
+          <p><strong>预设通关触发词：</strong><code>同德仁</code></p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项⑥：</strong>核实老街206号同德仁药店门外安徽省文物保护单位石碑位置及晚间打烊关门后木板门是否会挡住门牌号（若木排门挡住门牌，提示词里加上“位于老街206号、招牌上书三个金色大字的中药老铺”）。
+        </div>
+      </div>
+    </details>
+
+    <!-- Station 8 -->
+    <details class="station-card">
+      <summary>
+        <div class="st-title-left">
+          <span class="st-index">第 8 站（终局）</span>
+          <span>屯溪老街东入口徽派石牌坊 —— 暗账合龙与真凶/善举反转</span>
+        </div>
+        <span class="st-toggle-hint">步行至老街东头终点 · 情绪升华与复购钩子</span>
+      </summary>
+      <div class="station-body">
+        <div class="st-box">
+          <span class="st-label">真实地理锚点 &amp; 剧情导入</span>
+          <p><strong>选址依据：</strong>屯溪老街东端入口耸立着标志性的徽派石牌坊，广场开阔、夜间灯光璀璨，且打车回酒店或去周边徽菜馆吃晚饭极为顺路<span class="badge b-media">公开报道/攻略</span>，是绝佳的终局拍照打卡点。</p>
+          <p><strong>剧情台词：</strong>“你已走完南岸黎阳与北岸屯溪老街的四里石板路。站在东头大牌坊下，把前7站收集的7个暗码填入折页末页的《茶引总账表》，真相即将浮出水面——当年大掌柜究竟是私吞了三千两茶银，还是另有隐情？”</p>
+        </div>
+        <div class="st-box">
+          <span class="st-label">玩家现场动作 &amp; 终局反转</span>
+          <p><strong>玩家动作：</strong>仰望东头石牌坊正中匾额题字与石柱结构，将前7站线索与折页最后一栏组合，在公众号输入终局判定词（二选一分支：指认大掌柜贪墨 / 破译隐情“义捐修桥”）。</p>
+          <p><strong>剧情反转奖励：</strong>正确解出隐藏笔画的玩家会发现——那笔消失的茶引银两并未被私吞，而是化名捐入了当年<strong>重修镇海桥与义渡的公账</strong>（呼应徽商“贾而好儒、急公好义”的真实历史精神）。公众号自动弹出<strong>专属电子结案证书长图 + 老街周边不踩雷地道徽菜/小吃私藏清单 + 第2条《歙县徽州古城·八脚牌楼秘案》¥15早鸟抵扣暗号</strong>！</p>
+          <p><strong>预设通关触发词：</strong><code>义修镇海</code></p>
+        </div>
+        <div class="st-box-full">
+          <span class="badge b-verify">待实地踩点确认</span>
+          <strong>主理人踩点填空项⑦：</strong>拍下屯溪老街东入口石牌坊正反两面的匾额题字与落款，作为终局核验的唯一实景校对锚点。
+        </div>
+      </div>
+    </details>
+
+    <div class="opc-takeaway">
+      <strong>对2人OPC意味着什么：</strong>整条8站路线<strong>100%利用免门票公共街巷与文物建筑外部立面/石碑</strong>，既避开了场馆17:00闭馆的时间限制，又把最黄金的16:30–20:30傍晚夜景与逛吃动线无缝编织进去，玩家走完刚好在老街东头吃徽菜晚饭。
+    </div>
+  </section>
+
+  <!-- PART 3 -->
+  <section id="part3" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">PART 03 / PHYSICAL CLUE PACK &amp; BOM</div>
+        <h2 class="section-title">牛皮纸火漆线索包排版稿与 ¥6.5 物料采购清单（首印50套）</h2>
+      </div>
+    </div>
+
+    <p>
+      为什么第14天最小验证期<strong>一定要给一个¥6.5成本的实体牛皮纸火漆包</strong>，而不是只发PDF电子图？因为国内消费者对纯小程序/公众号几段文字收¥68会产生极强的“这也值68块？”心理落差；而当他们在300年古宅书店吧台领到一个<strong>盖着古铜色“新安茶引”火漆印章的复古牛皮纸档案袋 + 透明水系叠图卡</strong>时，拍照发小红书的欲望和价值感知会瞬间拉满（直接学透奥秘之家《谜宫》的高溢价锚点）<span class="badge b-infer">策略推演</span>。
+    </p>
+
+    <h3>1. A5 六折页（展开尺寸 420mm × 210mm，200g复古特种道林纸双面彩印）正反6栏版式图</h3>
+    <div class="foldout-grid">
+      <div class="panel-mock">
+        <div>
+          <div class="panel-header">正面 · 第 1 栏（折起后封面）</div>
+          <div class="panel-title">《三江口暗账：消失的徽商茶引》</div>
+          <div class="panel-desc">
+            - 副标题：黄山屯溪·黎阳—老大桥—老街实景探案卷宗<br>
+            - 底部印：<strong>办案公众号二维码</strong> + “扫码回复【开始】启动查账”<br>
+            - 标注：建议时长95分钟 · 零门票街区 · 1–3人共玩
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-muted);">视觉元素：极简新安江等高线白描</div>
+      </div>
+
+      <div class="panel-mock">
+        <div>
+          <div class="panel-header">正面 · 第 2 栏（折入内页）</div>
+          <div class="panel-title">查账须知 &amp; 第1–2站卷宗</div>
+          <div class="panel-desc">
+            - 3条安全规则（不进私人宅院、过桥看车、卡关回复【提示1A】）<br>
+            - 第1站（石家大院天井九宫格）<br>
+            - 第2站（黎阳街28号马头墙五叠图谱）<br>
+            - <strong>右侧边缘预留“第3站折纸断笔左半边”</strong>
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-muted);">含虚线折叠标记线</div>
+      </div>
+
+      <div class="panel-mock">
+        <div>
+          <div class="panel-header">正面 · 第 3 栏</div>
+          <div class="panel-title">第3站戏单 &amp; 第5站镇海桥图志</div>
+          <div class="panel-desc">
+            - 第3站（黎阳古戏台徽班进京残卷）<br>
+            - 第5站（镇海桥明代分水头结构剖面示意线稿 + 算式填空框）<br>
+            - <strong>右侧边缘预留“第3站折纸断笔右半边”</strong>
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-muted);">山折对位后与第2栏拼出“新安号”</div>
+      </div>
+
+      <div class="panel-mock">
+        <div>
+          <div class="panel-header">背面 · 第 4–5 栏通栏跨页</div>
+          <div class="panel-title">清光绪《屯溪三江口商埠手绘舆图》</div>
+          <div class="panel-desc">
+            - 跨两栏大幅复古手绘地图：标注南岸黎阳、率水、横江、文峰桥、镇海桥、北岸屯溪老街8大锚点步行虚线<br>
+            - 地图底纹密布古汉字矩阵（供<strong>第4站PVC透明水系卡</strong>叠放取字，正反倒置会框出干扰字）
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--accent); font-weight:700;">核心拍照视觉面（必须做出古籍质感）</div>
+      </div>
+
+      <div class="panel-mock">
+        <div>
+          <div class="panel-header">背面 · 第 6 栏（终局封底）</div>
+          <div class="panel-title">第6–8站卷宗 &amp; 《茶引总账合龙表》</div>
+          <div class="panel-desc">
+            - 第6站（震修楼苏州码子算盘珠对照表）<br>
+            - 第7站（老街四字号门牌行当核验表）<br>
+            - 第8站终局：7格暗码汇总推导出“义修镇海”隐藏笔画真相
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-muted);">附：手写通关日期与同伴签名栏（纪念留存）</div>
+      </div>
+
+      <div class="panel-mock" style="border-style:dashed; border-color:var(--accent); background:#FFFBEB;">
+        <div>
+          <div class="panel-header">独立配件 · 装入牛皮纸袋内</div>
+          <div class="panel-title">PVC透明“三江水系对位卡”（A6尺寸）</div>
+          <div class="panel-desc">
+            - 材质：0.3mm 磨砂/全透PVC片单黑印刷（淘宝UV名片定制即可做）<br>
+            - 图案：印有率水+横江Y字汇流线、两座桥图标及3个镂空取字圆圈<br>
+            - 附1支迷你铅笔（宜家款短木铅笔，¥0.2/支）
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--accent); font-weight:700;">低成本高溢价物理机关核心</div>
+      </div>
+    </div>
+
+    <h3>2. 首印 50 套实体线索包 BOM 成本核算表（总物料支出仅 ¥325）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>物料项</th>
+            <th>规格与工艺要求</th>
+            <th>采购渠道</th>
+            <th>50套起订总价（估算）</th>
+            <th>单套摊销成本</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>复古牛皮纸档案信封</strong></td>
+            <td>C5尺寸（229×162mm），250g加厚牛皮纸，正面黑白印《三江口查账公函》</td>
+            <td>淘宝图文快印 / 黄山屯溪本地图文店</td>
+            <td>¥75（含单黑加印）</td>
+            <td>¥1.50</td>
+          </tr>
+          <tr>
+            <td><strong>A5展开三折六页线索地图</strong></td>
+            <td>展开420×210mm，200g米黄道林纸双面四色印刷+压折痕</td>
+            <td>淘宝线上数码快印（顺丰次日达）</td>
+            <td>¥90（50张数码印）</td>
+            <td>¥1.80</td>
+          </tr>
+          <tr>
+            <td><strong>PVC透明三江水系叠图卡</strong></td>
+            <td>A6或大号名片尺寸（140×100mm），0.3mm透明PVC单色UV印</td>
+            <td>淘宝“透明PVC卡定制”店铺</td>
+            <td>¥110（50张起印）</td>
+            <td>¥2.20</td>
+          </tr>
+          <tr>
+            <td><strong>定制火漆印章铜头 + 蜡粒</strong></td>
+            <td>25mm铜章（刻“新安茶引”篆字）1枚 + 古铜色火漆蜡粒200粒</td>
+            <td>拼多多/淘宝（铜章¥22 + 蜡粒¥13，自己手工盖50个封口）</td>
+            <td>¥35</td>
+            <td>¥0.70</td>
+          </tr>
+          <tr>
+            <td><strong>原木迷你短铅笔</strong></td>
+            <td>8.5cm 带削尖木铅笔（方便玩家现场在折页上填字算账）</td>
+            <td>淘宝批发（100支装约¥15）</td>
+            <td>¥15</td>
+            <td>¥0.30</td>
+          </tr>
+          <tr>
+            <td><strong>合计（50套首印总成本）</strong></td>
+            <td colspan="2"><strong>单套售价 ¥59–¥68，单套毛利高达 ¥52.5–¥61.5（毛利率 ~90%）</strong></td>
+            <td><strong>¥325.00</strong></td>
+            <td><strong>¥6.50 / 套</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="opc-takeaway">
+      <strong>对2人OPC意味着什么：</strong>花 <strong>¥325</strong> 就能做出50套颜值吊打普通导览的火漆实体包——哪怕卖出 <strong>6套（¥59×6 = ¥354）</strong> 就已经收回全部印刷成本，财务下行风险几乎为零。
+    </div>
+  </section>
+
+  <!-- PART 4 -->
+  <section id="part4" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">PART 04 / ZERO-CODE WECHAT AUTO-REPLY CONFIG</div>
+        <h2 class="section-title">微信公众号“零代码聊天判题器”完整自动回复词库表</h2>
+      </div>
+    </div>
+
+    <p>
+      <strong>操作路径（30分钟搭完，0开发成本）：</strong>登录 <a href="https://mp.weixin.qq.com" target="_blank" rel="noopener">微信公众平台 (mp.weixin.qq.com)</a>（个人订阅号或个体户服务号均可，完全免费，不涉及小程序虚拟支付抽成与游戏版号审核<span class="badge b-doc">官方/文保档案</span>）→ 左侧菜单<strong>「互动管理 → 自动回复 → 关键词回复」</strong> → 按下表逐条新建规则（匹配模式建议设为<strong>“半匹配/包含匹配”或同时添加同义词全匹配</strong>，避免玩家多打标点符号卡住）。
+    </p>
+    <p>
+      <strong>防卡死双保险机制（借鉴 Questo 三级提示 + 国内老街装修应对）：</strong><br>
+      ① 每站配备 <code>提示XA</code>（找位置方向）、<code>提示XB</code>（解题思路）、<code>提示XC</code>（直接给答案并推进剧情），绝不让游客在寒风或夜色里抓狂给差评；<br>
+      ② 每站额外配置 <code>实景X</code> 应急词——万一某栋老建筑当天突然搭脚手架围挡或临时活动遮挡，玩家输入 <code>实景5</code> 即可收到你们提前踩点拍好的高清实景照片，照样原地通关！
+    </p>
+
+    <div class="copy-card">
+      <div class="copy-card-head">
+        <span>一键复制 · 公众号「被关注回复」与开局触发词【开始】</span>
+        <button class="copy-btn" onclick="copyBlock('wx-welcome', this)">复制配置文本</button>
+      </div>
+      <div id="wx-welcome" class="copy-content">【被关注自动回复】
+欢迎来到三江口查账司！
+如果你已领到《三江口暗账：消失的徽商茶引》火漆卷宗，请站在黎阳老街【占川书局（石家大院）】门外，拆开火漆信封，直接向本号发送两个字：
+开始
+
+（游玩途中若找不到点位或卡关，随时发送“提示+站号”，例如：提示1A；若遇到老建筑临时施工遮挡，发送“实景+站号”，例如：实景1，即可获取高清实拍备份图；紧急人工客服微信：[填入主理人微信号]）
+
+----------------------------------------
+【关键词：开始 / 查账 / 出发】（全匹配）
+[卷宗第01页已开启 · 第1站：占川书局/石家大院]
+光绪十一年秋，大掌柜在黎阳石氏三百年老宅喝完最后一盏祁门红茶，留下一句暗语：
+“徽州商人的规矩，都在头顶那方不流外人田的天井里。”
+
+请对照手中折页【第1站】九宫格，观察石家大院门头与建筑铭牌，破译四字规矩口令，直接发送至本对话框验证！
+（需要协助请发：提示1A / 提示1B / 提示1C；门头被挡请发：实景1）</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%">关卡阶段</th>
+            <th style="width:18%">后台配置关键词<br><span style="font-weight:400; font-size:0.78rem;">（多词用顿号隔开）</span></th>
+            <th style="width:42%">公众号自动回复正文（剧情推进 + 历史彩蛋 + 下一站导航）</th>
+            <th style="width:28%">三级防卡死提示词 &amp; 施工兜底词</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第1站通关</strong><br>→ 导流第2站</td>
+            <td><code>四水归堂</code><br>（踩点后可替换为门头实景专属词）</td>
+            <td>【验证通过 · 解锁暗码①】<br>“肥水不流外人田，四水归堂聚徽商！”你摸清了石氏老宅的规矩。<br>[徽州冷知识] 徽派老宅屋顶四面皆向内倾斜，雨水汇入天井，称为“四水归堂”。<br><br>【前往第2站】请出书局沿黎阳老街主巷步行约150米，寻找<strong>黎阳街28号（贾家大院/徽州乡贤馆）</strong>门外，数清头顶的封火马头墙，结合折页【第2站】算出3位货栈编号发给我！</td>
+            <td>
+              <code>提示1A</code>：站在占川书局正门抬头看天井屋檐走向。<br>
+              <code>提示1B</code>：雨水从四面瓦檐流进一个堂屋，四个字成语。<br>
+              <code>提示1C</code>：直接输入【四水归堂】即可前往第2站。<br>
+              <code>实景1</code>：[后台上传石家大院门头+天井实拍图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第2站通关</strong><br>→ 导流第3站</td>
+            <td><code>283</code> / <code>284</code><br><span class="badge b-verify">待踩点数准阶数锁定唯一值</span></td>
+            <td>【验证通过 · 解锁暗码②】<br>货栈防火墙暗码核对无误！当年黎阳茶栈毗连，全靠高耸的马头墙隔断火势。<br><br>【前往第3站】继续沿黎阳街走向中央开阔的欢庆广场（约200米），找到那座<strong>与高大红砖烟囱同框的【黎阳古戏台】</strong>。数清戏台前檐立柱，将手中折页沿对应虚线折叠拼字，把拼出的3字运茶船名发给我！</td>
+            <td>
+              <code>提示2A</code>：黎阳街28号就在老街中段，门外有文保说明牌。<br>
+              <code>提示2B</code>：退后5步看门楼两侧像阶梯一样的黑白墙头有几层台阶。<br>
+              <code>提示2C</code>：直接输入【预设3位数】进入第3站。<br>
+              <code>实景2</code>：[上传贾家大院外立面实拍图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第3站通关</strong><br>→ 导流第4站</td>
+            <td><code>新安号</code> / <code>新安</code></td>
+            <td>【验证通过 · 解锁暗码③】<br>折戏单合拢，“新安号”茶船浮出水面！<br>[徽州冷知识] 1790年四大徽班进京为乾隆祝寿，徽剧与汉调交融，才孕育出今日的国粹京剧。<br><br>【前往第4站】请向江边方向步行约220米来到<strong>三江口滨江步道栏杆处</strong>（右手边是古石桥，左手远处是廊桥文峰桥）。取出信封里的<strong>透明水系卡</strong>，对准真实江流方向叠在折页大地图上，发来框出的3个字！</td>
+            <td>
+              <code>提示3A</code>：古戏台就在大烟囱正下方的广场旁。<br>
+              <code>提示3B</code>：把折页正面第2栏右边缘与第3栏右边缘往里对折拼合。<br>
+              <code>提示3C</code>：船名是【新安号】，发送即可过关。<br>
+              <code>实景3</code>：[上传古戏台立柱实拍图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第4站通关</strong><br>→ 导流第5站</td>
+            <td><code>镇海桥</code> / <code>老大桥</code></td>
+            <td>【验证通过 · 解锁暗码④】<br>率水与横江在此交汇成新安江，直通杭州钱塘！大掌柜的茶船正是停靠在前面那座五百年石桥之下。<br><br>【前往第5站】请向东走上<strong>【镇海桥（屯溪老大桥）】</strong>。一边过桥欣赏三江暮色，一边向西侧（迎水面）数清整座桥共有<strong>几个尖形石砌分水头（桥墩）</strong>、桥下共有<strong>几个拱洞</strong>，按折页公式算出3位密码发给我！</td>
+            <td>
+              <code>提示4A</code>：面向江水，左边远处有屋顶的是文峰桥，右边近处石拱桥是老大桥。<br>
+              <code>提示4B</code>：透明卡上的Y字河道分叉口要对准地图左侧上游两江交汇处，别拿倒了。<br>
+              <code>提示4C</code>：直接输入【镇海桥】即可上桥。<br>
+              <code>实景4</code>：[上传透明卡正确叠放示范图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第5站通关</strong><br>→ 导流第6站</td>
+            <td><code>607</code></td>
+            <td>【验证通过 · 解锁暗码⑤】<br>6座迎水分水尖、7孔石拱洞——密码607完全正确！<br>[徽州冷知识] 镇海桥始建于明代，2020年7月被特大洪水冲毁时无数黄山人落泪；工匠从江底打捞出近5000立方米明清原石修复，2021年底重获新生。<br><br>【前往第6站】下桥步入北岸<strong>屯溪老街西段</strong>（步行约300米），找到清代算学大儒<strong>【戴震纪念馆】</strong>门外（无需进馆），查看门外文保石牌上这座古楼原本的3字名称，发给我验证！</td>
+            <td>
+              <code>提示5A</code>：站在桥面往西侧（水流冲过来的方向）低头看桥墩突出的三角尖石。<br>
+              <code>提示5B</code>：整座桥有6个桥墩分水头、7个桥孔，公式=6×100+7。<br>
+              <code>提示5C</code>：输入【607】过关。<br>
+              <code>实景5</code>：[上传镇海桥6墩7孔全景与修复碑图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第6站通关</strong><br>→ 导流第7站</td>
+            <td><code>震修楼</code></td>
+            <td>【验证通过 · 解锁暗码⑥】<br>正是“震修楼”！休宁学者戴震精通天文算学与考据，徽商账房皆敬其严谨。<br><br>【前往第7站·可边逛边吃】请沿屯溪老街赭红色石板路向东漫步约450米（沿途可尝个5元现烤蟹壳黄烧饼或秀嫂挞粿），找到<strong>老街206号</strong>那家清同治二年（1863年）开张的安徽省文保百年国药铺，发送它的3字老字号招牌！</td>
+            <td>
+              <code>提示6A</code>：戴震纪念馆在屯溪老街西段主街或支巷口，看门外石碑即可，不用进门。<br>
+              <code>提示6B</code>：石碑上写着“市保名称为戴震纪念馆”对应的三字楼名，带一个“楼”字。<br>
+              <code>提示6C</code>：输入【震修楼】过关。<br>
+              <code>实景6</code>：[上传震修楼文保牌实拍图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第7站通关</strong><br>→ 导流第8站</td>
+            <td><code>同德仁</code> / <code>同德仁药店</code></td>
+            <td>【验证通过 · 解锁暗码⑦】<br>清同治二年“同德仁”验讫！账房先生留在药柜夹层里的最后一页凭证已被你取出。<br><br>【前往第8站·终局审判】继续向东走到屯溪老街尽头——<strong>【老街东入口石牌坊】</strong>下（约480米）。对照牌坊匾额与折页封底《茶引总账合龙表》，拼出前7站留下的隐藏笔画：<br>- 若你认为大掌柜私吞茶银，请发送：<code>私吞茶银</code><br>- 若你破译出4字真实去向，请直接发送那<strong>4个字</strong>！</td>
+            <td>
+              <code>提示7A</code>：留意街边门牌号，一直往东走到206号，在万粹楼（143号）再往东一点。<br>
+              <code>提示7B</code>：是一家清代中药老字号，“同”字开头，三个字。<br>
+              <code>提示7C</code>：输入【同德仁】进入终局。<br>
+              <code>实景7</code>：[上传老街206号同德仁门头实拍图]
+            </td>
+          </tr>
+          <tr>
+            <td><strong>第8站终局A</strong><br>（误判分支）</td>
+            <td><code>私吞茶银</code></td>
+            <td>【查账未竟 · 差一步看清真相！】<br>再仔细看看折页封底《茶引总账表》里数字607对应的隐藏落款！那三千两银子分文未入私囊，而是化名捐去重修了刚才你脚下走过的那座五百年大桥……请重新推敲那4字真相口令发给我！</td>
+            <td>引导玩家二次观察折页封底，提升解出真结局的爽感。</td>
+          </tr>
+          <tr>
+            <td><strong>第8站终局B</strong><br>（真结局通关）</td>
+            <td><code>义修镇海</code></td>
+            <td>【全案告破 · 恭喜晋升“新安江首席查账官”！】<br>真相大白：光绪十一年洪水冲损桥墩，大掌柜隐去姓名，将整船祁红茶引所得三千两白银悉数汇入重修镇海桥公账——“贾而好儒，义修镇海”，这便是百年徽商真正的风骨！<br><br>1. [保存下方自动弹出的《新安查账结案文书》长图，与东头大牌坊合影留念]<br>2. [本地人不踩雷晚餐彩蛋] 此时饿了吧？主街背后的横马路/支巷比主街实惠：想吃薄皮馄饨可去万粹楼对面夜摊，想吃正餐臭鳜鱼可看支巷老店（点菜前先问清价格）。<br>3. [晒图福利] 带火漆卷宗照片发小红书并@我们，私信客服领<strong>¥10现金红包或第2弹《歙县徽州古城·八脚牌楼秘案》¥15早鸟券</strong>！</td>
+            <td>
+              <code>提示8A</code>：你第5站走过的那座五百年大桥叫什么名字？前两个字代表仗义修缮。<br>
+              <code>提示8B</code>：“义修”加上那座桥名字的前两个字（共4字）。<br>
+              <code>提示8C</code>：输入【义修镇海】解锁真结局与美食彩蛋！
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="opc-takeaway">
+      <strong>对2人OPC意味着什么：</strong>这套24+8词库在微信公众号后台<strong>半小时就能录入完毕</strong>，不花一分钱服务器费、不触发任何微信虚拟支付拦截，却能完整跑通“剧情推进 + 历史冷知识 + 三级提示防卡死 + 施工兜底 + 晒图返现裂变”的商业闭环。
+    </div>
+  </section>
+
+  <!-- PART 5 -->
+  <section id="part5" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">PART 05 / XIAOHONGSHU SEEDING &amp; CAFE BD</div>
+        <h2 class="section-title">小红书4篇高转化测流种草文案 + 黎阳独立书店/咖啡馆1页BD话术</h2>
+      </div>
+    </div>
+
+    <h3>1. 小红书测流笔记成稿（第7–10天连发4篇，测试哪类人群点击购买率最高）</h3>
+    <p><strong>首图拍摄铁律：</strong>第一张图千万别放LOGO海报！一定要用手机在<strong>日落蓝调时刻（17:30–18:15）站在镇海桥或三江口江边</strong>，一只手捏着<strong>盖有火漆印章的牛皮纸档案袋 + 透明水系叠图卡对准远处亮灯的老街马头墙</strong>实拍，痛点大字标题压在画面上方1/3处。</p>
+
+    <div class="grid-2">
+      <div class="copy-card">
+        <div class="copy-card-head">
+          <span>笔记① · 切“爬完黄山下山晚上无聊”游客痛点（主力转化款）</span>
+          <button class="copy-btn" onclick="copyBlock('xhs-1', this)">复制文案</button>
+        </div>
+        <div id="xhs-1" class="copy-content">标题：爬完黄山回市区别傻逛老街了！花90分钟破一桩徽商奇案
+正文：
+说实话，以前每次朋友来黄山市区（屯溪）住一晚，去屯溪老街走15分钟就问我：“除了买烧饼和茶叶，晚上还能干嘛？”
+
+直到我们把南岸1800年的【黎阳in巷】、五百年明代【镇海桥】和北岸【屯溪老街】串成了一条实景探案路线——《三江口暗账》！
+
+怎么玩：
+1. 下午4点半后去黎阳老街古宅书店吧台，领一套盖着火漆印章的牛皮纸线索包（里面有清代手绘三江舆图+透明水系对位卡）
+2. 手机扫公众号就能当判题器，不用拼陌生人，不用尬演剧本杀，情侣或朋友两个人按自己的节奏边走边吃边破案
+3. 要抬头数百年大宅的马头墙、要在日落时举着透明卡对准新安江水系、要亲自数清镇海桥的明代分水头……走完刚好在老街东头吃一顿地道臭鳜鱼！
+
+爬完山腿酸也能轻松慢走（全程平路2公里，0门票街区），人均三十出头玩一整个傍晚，拍照巨出片！
+想玩的宝子看主页置顶或评论区蹲“暗账”指路~
+
+#黄山旅游攻略 #屯溪老街 #黎阳in巷 #黄山自由行 #黄山晚上去哪玩 #城市实景解谜 #小众旅行玩法</div>
+      </div>
+
+      <div class="copy-card">
+        <div class="copy-card-head">
+          <span>笔记② · 切“情侣约会/江浙沪高铁周末游”情绪价值</span>
+          <button class="copy-btn" onclick="copyBlock('xhs-2', this)">复制文案</button>
+        </div>
+        <div id="xhs-2" class="copy-content">标题：杭州高铁1.5h到黄山｜在300年古宅拆开一封火漆密信
+正文：
+周末逃离江浙沪，坐高铁到黄山北站打车20分钟，没去人挤人的收费景区，居然在屯溪三江口玩到了今年最有代入感的约会项目！
+
+在黎阳老街一栋300年历史的徽派老宅里拿到一封火漆封口的《三江口暗账》，瞬间魂穿清光绪年间的徽州茶商查账人。
+
+最惊艳的是傍晚5点半跨过镇海桥（老大桥）那一刻——
+江风吹过来，拿着透明水系卡对准率水与横江交汇处找暗码，桥对岸屯溪老街的红灯笼刚好一排排亮起来，真的像走进了流动的《清明上河图》！
+
+没有导游催时间，中途馋了随时停下来买个5块钱刚出炉的蟹壳黄烧饼和热馄饨，卡住了公众号随时给提示。两杯奶茶钱换两个小时并肩破案的快乐，情侣来黄山闭眼冲！
+
+#江浙沪周末游 #黄山探店 #情侣约会好去处 #屯溪老大桥 #黎阳in巷攻略 #徽州文化</div>
+      </div>
+
+      <div class="copy-card">
+        <div class="copy-card-head">
+          <span>笔记③ · 切“亲子家庭微研学”（高客单零退货人群）</span>
+          <button class="copy-btn" onclick="copyBlock('xhs-3', this)">复制文案</button>
+        </div>
+        <div id="xhs-3" class="copy-content">标题：带娃来黄山别只顾爬山！把屯溪老街变成一座实景历史迷宫
+正文：
+带8岁娃来黄山玩，最怕逛古街的时候孩子喊无聊要看手机，大人讲徽州历史孩子根本听不进去。
+
+这次试了屯溪三江口的实景解谜火漆包《三江口暗账》，彻底解放老母亲！
+一套牛皮纸卷宗发到娃手里，全程不用催着走，自己举着小铅笔和透明水系卡一路狂找线索：
+- 自己搞懂了为什么徽派老宅屋顶要“四水归堂”
+- 自己数清了黎阳大宅的马头墙有几叠、为什么能防火
+- 站在镇海桥上一边数6个迎水分水头，一边听完了2020年黄山人打捞5000方明清古石重修老大桥的真实故事
+- 还顺带知道了原来京剧起源于1790年四大徽班进京！
+
+全程2公里平坦步行街（0景区门票），95分钟走下来娃把徽商历史记得比课本还牢，通关后还拿到了专属查账官结案证书。带小学生/初中生来黄山市区住一晚的家庭强烈建议安排在傍晚！
+
+#黄山亲子游 #徽州研学 #带娃旅行 #屯溪老街攻略 #博物馆寻宝 #亲子户外活动</div>
+      </div>
+
+      <div class="copy-card">
+        <div class="copy-card-head">
+          <span>笔记④ · 切“黄山本地/黄山学院首批¥29.9内测招募”（冷启动破零）</span>
+          <button class="copy-btn" onclick="copyBlock('xhs-4', this)">复制文案</button>
+        </div>
+        <div id="xhs-4" class="copy-content">标题：坐标黄山屯溪！招募15组「三江口实景探案」首发体验官
+正文：
+在屯溪生活/上学这么久，你真的仔细看过镇海桥有几个分水头、老街206号藏着哪家同治年间的老字号、黎阳古宅门头写了什么暗语吗？
+
+我们是一支2人独立创作小队，花了两周实地踏勘黎阳in巷、镇海桥与屯溪老街，打磨出了黄山首条街区实景解谜路线《三江口暗账：消失的徽商茶引》（对标海外超火的Questo城市探索玩法+实体火漆道具包）。
+
+现招募【首批15组内测查账官】（每组1–3人）：
+- 内测物料成本价：¥29.9/组（正价¥68，含全套牛皮纸火漆线索袋+透明水系叠图卡）
+- 体验时间：本周末下午16:00–20:30任选时段出发
+- 内测小小要求：通关后填一份3分钟卡关体验问卷；如觉得好玩愿意随手发条真实小红书反馈，再返¥10奶茶红包！
+
+黄山学院的小伙伴、屯溪周末不知道去哪约会的情侣/桌游党，评论区扣“查账”锁内测名额（仅15套火漆包，领完恢复正价）！
+
+#黄山同城 #黄山学院 #屯溪周末去哪儿 #黄山剧本杀 #屯溪探店</div>
+      </div>
+    </div>
+
+    <h3>2. 起点合作书店 / 独立咖啡馆 1页纸 BD 合作话术（零租金寄放火漆包）</h3>
+    <p><strong>目标BD对象优先级：</strong>① 黎阳in巷<strong>占川书局</strong>（300年古宅书店+咖啡，调性100%绝配）；② 黎阳老街临街独立精品咖啡馆/茶空间（营业至21:00以后）；③ 黎阳/老街高分设计感民宿前台。</p>
+
+    <div class="copy-card">
+      <div class="copy-card-head">
+        <span>到店面谈话术（带上2套做好的火漆实物包直接找主理人/店长，5分钟谈成）</span>
+        <button class="copy-btn" onclick="copyBlock('bd-pitch', this)">复制BD话术</button>
+      </div>
+      <div id="bd-pitch" class="copy-content">“店长您好！打扰两分钟，我们是在黄山做徽州文化实景解谜的独立团队。您看这是我们专门为【黎阳in巷—镇海桥—屯溪老街】设计的实体火漆探案包《三江口暗账》（递上盖好火漆印的实物样品，对方拆开看质感成功率翻倍）。
+
+我们想把咱们店设为这条路线的【唯一官方第1站起点领包处】，对咱们店有三个实打实的好处，而且完全不占地方、不要您出一分钱：
+
+1. 【精准免费引流进店】：我们在小红书投流推广，所有买券的年轻情侣和亲子游客（第一批50组，约100–120人）第一站必须导航走进咱们店吧台领这个火漆包。下午4点到7点进店领包客流，至少30%–40%会顺手在店里点杯咖啡/买本书歇脚再出发。
+2. 【每核销1套直接分您 ¥8–¥10 吧台服务费】（或由我们按每套补贴店里¥10饮品联名券，推出‘¥78探案包+店里招牌美式1杯’联名套餐，饮品钱全归店里！）。
+3. 【零运营负担】：只占吧台角落一个鞋盒大小的收纳盒放20个信封。客人出示微店/小红书核销码，店员只需扫一下或看一眼编号递给客人信封就行，耗时不到10秒；所有解题客服全在我们公众号后台自动完成，绝不打扰店员工作。
+
+我们先放15套在咱们吧台试跑两周，每周日跟您现结一次分成，两周后您看引流和点单效果满意咱们再长期签，您看这两天方便放样品盒吗？”</div>
+    </div>
+
+    <div class="opc-takeaway">
+      <strong>对2人OPC意味着什么：</strong>用“每单分¥8服务费或联名1杯咖啡 + 精准年轻游客进店流”去谈黎阳的独立咖啡馆/书店，本质是帮咖啡馆白捡客流，2个人不需要租一平米门店就能拥有300年徽派古宅作为“高逼格实体接待大厅”。
+    </div>
+  </section>
+
+  <!-- PART 6 -->
+  <section id="part6" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">PART 06 / 14-DAY EXECUTION &amp; GO/NO-GO SCORECARD</div>
+        <h2 class="section-title">14天每日执行打卡表、总预算（¥825）与生死判定线</h2>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%">时间节点</th>
+            <th style="width:26%">产品/运营合伙人（A角）动作</th>
+            <th style="width:26%">技术/逻辑合伙人（B角）动作</th>
+            <th style="width:20%">当日必须产出的交付物</th>
+            <th style="width:16%">现金支出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Day 1–2</strong><br>实地踩点定锚</td>
+            <td>16:30从黎阳占川书局走到老街东牌坊全程计时，拍齐8站铭牌、柱数、分水头与夜景照明情况；顺访3家黎阳书店/咖啡馆摸底营业时间。</td>
+            <td>核对本手册7处<span class="badge b-verify">待实地踩点确认</span>填空项，锁死每道题唯一无歧义数字/文字谜底；拍齐8张高清实景备份图（防施工兜底用）。</td>
+            <td>《8站定稿谜题表》+ 8张无遮挡实景备份图</td>
+            <td>¥0（市内交通自理）</td>
+          </tr>
+          <tr>
+            <td><strong>Day 3–5</strong><br>排版送印+谈店</td>
+            <td>用Canva/稿定设计排完A5六折页与透明水系卡（AI辅助生成徽派白描底图），淘宝下单数码快印50套+火漆章；手工制作2套样品去黎阳谈妥1家代发吧台。</td>
+            <td>注册/启用1个微信公众号，将本手册第四部分词库（含8关主词+24条提示词+8条实景兜底词）全部录入后台；开通微店/小红书个人店铺上架“¥29.9内测券”与“¥59早鸟双人券”。</td>
+            <td>50套印刷品在途 + 1家合作咖啡吧台敲定 + 公众号自动判题跑通</td>
+            <td>印刷物料 <strong>¥325</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Day 6–7</strong><br>亲友盲测除虫</td>
+            <td>收货手工封装50套火漆信封（约耗时1.5小时），送15套至合作吧台；邀请2组完全没看过剧本的朋友傍晚实景盲测。</td>
+            <td>暗中跟随盲测组观察（绝不开口提醒！），记录哪一站找路超过5分钟、哪个提示词太隐晦、公众号是否有同义词漏配，当晚热修公众号自动回复文本。</td>
+            <td>盲测通关时长校准至90–100分钟，卡死率降至0</td>
+            <td>请盲测朋友喝饮品 ¥50</td>
+          </tr>
+          <tr>
+            <td><strong>Day 8–10</strong><br>内测破零晒图</td>
+            <td>发布小红书笔记④（黄山同城/黄山学院¥29.9内测15组）+ 笔记①（爬完黄山晚上干嘛），向首批体验者发放¥10晒图返现红包，沉淀5–8条真实带图好评。</td>
+            <td>每日导出公众号后台对话日志：统计玩家触发<code>提示XA/XB/XC</code>频次最高的关卡，微调提示文案；汇总问卷NPS净推荐值。</td>
+            <td>15套内测售罄 + 小红书首批真实玩家火漆包返图</td>
+            <td>小红书薯条本地+旅游定向测流 <strong>¥300</strong> + 晒图红包 ¥150</td>
+          </tr>
+          <tr>
+            <td><strong>Day 11–14</strong><br>正价游客验证</td>
+            <td>恢复早鸟正价 <strong>¥59–¥68/套</strong>，连发小红书笔记②（情侣高铁游）与笔记③（亲子微研学），补货剩余35套火漆包至合作吧台，测试陌生自由行游客真实转化率！</td>
+            <td>复盘14天完整财务账本：获客单价（CAC）、陌生游客自然成交单数、平均通关耗时、完赛率、二刷《徽州古城线》预约登记率。</td>
+            <td><strong>Day 14 召开2人OPC Go/No-Go 拍板会</strong></td>
+            <td>零新增固定支出（累计总支出 <strong>¥825</strong>）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>14天结束后的硬核判定标准（严禁自嗨，看数据拍板）</h3>
+    <div class="grid-2">
+      <div class="info-card" style="border-left: 4px solid var(--primary);">
+        <h4>验证成立（GO · 进入第2阶段产品化与个体户/公司办证）</h4>
+        <ul>
+          <li><strong>陌生游客正价单（¥59–¥68，剔除熟人与¥29.9内测）：</strong>14天内真实售出 <strong>≥ 25 套</strong>（即总50套基本售罄，回款 ≥ ¥1,900，首轮直接净赚 ¥1,000+）。</li>
+          <li><strong>通关完赛率：</strong>领包玩家走到第8站触发<code>义修镇海</code>的比例 <strong>≥ 75%</strong>。</li>
+          <li><strong>口碑与复购信号：</strong>问卷评分 ≥ 4.5/5，至少 <strong>20% 玩家</strong>主动领券预约第2条《歙县徽州古城线》或主动发小红书晒火漆包。</li>
+          <li><strong>下一步动作：</strong>技术合伙人再用 2 周开发轻量微信小程序（走「旅游服务/文娱其他」类目，“线上卖实体火漆文创包/线下核销券 + 小程序图文H5辅助”，合法避开游戏版号与iOS虚拟支付强抽成），同时打磨第2条徽州古城线！</li>
+        </ul>
+      </div>
+      <div class="info-card" style="border-left: 4px solid var(--accent);">
+        <h4>验证存疑或失败（PIVOT / NO-GO · 立即止损不写代码）</h4>
+        <ul>
+          <li><strong>若小红书笔记曝光 &gt; 5,000、收藏很多，但到店自提下单 &lt; 10 套：</strong>说明游客觉得“还要专门去找书店领包太麻烦”或“¥68偏贵” → <strong>轻调测试3天</strong>：在老街东入口/镇海桥头合作便利店增加第2个即买即拿点，或测试 ¥39.9 纯公众号无实物电子版对比转化率。</li>
+          <li><strong>若无论 ¥68 实物包还是 ¥39.9 电子版，14天陌生人总成交均 &lt; 10 单：</strong>说明黄山过夜游客对“晚间解谜”真实付费意愿不足 → <strong>果断止损！</strong>你们只亏了不到 ¥500 净成本和两周业余时间，省下了原本要砸进去的3个月小程序开发与数万元办证冤枉钱！</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="opc-takeaway">
+      <strong>对2人OPC意味着什么：</strong>真正的精益创业不是“花3个月憋一个完美小程序等游客下载”，而是<strong>本周五下午就去黎阳in巷和镇海桥走一趟，花 ¥825 让真实游客用微信支付替你们投出赞成票</strong>。
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function copyBlock(id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.innerText || el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showCopied(btn);
+      }).catch(function() {
+        fallbackCopy(text, btn);
+      });
+    } else {
+      fallbackCopy(text, btn);
+    }
+  }
+
+  function fallbackCopy(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showCopied(btn); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function showCopied(btn) {
+    var old = btn.innerText;
+    btn.innerText = '已复制';
+    setTimeout(function() { btn.innerText = old; }, 1600);
+  }
+</script>
+</body>
+</html>
